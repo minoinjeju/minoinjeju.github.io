@@ -257,14 +257,14 @@ button{ font-family:inherit; }
     drop-shadow(0 1px 1px rgba(10,48,42,.22))
     drop-shadow(0 5px 6px rgba(10,48,42,.16))
     drop-shadow(0 16px 18px rgba(10,48,42,.15));
-  animation:friendsFloat 6.4s ease-in-out infinite alternate;
+  animation:friendsFloat 3.6s ease-in-out infinite alternate;
   will-change:transform;
   transition:transform .35s cubic-bezier(.2,.8,.2,1), filter .4s ease;
 }
 @keyframes friendsFloat{
-  0%{ transform:translate3d(0, 4px, 0) rotateX(4deg) rotateY(-4deg) rotateZ(-1.2deg); }
-  50%{ transform:translate3d(0, -1px, 20px) rotateX(.5deg) rotateY(1.5deg) rotateZ(.3deg); }
-  100%{ transform:translate3d(0, -5px, 0) rotateX(-3.5deg) rotateY(5deg) rotateZ(1.2deg); }
+  0%{ transform:translate3d(0, 7px, 0) rotateX(6deg) rotateY(-6deg) rotateZ(-2.2deg); }
+  50%{ transform:translate3d(0, -1px, 24px) rotateX(.5deg) rotateY(1.5deg) rotateZ(.4deg); }
+  100%{ transform:translate3d(0, -8px, 0) rotateX(-5deg) rotateY(7deg) rotateZ(2.2deg); }
 }
 .hero-friends:hover img,
 .hero-friends:active img{
@@ -326,7 +326,7 @@ button{ font-family:inherit; }
   .snap-15{ width:clamp(176px, 16.3vw, 245px); left:27.6%; top:62.1%; --rot:-6.2deg; z-index:5; }
   .snap-16{ width:clamp(157px, 14.3vw, 215px); left:85.3%; top:-3.6%; --rot:-2.3deg; z-index:3; }
   .snap-17{ width:clamp(137px, 12.1vw, 183px); left:59.1%; top:13.8%; --rot:0.1deg; z-index:6; }
-  .snap-18{ width:clamp(157px, 14.3vw, 215px); left:45.3%; top:-1.8%; --rot:1.5deg; z-index:3; }
+  .snap-18{ display:none; }
   .snap-19{ width:clamp(176px, 16.3vw, 245px); left:87.2%; top:14.2%; --rot:4.2deg; z-index:3; }
   .snap-20{ width:clamp(137px, 12.1vw, 183px); left:46.4%; top:78.7%; --rot:3.0deg; z-index:3; }
   .snap-21{ width:clamp(157px, 14.3vw, 215px); left:70.9%; top:77.9%; --rot:4.0deg; z-index:2; }
@@ -1055,11 +1055,11 @@ button{ font-family:inherit; }
     <div class="wrap">
       <div class="hero-frame">
         <div class="desk-scene" aria-hidden="true">
-          <figure class="snap snap-1"><img src="hero-art-01.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-1"><img src="hero-art-01.jpg?v=19" alt="" decoding="async"></figure>
           <figure class="snap snap-2"><img src="hero-art-02.jpg" alt="" decoding="async"></figure>
           <figure class="snap snap-3"><img src="hero-art-03.jpg" alt="" decoding="async"></figure>
           <figure class="snap snap-4"><img src="hero-art-04.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-5"><img src="hero-art-05.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-5"><img src="hero-art-05.jpg?v=19" alt="" decoding="async"></figure>
           <figure class="snap snap-6"><img src="hero-art-06.jpg" alt="" decoding="async"></figure>
           <figure class="snap snap-7"><img src="hero-art-07.jpg" alt="" loading="lazy" decoding="async"></figure>
           <figure class="snap snap-8"><img src="hero-art-08.jpg" alt="" loading="lazy" decoding="async"></figure>
@@ -1099,7 +1099,7 @@ button{ font-family:inherit; }
         <span class="hero-veil" aria-hidden="true"></span>
         <div class="hero-copy">
           <figure class="hero-friends">
-            <img src="jeju-friends.png" alt="Matisse cut-out collage of Jeju friends — haenyeo holding a net of hallabong, dolhareubang, dolphin, palm tree and a big hallabong" width="480" height="480" decoding="async">
+            <img src="jeju-friends.png?v=19" alt="Matisse cut-out collage of Jeju friends — haenyeo holding a net of hallabong, dolhareubang, dolphin, palm tree and a big hallabong" width="480" height="480" decoding="async">
           </figure>
           <div class="hero-panel">
             <h1 id="heroTitle"><span class="hero-kicker">Welcome to</span><em>Minoinjeju.com</em></h1>

@@ -127,6 +127,13 @@ button{ font-family:inherit; }
 }
 .brand-badge{ display:block; height:clamp(43px, 4.6vw, 48px); width:auto; max-width:none; overflow:visible; }
 .brand-badge text{ font-family:var(--disp); }
+/* logo art is protected, while the .brand home link itself stays clickable */
+.brand img, .brand svg, .brand-badge{
+  pointer-events:none;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-user-drag:none;
+}
 .nav{ display:flex; gap:clamp(16px,4.4vw,36px); align-items:center; }
 .nav a{
   position:relative; display:inline-flex; align-items:center; min-height:44px;
@@ -174,6 +181,13 @@ button{ font-family:inherit; }
   transition:transform .5s cubic-bezier(.2,.8,.2,1);
 }
 .snap img{ display:block; width:100%; height:100%; object-fit:cover; }
+/* Image protection — hero collage & central illustration cannot be selected, dragged, saved or long-pressed */
+.snap, .snap img, .hero-friends, .hero-friends img{
+  pointer-events:none;
+  -webkit-user-select:none; user-select:none;
+  -webkit-touch-callout:none;
+  -webkit-user-drag:none;
+}
 .snap-1 img{ object-position:50% 40%; }
 .snap-2 img{ object-position:50% 45%; }
 .snap-3 img{ object-position:50% 55%; }
@@ -1126,55 +1140,55 @@ button{ font-family:inherit; }
     <div class="wrap">
       <div class="hero-frame">
         <div class="desk-scene" aria-hidden="true">
-          <figure class="snap snap-1"><img src="hero-art-01.jpg?v=19" alt="" decoding="async"></figure>
-          <figure class="snap snap-2"><img src="hero-art-02.jpg" alt="" decoding="async"></figure>
-          <figure class="snap snap-3"><img src="hero-art-03.jpg" alt="" decoding="async"></figure>
-          <figure class="snap snap-4"><img src="hero-art-04.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-5"><img src="hero-art-05.jpg?v=19" alt="" decoding="async"></figure>
-          <figure class="snap snap-6"><img src="hero-art-06.jpg" alt="" decoding="async"></figure>
-          <figure class="snap snap-7"><img src="hero-art-07.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-8"><img src="hero-art-08.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-9"><img src="hero-art-09.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-10"><img src="hero-art-10.jpg" alt="" decoding="async"></figure>
-          <figure class="snap snap-11"><img src="hero-art-11.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-12"><img src="hero-art-12.jpg" alt="" decoding="async"></figure>
-          <figure class="snap snap-13"><img src="hero-art-13.jpg" alt="" decoding="async"></figure>
-          <figure class="snap snap-14"><img src="hero-art-14.jpg" alt="" decoding="async"></figure>
-          <figure class="snap snap-15"><img src="hero-art-15.jpg" alt="" decoding="async"></figure>
-          <figure class="snap snap-16"><img src="hero-art-16.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-17"><img src="hero-art-17.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-18"><img src="hero-art-18.jpg?v=24" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-19"><img src="hero-art-19.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-20"><img src="hero-art-20.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-21"><img src="hero-art-21.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-22"><img src="hero-art-22.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-23"><img src="hero-art-23.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-24"><img src="hero-art-24.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-25"><img src="hero-art-25.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-26"><img src="hero-art-26.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-27"><img src="hero-art-27.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-28"><img src="hero-art-28.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-29"><img src="hero-art-29.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-30"><img src="hero-art-30.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-31"><img src="hero-art-31.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-32"><img src="hero-art-32.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-33"><img src="hero-art-33.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-34"><img src="hero-art-34.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-35"><img src="hero-art-35.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-36"><img src="hero-art-36.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-37"><img src="hero-art-37.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-38"><img src="hero-art-38.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-39"><img src="hero-art-39.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-40"><img src="hero-art-40.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-41"><img src="hero-art-41.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-42"><img src="hero-art-42.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-43"><img src="hero-art-43.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-44"><img src="hero-art-44.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-1"><img draggable="false" src="hero-art-01.jpg?v=19" alt="" decoding="async"></figure>
+          <figure class="snap snap-2"><img draggable="false" src="hero-art-02.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-3"><img draggable="false" src="hero-art-03.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-4"><img draggable="false" src="hero-art-04.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-5"><img draggable="false" src="hero-art-05.jpg?v=19" alt="" decoding="async"></figure>
+          <figure class="snap snap-6"><img draggable="false" src="hero-art-06.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-7"><img draggable="false" src="hero-art-07.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-8"><img draggable="false" src="hero-art-08.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-9"><img draggable="false" src="hero-art-09.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-10"><img draggable="false" src="hero-art-10.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-11"><img draggable="false" src="hero-art-11.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-12"><img draggable="false" src="hero-art-12.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-13"><img draggable="false" src="hero-art-13.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-14"><img draggable="false" src="hero-art-14.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-15"><img draggable="false" src="hero-art-15.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-16"><img draggable="false" src="hero-art-16.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-17"><img draggable="false" src="hero-art-17.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-18"><img draggable="false" src="hero-art-18.jpg?v=24" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-19"><img draggable="false" src="hero-art-19.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-20"><img draggable="false" src="hero-art-20.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-21"><img draggable="false" src="hero-art-21.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-22"><img draggable="false" src="hero-art-22.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-23"><img draggable="false" src="hero-art-23.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-24"><img draggable="false" src="hero-art-24.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-25"><img draggable="false" src="hero-art-25.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-26"><img draggable="false" src="hero-art-26.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-27"><img draggable="false" src="hero-art-27.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-28"><img draggable="false" src="hero-art-28.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-29"><img draggable="false" src="hero-art-29.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-30"><img draggable="false" src="hero-art-30.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-31"><img draggable="false" src="hero-art-31.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-32"><img draggable="false" src="hero-art-32.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-33"><img draggable="false" src="hero-art-33.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-34"><img draggable="false" src="hero-art-34.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-35"><img draggable="false" src="hero-art-35.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-36"><img draggable="false" src="hero-art-36.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-37"><img draggable="false" src="hero-art-37.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-38"><img draggable="false" src="hero-art-38.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-39"><img draggable="false" src="hero-art-39.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-40"><img draggable="false" src="hero-art-40.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-41"><img draggable="false" src="hero-art-41.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-42"><img draggable="false" src="hero-art-42.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-43"><img draggable="false" src="hero-art-43.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-44"><img draggable="false" src="hero-art-44.jpg" alt="" loading="lazy" decoding="async"></figure>
         </div>
         <span class="hero-veil" aria-hidden="true"></span>
         <div class="hero-copy">
           <figure class="hero-friends">
-            <img src="jeju-friends.png?v=24" alt="Matisse cut-out collage of Jeju friends — haenyeo holding a net of hallabong, dolhareubang, dolphin, palm tree and a big hallabong" width="480" height="480" decoding="async">
+            <img draggable="false" src="jeju-friends.png?v=24" alt="Matisse cut-out collage of Jeju friends — haenyeo holding a net of hallabong, dolhareubang, dolphin, palm tree and a big hallabong" width="480" height="480" decoding="async">
           </figure>
           <div class="hero-panel">
             <h1 id="heroTitle"><span class="hero-kicker">Welcome to</span><em>Minoinjeju.com</em></h1>
@@ -2723,6 +2737,18 @@ button{ font-family:inherit; }
       showSendError(obj);
     });
   });
+
+  /* ============================================================
+     IMAGE PROTECTION — block right-click save / drag on hero art
+     ============================================================ */
+  document.addEventListener('contextmenu', function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest('.hero-frame')) e.preventDefault();
+  }, false);
+  document.addEventListener('dragstart', function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest('.hero-frame, .brand')) e.preventDefault();
+  }, false);
 
   /* initial state */
   syncInterest();

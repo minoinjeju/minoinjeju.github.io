@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" data-wide>
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G4F15S66MW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-G4F15S66MW');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F7F5">
@@ -183,7 +191,7 @@ button{ font-family:inherit; }
 .snap-15 img{ object-position:50% 55%; }
 .snap-16 img{ object-position:50% 55%; }
 
-/* mobile scatter — all 38 oil-painting prints packed across the pastel emerald tabletop */
+/* mobile scatter — 42 oil-painting prints packed across the pastel emerald tabletop (23, 27 hidden) */
 .snap-1{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:1/1; left:22.1%; top:40.4%; --rot:1.8deg; z-index:6; }
 .snap-2{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:4/3; left:78.5%; top:62.3%; --rot:-3.4deg; z-index:6; }
 .snap-3{ width:clamp(83px, 25.1vw, 163px); aspect-ratio:3/4; left:83.1%; top:45.0%; --rot:2.1deg; z-index:3; }
@@ -206,12 +214,12 @@ button{ font-family:inherit; }
 .snap-20{ width:clamp(66px, 18.7vw, 127px); aspect-ratio:3/4; left:-1.5%; top:24.9%; --rot:5.0deg; z-index:5; }
 .snap-21{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:-1.5%; top:61.3%; --rot:3.3deg; z-index:2; }
 .snap-22{ width:clamp(83px, 25.1vw, 163px); aspect-ratio:3/4; left:78.6%; top:69.1%; --rot:1.0deg; z-index:5; }
-.snap-23{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:-1.5%; top:37.6%; --rot:-1.0deg; z-index:1; }
+.snap-23{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:-1.5%; top:37.6%; --rot:-1.0deg; z-index:1; display:none; }
 .snap-24{ width:clamp(66px, 18.7vw, 127px); aspect-ratio:3/4; left:62.6%; top:61.3%; --rot:-4.1deg; z-index:1; }
 .snap-25{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:-1.5%; top:-1.4%; --rot:-2.1deg; z-index:3; }
 .snap-26{ width:clamp(83px, 25.1vw, 163px); aspect-ratio:3/4; left:38.8%; top:0.1%; --rot:-1.9deg; z-index:4; }
-.snap-27{ width:clamp(66px, 18.7vw, 127px); aspect-ratio:9/16; left:-1.0%; top:46.7%; --rot:1.6deg; z-index:2; }
-.snap-28{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:1/1; left:42.5%; top:87.7%; --rot:4.4deg; z-index:5; }
+.snap-27{ width:clamp(66px, 18.7vw, 127px); aspect-ratio:9/16; left:-1.0%; top:46.7%; --rot:1.6deg; z-index:2; display:none; }
+.snap-28{ width:clamp(83px, 25.1vw, 163px); aspect-ratio:1/1; left:0.26%; top:36.71%; --rot:1.5deg; z-index:9; }
 .snap-29{ width:clamp(66px, 18.7vw, 127px); aspect-ratio:3/4; left:81.0%; top:12.5%; --rot:-3.5deg; z-index:4; }
 .snap-30{ width:clamp(66px, 18.7vw, 127px); aspect-ratio:9/16; left:65.9%; top:86.4%; --rot:1.8deg; z-index:6; }
 .snap-31{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:37.6%; top:11.3%; --rot:0.7deg; z-index:6; }
@@ -224,6 +232,10 @@ button{ font-family:inherit; }
 .snap-38{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:-2.0%; top:9.1%; --rot:3.3deg; z-index:4; }
 .snap-39{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:33.5%; top:-1.5%; --rot:-2.4deg; z-index:7; }
 .snap-40{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:56.0%; top:75.5%; --rot:3.1deg; z-index:7; }
+.snap-41{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:9.62%; top:72.43%; --rot:-4.0deg; z-index:9; }
+.snap-42{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:77.31%; top:73.66%; --rot:4.0deg; z-index:9; }
+.snap-43{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:11.67%; top:6.07%; --rot:4.0deg; z-index:9; }
+.snap-44{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:40.38%; top:82.26%; --rot:-2.5deg; z-index:9; }
 
 
 /* soft veil + frosted overlay so the title reads cleanly over the photos */
@@ -308,47 +320,51 @@ button{ font-family:inherit; }
 
 @media (min-width:900px){
   .hero-frame{ height:clamp(632px, calc(452px + 20vw), 734px); }
-  /* desktop scatter — all 39 oil-painting prints evenly tiled around the centre copy, no stacking */
-  .snap-1{ width:clamp(89px, 9.86vw, 142px); left:89.68%; top:79.33%; --rot:3.2deg; z-index:8; }
-  .snap-2{ width:clamp(99px, 10.97vw, 158px); left:78.12%; top:3.19%; --rot:-0.9deg; z-index:2; }
-  .snap-3{ width:clamp(78px, 8.61vw, 124px); left:68.27%; top:0.35%; --rot:1.2deg; z-index:2; }
-  .snap-4{ width:clamp(64px, 7.09vw, 102px); left:1.35%; top:0.25%; --rot:-2.0deg; z-index:2; }
-  .snap-5{ width:clamp(78px, 8.69vw, 125px); left:0.27%; top:19.86%; --rot:-2.8deg; z-index:8; }
-  .snap-6{ width:clamp(56px, 6.27vw, 90px); left:67.05%; top:26.49%; --rot:2.4deg; z-index:2; }
-  .snap-7{ width:clamp(78px, 8.61vw, 124px); left:91.07%; top:0.59%; --rot:-2.4deg; z-index:2; }
-  .snap-8{ width:clamp(67px, 7.50vw, 108px); left:10.78%; top:0.15%; --rot:1.2deg; z-index:2; }
-  .snap-9{ width:clamp(98px, 10.94vw, 158px); left:10.11%; top:83.41%; --rot:-1.6deg; z-index:2; }
-  .snap-10{ width:clamp(77px, 8.54vw, 123px); left:83.09%; top:31.52%; --rot:0.9deg; z-index:8; }
-  .snap-11{ width:clamp(64px, 7.08vw, 102px); left:9.49%; top:20.54%; --rot:0.9deg; z-index:2; }
-  .snap-12{ width:clamp(74px, 8.20vw, 118px); left:82.95%; top:55.35%; --rot:-2.0deg; z-index:2; }
-  .snap-13{ width:clamp(64px, 7.10vw, 102px); left:1.41%; top:43.77%; --rot:3.2deg; z-index:2; }
-  .snap-14{ width:clamp(69px, 7.62vw, 110px); left:92.14%; top:31.47%; --rot:2.8deg; z-index:2; }
-  .snap-15{ width:clamp(69px, 7.67vw, 110px); left:8.58%; top:62.01%; --rot:3.2deg; z-index:2; }
-  .snap-16{ width:clamp(80px, 8.89vw, 128px); left:77.88%; top:79.30%; --rot:0.5deg; z-index:2; }
-  .snap-17{ width:clamp(63px, 6.99vw, 101px); left:24.88%; top:48.39%; --rot:0.9deg; z-index:2; }
+  /* desktop scatter — 41 visible oil-painting prints packed lush around the centre copy, slight natural edge overlap (18, 23, 27 hidden; 28 pinned by the Welcome copy at z-index 42) */
+  .snap-1{ width:clamp(101px, 11.25vw, 162px); left:41.04%; top:-4.50%; --rot:3.9deg; z-index:22; }
+  .snap-2{ width:clamp(122px, 13.54vw, 195px); left:7.21%; top:-0.26%; --rot:-3.9deg; z-index:2; }
+  .snap-3{ width:clamp(92px, 10.28vw, 148px); left:70.60%; top:7.77%; --rot:-1.4deg; z-index:18; }
+  .snap-4{ width:clamp(81px, 9.03vw, 130px); left:92.15%; top:75.66%; --rot:-2.3deg; z-index:3; }
+  .snap-5{ width:clamp(98px, 10.83vw, 156px); left:54.83%; top:76.89%; --rot:-0.9deg; z-index:33; }
+  .snap-6{ width:clamp(71px, 7.85vw, 113px); left:51.08%; top:-5.01%; --rot:2.3deg; z-index:27; }
+  .snap-7{ width:clamp(92px, 10.28vw, 148px); left:-1.01%; top:23.13%; --rot:-1.3deg; z-index:4; }
+  .snap-8{ width:clamp(84px, 9.38vw, 135px); left:90.68%; top:-2.31%; --rot:0.0deg; z-index:5; }
+  .snap-9{ width:clamp(122px, 13.54vw, 195px); left:24.98%; top:36.26%; --rot:-0.7deg; z-index:25; }
+  .snap-10{ width:clamp(96px, 10.69vw, 154px); left:35.23%; top:76.78%; --rot:-0.1deg; z-index:40; }
+  .snap-11{ width:clamp(81px, 9.03vw, 130px); left:16.24%; top:23.30%; --rot:3.1deg; z-index:23; }
+  .snap-12{ width:clamp(92px, 10.28vw, 148px); left:8.19%; top:44.60%; --rot:-1.1deg; z-index:24; }
+  .snap-13{ width:clamp(81px, 9.03vw, 130px); left:85.49%; top:11.08%; --rot:4.6deg; z-index:21; }
+  .snap-14{ width:clamp(86px, 9.51vw, 137px); left:16.49%; top:52.13%; --rot:4.0deg; z-index:37; }
+  .snap-15{ width:clamp(86px, 9.58vw, 138px); left:65.90%; top:52.86%; --rot:3.2deg; z-index:20; }
+  .snap-16{ width:clamp(100px, 11.11vw, 160px); left:-0.03%; top:77.06%; --rot:0.3deg; z-index:6; }
+  .snap-17{ width:clamp(79px, 8.75vw, 126px); left:64.65%; top:76.72%; --rot:-0.5deg; z-index:32; }
   .snap-18{ display:none; }
-  .snap-19{ width:clamp(68px, 7.54vw, 109px); left:16.84%; top:50.69%; --rot:-0.5deg; z-index:2; }
-  .snap-20{ width:clamp(64px, 7.08vw, 102px); left:0.23%; top:63.06%; --rot:2.8deg; z-index:2; }
-  .snap-21{ width:clamp(78px, 8.61vw, 124px); left:68.19%; top:75.53%; --rot:3.2deg; z-index:2; }
-  .snap-22{ width:clamp(74px, 8.26vw, 119px); left:91.58%; top:55.04%; --rot:-1.6deg; z-index:2; }
-  .snap-23{ width:clamp(78px, 8.61vw, 124px); left:58.20%; top:2.11%; --rot:-3.2deg; z-index:2; }
-  .snap-24{ width:clamp(79px, 8.78vw, 126px); left:73.89%; top:23.87%; --rot:-0.5deg; z-index:8; }
-  .snap-25{ width:clamp(78px, 8.61vw, 124px); left:20.99%; top:0.64%; --rot:1.6deg; z-index:2; }
-  .snap-26{ width:clamp(72px, 7.96vw, 115px); left:58.55%; top:30.52%; --rot:-2.4deg; z-index:2; }
-  .snap-27{ width:clamp(59px, 6.54vw, 94px); left:68.34%; top:50.42%; --rot:-3.2deg; z-index:2; }
-  .snap-28{ width:clamp(80px, 8.84vw, 127px); left:0.84%; top:82.43%; --rot:-1.6deg; z-index:8; }
-  .snap-29{ width:clamp(64px, 7.13vw, 103px); left:34.44%; top:24.37%; --rot:-2.8deg; z-index:2; }
-  .snap-30{ width:clamp(64px, 7.08vw, 102px); left:75.35%; top:48.25%; --rot:-2.0deg; z-index:2; }
-  .snap-31{ width:clamp(68px, 7.60vw, 109px); left:26.29%; top:27.66%; --rot:1.2deg; z-index:2; }
-  .snap-32{ width:clamp(64px, 7.08vw, 102px); left:45.03%; top:0.04%; --rot:-2.8deg; z-index:2; }
-  .snap-33{ width:clamp(78px, 8.61vw, 124px); left:32.63%; top:0.82%; --rot:-1.2deg; z-index:2; }
-  .snap-34{ width:clamp(55px, 6.09vw, 88px); left:9.75%; top:39.89%; --rot:0.9deg; z-index:2; }
-  .snap-35{ width:clamp(67px, 7.39vw, 106px); left:59.45%; top:80.49%; --rot:1.2deg; z-index:2; }
-  .snap-36{ width:clamp(66px, 7.38vw, 106px); left:40.80%; top:80.47%; --rot:-1.6deg; z-index:2; }
-  .snap-37{ width:clamp(67px, 7.40vw, 107px); left:49.69%; top:80.40%; --rot:0.9deg; z-index:2; }
-  .snap-38{ width:clamp(67px, 7.46vw, 107px); left:32.17%; top:80.37%; --rot:-0.9deg; z-index:2; }
-  .snap-39{ width:clamp(78px, 8.66vw, 125px); left:17.06%; top:24.96%; --rot:-0.9deg; z-index:8; }
-  .snap-40{ width:clamp(89px, 9.86vw, 142px); left:21.77%; top:73.67%; --rot:1.6deg; z-index:8; }
+  .snap-19{ width:clamp(85px, 9.44vw, 136px); left:73.33%; top:77.36%; --rot:-1.2deg; z-index:7; }
+  .snap-20{ width:clamp(81px, 9.03vw, 130px); left:65.49%; top:-2.00%; --rot:4.7deg; z-index:19; }
+  .snap-21{ width:clamp(92px, 10.28vw, 148px); left:73.79%; top:54.85%; --rot:1.7deg; z-index:28; }
+  .snap-22{ width:clamp(92px, 10.28vw, 148px); left:80.33%; top:-6.11%; --rot:-2.8deg; z-index:8; }
+  .snap-23{ display:none; }
+  .snap-24{ width:clamp(99px, 10.97vw, 158px); left:82.85%; top:73.93%; --rot:0.0deg; z-index:26; }
+  .snap-25{ width:clamp(92px, 10.28vw, 148px); left:-1.03%; top:50.18%; --rot:-0.2deg; z-index:9; }
+  .snap-26{ width:clamp(89px, 9.93vw, 143px); left:58.92%; top:28.16%; --rot:-0.8deg; z-index:14; }
+  .snap-27{ display:none; }
+  .snap-28{ width:clamp(98px, 10.83vw, 156px); left:44.58%; top:77.66%; --rot:-1.2deg; z-index:42; }
+  .snap-29{ width:clamp(81px, 9.03vw, 130px); left:24.34%; top:13.15%; --rot:-3.6deg; z-index:31; }
+  .snap-30{ width:clamp(79px, 8.75vw, 126px); left:58.96%; top:-0.54%; --rot:-2.8deg; z-index:15; }
+  .snap-31{ width:clamp(86px, 9.51vw, 137px); left:32.01%; top:18.15%; --rot:1.2deg; z-index:30; }
+  .snap-32{ width:clamp(81px, 9.03vw, 130px); left:31.98%; top:-2.37%; --rot:-4.2deg; z-index:10; }
+  .snap-33{ width:clamp(92px, 10.28vw, 148px); left:77.90%; top:27.17%; --rot:-2.1deg; z-index:17; }
+  .snap-34{ width:clamp(70px, 7.78vw, 112px); left:19.07%; top:75.56%; --rot:-0.6deg; z-index:36; }
+  .snap-35{ width:clamp(83px, 9.24vw, 133px); left:10.01%; top:75.80%; --rot:0.2deg; z-index:41; }
+  .snap-36{ width:clamp(83px, 9.24vw, 133px); left:20.15%; top:-2.41%; --rot:0.6deg; z-index:11; }
+  .snap-37{ width:clamp(83px, 9.24vw, 133px); left:8.04%; top:20.27%; --rot:-0.2deg; z-index:13; }
+  .snap-38{ width:clamp(84px, 9.31vw, 134px); left:27.05%; top:78.09%; --rot:-1.6deg; z-index:39; }
+  .snap-39{ width:clamp(98px, 10.83vw, 156px); left:90.67%; top:23.79%; --rot:-2.4deg; z-index:29; }
+  .snap-40{ width:clamp(101px, 11.25vw, 162px); left:89.88%; top:46.36%; --rot:1.1deg; z-index:34; }
+  .snap-41{ width:clamp(82px, 9.17vw, 132px); left:-0.40%; top:-1.25%; --rot:-0.5deg; z-index:12; }
+  .snap-42{ width:clamp(82px, 9.17vw, 132px); left:68.75%; top:30.52%; --rot:-2.4deg; z-index:16; }
+  .snap-43{ width:clamp(82px, 9.17vw, 132px); left:24.99%; top:57.09%; --rot:1.7deg; z-index:38; }
+  .snap-44{ width:clamp(82px, 9.17vw, 132px); left:82.70%; top:52.54%; --rot:-3.5deg; z-index:35; }
 }
 
 /* compact centre for tablet-landscape & narrow desktop viewports so the collage still frames the copy cleanly */
@@ -415,10 +431,32 @@ button{ font-family:inherit; }
 }
 .tab[aria-selected="true"] .tab-arrow{ color:#ffffff; }
 .tab:focus-visible{ outline:1.5px solid var(--em-ink); outline-offset:-3px; }
-.tabpanel[hidden]{ display:none; }
-.tabpanel{ animation:panelIn .34s cubic-bezier(.22, 1, .36, 1) both; will-change:opacity, transform; }
-@keyframes panelIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
-@media (prefers-reduced-motion: reduce){ .tabpanel{ animation:none; will-change:auto; } }
+.tabpanel{
+  display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden;
+  transition:grid-template-rows .48s cubic-bezier(.22, 1, .36, 1), opacity .42s ease, visibility 0s linear .48s;
+  will-change:grid-template-rows, opacity;
+}
+.tabpanel.is-open{
+  grid-template-rows:1fr; opacity:1; visibility:visible;
+  transition:grid-template-rows .48s cubic-bezier(.22, 1, .36, 1), opacity .42s ease, visibility 0s linear 0s;
+}
+.tabpanel > .tabpanel-inner{ overflow:hidden; min-height:0; }
+.tabpanel .panel-head, .tabpanel .panel-banner, .tabpanel .grid > .card{
+  transform:translateY(14px); opacity:0;
+  transition:transform .5s cubic-bezier(.22, 1, .36, 1), opacity .42s ease;
+}
+.tabpanel.is-open .panel-head, .tabpanel.is-open .panel-banner, .tabpanel.is-open .grid > .card{
+  transform:translateY(0); opacity:1;
+}
+.tabpanel.is-open .grid > .card:nth-child(2){ transition-delay:.06s; }
+.tabpanel.is-open .grid > .card:nth-child(3){ transition-delay:.12s; }
+.tabpanel.is-open .grid > .card:nth-child(4){ transition-delay:.18s; }
+@media (prefers-reduced-motion: reduce){
+  .tabpanel, .tabpanel.is-open, .tabpanel .panel-head, .tabpanel .panel-banner, .tabpanel .grid > .card{
+    transition:none; transform:none; opacity:1;
+  }
+  .tabpanel{ visibility:hidden; } .tabpanel.is-open{ visibility:visible; }
+}
 #inquire[hidden]{ display:none; }
 
 .panel-head{ display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; margin-bottom:16px; }
@@ -1104,6 +1142,10 @@ button{ font-family:inherit; }
           <figure class="snap snap-38"><img src="hero-art-38.jpg" alt="" loading="lazy" decoding="async"></figure>
           <figure class="snap snap-39"><img src="hero-art-39.jpg" alt="" loading="lazy" decoding="async"></figure>
           <figure class="snap snap-40"><img src="hero-art-40.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-41"><img src="hero-art-41.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-42"><img src="hero-art-42.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-43"><img src="hero-art-43.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-44"><img src="hero-art-44.jpg" alt="" loading="lazy" decoding="async"></figure>
         </div>
         <span class="hero-veil" aria-hidden="true"></span>
         <div class="hero-copy">
@@ -1131,7 +1173,8 @@ button{ font-family:inherit; }
     </div>
 
     <div class="wrap">
-      <div class="tabpanel" id="panel-tours" role="tabpanel" aria-labelledby="tab-tours" tabindex="0" hidden>
+      <div class="tabpanel" id="panel-tours" role="tabpanel" aria-labelledby="tab-tours" tabindex="0" aria-hidden="true" inert>
+        <div class="tabpanel-inner">
         <div class="panel-head">
           <h2 class="panel-title" id="toursTitle">Featured Jeju Tours</h2>
         </div>
@@ -1140,9 +1183,11 @@ button{ font-family:inherit; }
           <span class="banner-copy"><span class="banner-main">Small-group East &amp; West Day Tours ($80/person) + Private Custom Inquiries</span></span>
         </div>
         <div class="grid tours-grid" id="toursGrid"></div>
+        </div>
       </div>
 
-      <div class="tabpanel" id="panel-stays" role="tabpanel" aria-labelledby="tab-stays" tabindex="0" hidden>
+      <div class="tabpanel" id="panel-stays" role="tabpanel" aria-labelledby="tab-stays" tabindex="0" aria-hidden="true" inert>
+        <div class="tabpanel-inner">
         <div class="panel-head">
           <h2 class="panel-title" id="staysTitle">Curated Jeju Stays</h2>
         </div>
@@ -1154,6 +1199,7 @@ button{ font-family:inherit; }
           </span>
         </div>
         <div class="grid stays-grid" id="staysGrid"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1949,7 +1995,11 @@ button{ font-family:inherit; }
       btn.tabIndex = on ? 0 : -1;
     });
     Object.keys(tabPanels).forEach(function(k){
-      tabPanels[k].hidden = k !== name;
+      var p = tabPanels[k], on = k === name;
+      if(!p) return;
+      p.classList.toggle('is-open', on);
+      p.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if(on){ p.removeAttribute('inert'); } else { p.setAttribute('inert', ''); }
     });
     tabLinks.forEach(function(a){
       a.classList.toggle('is-on', a.getAttribute('data-tab-link') === name);
@@ -1959,9 +2009,13 @@ button{ font-family:inherit; }
   /* Tour or Stay: reveal + activate the view, then scroll to it */
   function openView(name, doScroll){
     if(!tabPanels[name]) return;
+    var wasOpen = tabPanels[name].classList.contains('is-open');
     selectTab(name);
     revealInquire();
-    if(doScroll !== false) scrollToSection(exploreSection);
+    if(doScroll !== false){
+      if(wasOpen) scrollToSection(exploreSection);
+      else setTimeout(function(){ scrollToSection(exploreSection); }, 60);
+    }
   }
 
   tabButtons.forEach(function(btn, idx){

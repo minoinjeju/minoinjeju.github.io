@@ -485,7 +485,7 @@ button{ font-family:inherit; }
 .fieldset-reset{ border:0; padding:0; margin:0 0 16px; min-width:0; }
 .fieldset-reset legend{ margin-bottom:7px; display:block; }
 
-.inp, .form-card select, .form-card textarea{
+.inp, .form-card select, .form-card textarea, .custom-form textarea{
   width:100%; min-width:0;
   background:var(--bg-2);
   border:1px solid var(--line-2);
@@ -498,13 +498,13 @@ button{ font-family:inherit; }
   -webkit-appearance:none; appearance:none;
 }
 .form-card textarea{ resize:vertical; min-height:96px; }
-.inp::placeholder, .form-card textarea::placeholder{ color:var(--dim); opacity:1; }
-.inp:hover, .form-card select:hover, .form-card textarea:hover{ border-color:#9fb6b1; }
-.inp:focus, .form-card select:focus, .form-card textarea:focus{
+.custom-form textarea{ resize:vertical; min-height:140px; line-height:1.55; }
+.inp::placeholder, .form-card textarea::placeholder, .custom-form textarea::placeholder{ color:var(--dim); opacity:1; }
+.inp:hover, .form-card select:hover, .form-card textarea:hover, .custom-form textarea:hover{ border-color:#9fb6b1; }
+.inp:focus, .form-card select:focus, .form-card textarea:focus, .custom-form textarea:focus{
   outline:none; border-color:var(--em); background:#fff; box-shadow:0 0 0 3px rgba(13,148,136,.18);
 }
-.inp[type="date"]{ color-scheme:light; }
-.field.invalid .inp{ border-color:var(--red); box-shadow:0 0 0 3px rgba(184,58,46,.15); }
+.field.invalid .inp, .field.invalid textarea{ border-color:var(--red); box-shadow:0 0 0 3px rgba(184,58,46,.15); }
 .err{ margin:0; font-size:.82rem; line-height:1.4; color:var(--red); font-weight:600; }
 
 .stay-note{
@@ -514,22 +514,7 @@ button{ font-family:inherit; }
 }
 .stay-note[hidden]{ display:none; }
 
-.seg{
-  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px;
-  background:var(--bg-2); border:1px solid var(--line);
-  padding:4px; border-radius:12px;
-}
-.seg label{ position:relative; display:block; cursor:pointer; min-width:0; }
-.seg input{ position:absolute; opacity:0; inset:0; margin:0; width:100%; height:100%; cursor:pointer; }
-.seg span{
-  display:flex; align-items:center; justify-content:center;
-  min-height:44px; border-radius:9px; padding:0 6px;
-  font-size:.88rem; font-weight:700; color:var(--muted);
-  transition:background-color .18s ease, color .18s ease;
-  white-space:nowrap;
-}
-.seg input:checked + span{ background:var(--em-strong); color:#ffffff; }
-.seg input:focus-visible + span{ outline:2px solid var(--em-ink); outline-offset:2px; }
+.contact-note{ margin:0; font-size:.84rem; line-height:1.5; color:var(--muted); font-weight:600; }
 
 .row-2{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
 .row-2 .field{ margin-bottom:16px; }
@@ -713,6 +698,18 @@ button{ font-family:inherit; }
   .sheet-foot{ padding-bottom:14px; padding-top:14px; }
   .sheet-foot .btn{ flex:0 0 auto; min-width:260px; }
 }
+
+/* ---------- private custom inquiry modal ---------- */
+.custom-body{ padding:clamp(20px,4.6vw,32px) clamp(16px,4.6vw,34px) 30px; }
+.custom-kicker{
+  display:inline-flex; align-items:center; gap:7px;
+  margin:0 0 10px; font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--em-ink);
+}
+.custom-kicker::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--em); }
+.custom-sheet .d-title{ margin-bottom:10px; }
+.custom-sheet .d-lead{ margin-bottom:20px; font-size:.95rem; }
+.custom-receipt{ padding:clamp(20px,4.6vw,32px) clamp(16px,4.6vw,34px) 30px; }
+.custom-receipt .stamp{ top:16px; right:16px; }
 
 .d-plate{ position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--bg-2); }
 .d-plate.plate-collage{ aspect-ratio:4/3; }
@@ -977,7 +974,7 @@ button{ font-family:inherit; }
         <div class="inq-copy">
           <p>Tell us who’s coming, when, and what caught your eye on our feed. We reply within 24 hours (KST) with availability and a simple plan — no deposit needed to start the conversation.</p>
           <ol class="inq-steps">
-            <li><span class="st" aria-hidden="true">i.</span><span>We reply on the channel you chose — email, WhatsApp or Instagram DM.</span></li>
+            <li><span class="st" aria-hidden="true">i.</span><span>We reply by Instagram DM.</span></li>
             <li><span class="st" aria-hidden="true">ii.</span><span>We send a day-by-day plan with a fixed price for your group.</span></li>
             <li><span class="st" aria-hidden="true">iii.</span><span>You confirm — and we hold your dates.</span></li>
           </ol>
@@ -999,14 +996,10 @@ button{ font-family:inherit; }
 
             <fieldset class="field fieldset-reset" id="field-contact">
               <legend>How should we reach you?</legend>
-              <div class="seg" role="group" aria-label="Contact method">
-                <label><input type="radio" name="channel" value="Email" checked><span>Email</span></label>
-                <label><input type="radio" name="channel" value="WhatsApp"><span>WhatsApp</span></label>
-                <label><input type="radio" name="channel" value="Instagram"><span>Instagram</span></label>
-              </div>
+              <p class="contact-note">We reply by Instagram DM only — just leave your handle below.</p>
               <div class="field" style="margin:2px 0 0;">
-                <label for="f-contact" id="contactLabel">Email address</label>
-                <input class="inp" type="email" id="f-contact" name="contact" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
+                <label for="f-contact" id="contactLabel">Instagram handle</label>
+                <input class="inp" type="text" id="f-contact" name="contact" autocomplete="off" inputmode="text" placeholder="@your_instagram" required>
                 <p class="err" id="err-contact" hidden></p>
               </div>
             </fieldset>
@@ -1014,7 +1007,7 @@ button{ font-family:inherit; }
             <div class="row-2">
               <div class="field">
                 <label for="f-date">Preferred date</label>
-                <input class="inp" type="date" id="f-date" name="date">
+                <input class="inp" type="text" id="f-date" name="date" placeholder="e.g. May 15, 2026 (or flexible)" aria-label="Preferred date" autocomplete="off">
               </div>
               <div class="field">
                 <span class="label" id="guestsLabel">Guests</span>
@@ -1042,7 +1035,7 @@ button{ font-family:inherit; }
             <div class="form-alert" id="formAlert" role="alert" hidden></div>
 
             <button class="btn btn-primary btn-block" id="submitBtn" type="submit">Send Inquiry <span class="arrow" aria-hidden="true">→</span></button>
-            <p class="form-fine">No payment is taken on this page. We usually reply within 24 hours via Email or WhatsApp.</p>
+            <p class="form-fine">No payment is taken on this page. We usually reply within 24 hours via Instagram DM.</p>
           </form>
 
           <div class="receipt" id="receipt" role="status" aria-live="polite" hidden></div>
@@ -1075,6 +1068,55 @@ button{ font-family:inherit; }
     <div class="sheet-scroll" id="sheetScroll"></div>
     <div class="sheet-foot">
       <button type="button" class="btn btn-primary" id="sheetCta">Inquire</button>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PRIVATE CUSTOM INQUIRY MODAL ============ -->
+<div class="sheet-root" id="customRoot" aria-hidden="true">
+  <div class="sheet-backdrop" data-custom-close></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="customTitle">
+    <button type="button" class="sheet-close" id="customClose" aria-label="Close private inquiry">✕</button>
+    <div class="sheet-scroll" id="customScroll">
+      <div class="custom-body" id="customFormWrap">
+        <p class="custom-kicker">Private Custom Inquiry</p>
+        <h2 class="d-title" id="customTitle">Tell us your Jeju idea</h2>
+        <p class="d-lead">A private day built around you — your places, your pace, your people. Share the details below and we’ll reply on Instagram DM with a route and a price for your group within 24 hours (KST).</p>
+        <form class="inq-form custom-form" id="customForm" novalidate>
+          <div class="field" id="cfield-name">
+            <label for="c-name">Name</label>
+            <input class="inp" type="text" id="c-name" name="name" autocomplete="name" placeholder="e.g. Emma Wilson" required>
+            <p class="err" id="cerr-name" hidden></p>
+          </div>
+          <div class="field" id="cfield-contact">
+            <label for="c-contact">Instagram handle</label>
+            <input class="inp" type="text" id="c-contact" name="contact" autocomplete="off" inputmode="text" placeholder="@your_instagram" required>
+            <p class="err" id="cerr-contact" hidden></p>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="c-date">Preferred date</label>
+              <input class="inp" type="text" id="c-date" name="date" placeholder="e.g. May 15, 2026 (or flexible)" aria-label="Preferred date" autocomplete="off">
+            </div>
+            <div class="field">
+              <span class="label" id="cGuestsLabel">How many people</span>
+              <div class="stepper" role="group" aria-labelledby="cGuestsLabel">
+                <button type="button" class="step-btn" id="cMinus" aria-label="One fewer person">−</button>
+                <output id="cGuestsVal" aria-live="polite">2</output>
+                <button type="button" class="step-btn" id="cPlus" aria-label="One more person">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-brief">Tell us what you have in mind</label>
+            <textarea id="c-brief" name="message" rows="6" placeholder="Spots you’ve saved, the vibe you want, pick-up area, kids or dietary needs — anything you saw on our Instagram…"></textarea>
+          </div>
+          <div class="form-alert" id="customAlert" role="alert" hidden></div>
+          <button class="btn btn-primary btn-block" id="customSubmit" type="submit">Send Private Inquiry <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="form-fine">No payment is taken on this page. We usually reply within 24 hours via Instagram DM.</p>
+        </form>
+      </div>
+      <div class="receipt custom-receipt" id="customReceipt" role="status" aria-live="polite" hidden></div>
     </div>
   </section>
 </div>
@@ -1626,7 +1668,11 @@ button{ font-family:inherit; }
         var card = actBtn.closest ? actBtn.closest('.card') : null;
         if(!card) return;
         if(actBtn.getAttribute('data-act') === 'inquire'){
-          inquiryJump(card.dataset.kind + ':' + card.dataset.id, 0);
+          if(card.dataset.kind === 'tour' && card.dataset.id === 'private'){
+            openCustom(actBtn);
+          } else {
+            inquiryJump(card.dataset.kind + ':' + card.dataset.id, 0);
+          }
         } else {
           openSheet(card.dataset.kind, card.dataset.id, actBtn);
         }
@@ -1645,6 +1691,19 @@ button{ font-family:inherit; }
     if(e.target && e.target.getAttribute && e.target.getAttribute('data-close') !== null){ lastTrigger = null; closeSheet(); }
   });
   document.addEventListener('keydown', function(e){
+    if(customOpen){
+      if(e.key === 'Escape'){ customLastTrigger = null; closeCustom(); return; }
+      if(e.key === 'Tab'){
+        var cnodes = customRoot.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        var clist = [];
+        for(var ci = 0; ci < cnodes.length; ci++){ if(cnodes[ci].offsetParent !== null) clist.push(cnodes[ci]); }
+        if(!clist.length) return;
+        var cfirst = clist[0], clast = clist[clist.length - 1];
+        if(e.shiftKey && document.activeElement === cfirst){ e.preventDefault(); clast.focus(); }
+        else if(!e.shiftKey && document.activeElement === clast){ e.preventDefault(); cfirst.focus(); }
+      }
+      return;
+    }
     if(!sheetOpen) return;
     if(e.key === 'Escape'){ lastTrigger = null; closeSheet(); return; }
     if(e.key === 'Tab'){
@@ -1735,7 +1794,6 @@ button{ font-family:inherit; }
   var form = $('inquiryForm');
   var receipt = $('receipt');
   var contactInput = $('f-contact');
-  var contactLabel = $('contactLabel');
   var dateInput = $('f-date');
   var msgInput = $('f-msg');
   var picked = $('picked');
@@ -1744,11 +1802,7 @@ button{ font-family:inherit; }
   var guests = 2;
   var GUEST_MIN = 1, GUEST_MAX = 10;
 
-  var CHANNELS = {
-    Email:     { label: 'Email address',    ph: 'you@email.com',                 type: 'email', mode: 'email', ac: 'email' },
-    WhatsApp:  { label: 'WhatsApp number',  ph: '+82 10 1234 5678 (with country code)', type: 'tel', mode: 'tel', ac: 'tel' },
-    Instagram: { label: 'Instagram handle', ph: '@your_handle',                  type: 'text',  mode: 'text', ac: 'off' }
-  };
+  var CHANNEL = 'Instagram';
 
   /* interest select options */
   sel.innerHTML = '<option value="">Not sure yet</option>' +
@@ -1796,34 +1850,7 @@ button{ font-family:inherit; }
   gPlus.addEventListener('click', function(){ if(guests < GUEST_MAX){ guests++; renderGuests(); } });
   renderGuests();
 
-  /* channel switch */
-  function currentChannel(){
-    var r = form.querySelector('input[name="channel"]:checked');
-    return r ? r.value : 'Email';
-  }
-  function syncChannel(){
-    var c = CHANNELS[currentChannel()] || CHANNELS.Email;
-    contactLabel.textContent = c.label;
-    contactInput.placeholder = c.ph;
-    contactInput.type = c.type;
-    contactInput.setAttribute('inputmode', c.mode);
-    contactInput.setAttribute('autocomplete', c.ac);
-  }
-  var channelRadios = form.querySelectorAll('input[name="channel"]');
-  for(var r = 0; r < channelRadios.length; r++){
-    channelRadios[r].addEventListener('change', function(){
-      syncChannel();
-      clearErr($('field-contact'), $('err-contact'), contactInput);
-    });
-  }
-  syncChannel();
-
-  /* date min = today */
-  (function(){
-    var d = new Date();
-    var y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
-    dateInput.min = y + '-' + m + '-' + dd;
-  })();
+  /* contact method is Instagram only — channel is fixed */
 
   /* validation helpers */
   function setErr(fieldEl, errEl, inputEl, msg){
@@ -1844,13 +1871,257 @@ button{ font-family:inherit; }
   /* CTA inside the detail sheet → auto-select interest + jump to form */
   sheetCta.addEventListener('click', function(){
     var val = sheetCta.dataset.value;
+    var opener = lastTrigger;
     sheetCta.disabled = true;
     lastTrigger = null;
     closeSheet();
-    inquiryJump(val, 140);
+    if(val === 'tour:private'){
+      openCustom(opener);
+    } else {
+      inquiryJump(val, 140);
+    }
     setTimeout(function(){ sheetCta.disabled = false; }, 620);
   });
   formCard.addEventListener('animationend', function(){ formCard.classList.remove('flash'); });
+
+  /* ============================================================
+     PRIVATE CUSTOM INQUIRY MODAL
+     ============================================================ */
+  var customRoot = $('customRoot');
+  var customClose = $('customClose');
+  var customScroll = $('customScroll');
+  var customFormWrap = $('customFormWrap');
+  var customForm = $('customForm');
+  var customReceipt = $('customReceipt');
+  var cName = $('c-name');
+  var cContact = $('c-contact');
+  var cDate = $('c-date');
+  var cBrief = $('c-brief');
+  var cMinus = $('cMinus');
+  var cPlus = $('cPlus');
+  var cGuestsVal = $('cGuestsVal');
+  var customSubmit = $('customSubmit');
+  var customAlert = $('customAlert');
+  var customBtnHtml = customSubmit ? customSubmit.innerHTML : 'Send Private Inquiry';
+  var customGuests = 2;
+  var customOpen = false;
+  var customSending = false;
+  var customPendingRef = '';
+  var customLastTrigger = null;
+
+  function renderCustomGuests(){
+    cGuestsVal.textContent = String(customGuests);
+    cMinus.disabled = customGuests <= GUEST_MIN;
+    cPlus.disabled = customGuests >= GUEST_MAX;
+  }
+  cMinus.addEventListener('click', function(){ if(customGuests > GUEST_MIN){ customGuests--; renderCustomGuests(); } });
+  cPlus.addEventListener('click', function(){ if(customGuests < GUEST_MAX){ customGuests++; renderCustomGuests(); } });
+  renderCustomGuests();
+
+  function openCustom(trigger){
+    customLastTrigger = trigger || null;
+    if(!customReceipt.hidden){
+      customForm.reset();
+      customGuests = 2;
+      renderCustomGuests();
+      clearErr($('cfield-name'), $('cerr-name'), cName);
+      clearErr($('cfield-contact'), $('cerr-contact'), cContact);
+      customPendingRef = '';
+      clearCustomAlert();
+      setCustomSending(false);
+    }
+    customReceipt.hidden = true;
+    customFormWrap.hidden = false;
+    customRoot.classList.add('open');
+    customRoot.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('no-scroll');
+    document.body.classList.add('no-scroll');
+    customOpen = true;
+    if(customScroll) customScroll.scrollTop = 0;
+    setTimeout(function(){ try{ customClose.focus({ preventScroll:true }); }catch(e){ try{ customClose.focus(); }catch(e2){} } }, 60);
+  }
+
+  function closeCustom(){
+    if(!customOpen) return;
+    customOpen = false;
+    customRoot.classList.remove('open');
+    customRoot.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('no-scroll');
+    document.body.classList.remove('no-scroll');
+    if(customLastTrigger && customLastTrigger.focus){
+      try{ customLastTrigger.focus({ preventScroll:true }); }catch(e){}
+    }
+  }
+
+  customClose.addEventListener('click', function(){ customLastTrigger = null; closeCustom(); });
+  customRoot.addEventListener('click', function(e){
+    if(e.target && e.target.getAttribute && e.target.getAttribute('data-custom-close') !== null){ customLastTrigger = null; closeCustom(); }
+  });
+  cName.addEventListener('input', function(){ clearErr($('cfield-name'), $('cerr-name'), cName); });
+  cContact.addEventListener('input', function(){ clearErr($('cfield-contact'), $('cerr-contact'), cContact); });
+
+  function setCustomSending(on){
+    customSending = on;
+    if(customSubmit){
+      customSubmit.disabled = on;
+      customSubmit.innerHTML = on ? 'Sending...' : customBtnHtml;
+      if(on) customSubmit.setAttribute('aria-busy', 'true');
+      else customSubmit.removeAttribute('aria-busy');
+    }
+  }
+  function clearCustomAlert(){
+    if(!customAlert) return;
+    customAlert.hidden = true;
+    customAlert.innerHTML = '';
+  }
+  function customMailtoHref(obj){
+    var subject = '[Mino in Jeju] Private Custom Inquiry (' + obj.ref + ')';
+    var lines = [
+      'Name: ' + obj.name,
+      'Preferred contact: Instagram · ' + obj.contact,
+      'Preferred date: ' + fmtDate(obj.date),
+      'Guests: ' + obj.guests,
+      'Interest: Private Custom Inquiry',
+      'Reference code: ' + obj.ref
+    ];
+    if(obj.message) lines.push('Notes: ' + obj.message);
+    return 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+  function showCustomError(obj){
+    if(!customAlert) return;
+    customAlert.innerHTML =
+      '<p><strong>We couldn’t send your inquiry just now.</strong> Please check your connection and try again — or email us directly at <a href="' + esc(customMailtoHref(obj)) + '">' + OWNER_EMAIL + '</a> and we’ll get right back to you.</p>' +
+      '<p>Your reference code is <strong>' + esc(obj.ref) + '</strong> — please mention it if you write to us.</p>';
+    customAlert.hidden = false;
+    try{ if(customAlert.scrollIntoView) customAlert.scrollIntoView({ behavior:'smooth', block:'nearest' }); }catch(e){}
+  }
+
+  function showCustomReceipt(obj, stored){
+    customReceipt.innerHTML =
+      '<div class="stamp" aria-hidden="true">Received</div>' +
+      '<h3 class="r-title">Thank you, ' + esc(obj.firstName) + '.</h3>' +
+      '<p class="r-sub">Your private custom inquiry is in. We usually reply within 24 hours (KST) via Instagram DM with a route and a price for your group.</p>' +
+      '<dl class="r-rows">' +
+        '<div><dt>Reference</dt><dd><span class="mono">' + esc(obj.ref) + '</span></dd></div>' +
+        '<div><dt>Interest</dt><dd>Private Custom Inquiry</dd></div>' +
+        '<div><dt>Date</dt><dd>' + esc(fmtDate(obj.date)) + '</dd></div>' +
+        '<div><dt>Guests</dt><dd>' + esc(obj.guests) + '</dd></div>' +
+        '<div><dt>Contact</dt><dd>Instagram · ' + esc(obj.contact) + '</dd></div>' +
+        (obj.message ? '<div><dt>Notes</dt><dd>' + esc(obj.message) + '</dd></div>' : '') +
+      '</dl>' +
+      '<div class="r-actions"><button type="button" class="btn btn-ghost" id="customNew">Send another inquiry</button></div>' +
+      '<p class="form-fine" style="text-align:left; margin-top:16px;">' +
+        (stored
+          ? 'We’ve sent your private custom inquiry to Mino in Jeju and saved a backup copy in this browser under <code>inquiry:' + esc(obj.ref) + '</code>. We usually reply within 24 hours (KST) via Instagram DM.'
+          : 'We’ve sent your private custom inquiry to Mino in Jeju. We usually reply within 24 hours (KST) via Instagram DM.') +
+      '</p>';
+    customFormWrap.hidden = true;
+    customReceipt.hidden = false;
+    if(customScroll) customScroll.scrollTop = 0;
+    var btn = $('customNew');
+    if(btn) btn.addEventListener('click', function(){
+      customReceipt.hidden = true;
+      customFormWrap.hidden = false;
+      customForm.reset();
+      customGuests = 2;
+      renderCustomGuests();
+      clearErr($('cfield-name'), $('cerr-name'), cName);
+      clearErr($('cfield-contact'), $('cerr-contact'), cContact);
+      customPendingRef = '';
+      clearCustomAlert();
+      setCustomSending(false);
+      if(customScroll) customScroll.scrollTop = 0;
+      setTimeout(function(){ try{ cName.focus({ preventScroll:true }); }catch(e){} }, 60);
+    });
+  }
+
+  customForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(customSending) return;
+    var ok = true;
+    var firstBad = null;
+
+    var cNameVal = cName.value.trim();
+    if(!cNameVal){
+      setErr($('cfield-name'), $('cerr-name'), cName, 'Please tell us your name so we know who we’re replying to.');
+      ok = false; firstBad = firstBad || cName;
+    }
+    var cContactVal = cContact.value.trim();
+    if(!cContactVal){
+      setErr($('cfield-contact'), $('cerr-contact'), cContact, 'Please add your Instagram handle so we can reply.');
+      ok = false; firstBad = firstBad || cContact;
+    } else if(cContactVal.replace(/^@+/, '').length < 2 || /\s/.test(cContactVal)){
+      setErr($('cfield-contact'), $('cerr-contact'), cContact, 'Type your Instagram handle, e.g. @your_instagram.');
+      ok = false; firstBad = firstBad || cContact;
+    }
+    if(!ok){
+      if(firstBad && firstBad.focus) firstBad.focus();
+      return;
+    }
+
+    var ref = customPendingRef || makeRef('custom');
+    customPendingRef = ref;
+    var obj = {
+      ref: ref,
+      createdAt: new Date().toISOString(),
+      name: cNameVal,
+      firstName: cNameVal.split(/\s+/)[0],
+      channel: CHANNEL,
+      contact: cContactVal,
+      date: cDate.value.trim() || 'Flexible',
+      guests: customGuests,
+      interest: 'tour:private',
+      interestKind: 'tour',
+      interestLabel: 'Private Custom Inquiry',
+      message: cBrief.value.trim()
+    };
+
+    var payload = {
+      name: obj.name,
+      channel: obj.channel,
+      contact: obj.contact,
+      preferred_date: obj.date || 'Flexible',
+      guests: obj.guests,
+      interest: 'Private Custom Inquiry',
+      reference_code: obj.ref,
+      notes: obj.message,
+      _subject: '[Mino in Jeju] Private Custom Inquiry (' + obj.ref + ')',
+      _template: 'table'
+    };
+
+    clearCustomAlert();
+    setCustomSending(true);
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.text().then(function(txt){
+        var data = null;
+        try{ data = JSON.parse(txt); }catch(e){}
+        if(!res.ok) throw new Error((data && data.message) || ('HTTP ' + res.status));
+        if(data && (data.success === false || data.success === 'false')) throw new Error(data.message || 'The form service rejected the submission.');
+        return data;
+      });
+    }).then(function(){
+      var stored = false;
+      try{
+        localStorage.setItem(PREFIX + ref, JSON.stringify(obj));
+        stored = true;
+      }catch(err){ stored = false; }
+      customPendingRef = '';
+      setCustomSending(false);
+      showCustomReceipt(obj, stored);
+      renderSaved();
+    }).catch(function(){
+      setCustomSending(false);
+      showCustomError(obj);
+    });
+  });
 
   /* ============================================================
      INQUIRY DELIVERY (FormSubmit → minokidoki7@gmail.com)
@@ -1925,12 +2196,15 @@ button{ font-family:inherit; }
     }catch(e){ return ''; }
   }
   function fmtDate(v){
-    if(!v) return 'Flexible — help me pick';
-    var d = new Date(v + 'T00:00:00');
-    if(isNaN(d.getTime())) return v;
-    try{
-      return d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short', year:'numeric' });
-    }catch(e){ return v; }
+    var s = (v == null ? '' : String(v)).trim();
+    if(!s) return 'Flexible';
+    var d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(s) ? s + 'T00:00:00' : s);
+    if(!isNaN(d.getTime())){
+      try{
+        return d.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric', year:'numeric' });
+      }catch(e){}
+    }
+    return s;
   }
   function renderSaved(){
     var list = readSaved();
@@ -1950,7 +2224,7 @@ button{ font-family:inherit; }
   function makeRef(kind){
     var d = new Date();
     var stamp = '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-    var prefix = kind === 'stay' ? 'MJ-STAY-' : 'MJ-';
+    var prefix = kind === 'stay' ? 'MJ-STAY-' : (kind === 'custom' ? 'MJ-CUSTOM-' : 'MJ-');
     var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     var ref;
     var tries = 0;
@@ -1993,8 +2267,8 @@ button{ font-family:inherit; }
       '<div class="r-actions"><button type="button" class="btn btn-ghost" id="rNew">Send another inquiry</button></div>' +
       '<p class="form-fine" style="text-align:left; margin-top:16px;">' +
         (stored
-          ? 'We’ve sent your ' + (isStay ? 'stay request' : 'inquiry') + ' to Mino in Jeju and saved a backup copy in this browser under <code>inquiry:' + esc(obj.ref) + '</code>. We usually reply within 24 hours (KST) via Email or WhatsApp.'
-          : 'We’ve sent your ' + (isStay ? 'stay request' : 'inquiry') + ' to Mino in Jeju. We usually reply within 24 hours (KST) via Email or WhatsApp.') +
+          ? 'We’ve sent your ' + (isStay ? 'stay request' : 'inquiry') + ' to Mino in Jeju and saved a backup copy in this browser under <code>inquiry:' + esc(obj.ref) + '</code>. We usually reply within 24 hours (KST) via Instagram DM.'
+          : 'We’ve sent your ' + (isStay ? 'stay request' : 'inquiry') + ' to Mino in Jeju. We usually reply within 24 hours (KST) via Instagram DM.') +
       '</p>';
     form.hidden = true;
     receipt.hidden = false;
@@ -2005,7 +2279,6 @@ button{ font-family:inherit; }
       form.reset();
       guests = 2;
       renderGuests();
-      syncChannel();
       clearErr($('field-name'), $('err-name'), nameInput);
       clearErr($('field-contact'), $('err-contact'), contactInput);
       sel.value = '';
@@ -2033,18 +2306,14 @@ button{ font-family:inherit; }
       ok = false; firstBad = firstBad || nameInput;
     }
 
-    var channel = currentChannel();
+    var channel = CHANNEL;
     var contactVal = contactInput.value.trim();
     var cField = $('field-contact'), cErr = $('err-contact');
     if(!contactVal){
-      var need = channel === 'Email' ? 'email address' : (channel === 'WhatsApp' ? 'WhatsApp number' : 'Instagram handle');
-      setErr(cField, cErr, contactInput, 'Please add your ' + need + ' so we can reply.');
+      setErr(cField, cErr, contactInput, 'Please add your Instagram handle so we can reply.');
       ok = false; firstBad = firstBad || contactInput;
-    } else if(channel === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contactVal)){
-      setErr(cField, cErr, contactInput, 'That email doesn’t look quite right — check for a typo.');
-      ok = false; firstBad = firstBad || contactInput;
-    } else if(channel === 'Instagram' && contactVal.replace('@', '').length < 2){
-      setErr(cField, cErr, contactInput, 'Type your Instagram handle, e.g. @your_handle.');
+    } else if(contactVal.replace(/^@+/, '').length < 2 || /\s/.test(contactVal)){
+      setErr(cField, cErr, contactInput, 'Type your Instagram handle, e.g. @your_instagram.');
       ok = false; firstBad = firstBad || contactInput;
     }
 
@@ -2067,7 +2336,7 @@ button{ font-family:inherit; }
       firstName: nameVal.split(/\s+/)[0],
       channel: channel,
       contact: contactVal,
-      date: dateInput.value || '',
+      date: dateInput.value.trim() || 'Flexible',
       guests: guests,
       interest: interestVal,
       interestKind: kind,

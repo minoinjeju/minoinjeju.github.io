@@ -282,12 +282,13 @@ button{ font-family:inherit; }
 .hero-panel{
   width:min(100%, 520px);
   margin:0;
-  padding:clamp(16px,3.6vw,28px) clamp(18px,4vw,34px) clamp(16px,3.2vw,26px);
+  padding:clamp(22px, 3.6vw, 34px) clamp(26px, 4.5vw, 44px);
   border-radius:2px;
-  background:rgba(249,252,251,.92);
-  -webkit-backdrop-filter:blur(16px) saturate(1.2); backdrop-filter:blur(16px) saturate(1.2);
-  border:1px solid rgba(255,255,255,.72);
-  box-shadow:0 26px 60px -36px rgba(12,54,46,.45);
+  background:radial-gradient(ellipse at center, rgba(226, 246, 239, 0.94) 0%, rgba(226, 246, 239, 0.74) 48%, rgba(226, 246, 239, 0) 78%);
+  border:0;
+  box-shadow:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none;
+  text-shadow:0 1px 8px rgba(255,255,255,0.6);
 }
 .hero h1{
   margin:0 0 clamp(8px, 1.6vw, 12px); max-width:none; margin-inline:auto;
@@ -306,49 +307,56 @@ button{ font-family:inherit; }
 .hero-sub{ margin:0 auto; max-width:30em; font-size:clamp(.9rem, 2.2vw, 1.02rem); line-height:1.6; color:var(--text-2); }
 
 @media (min-width:900px){
-  .hero-frame{ height:clamp(600px, 48.6vw, 700px); }
-  .hero-panel{ background:rgba(249,252,251,.9); }
-  /* desktop scatter — all 38 oil-painting prints packed across the pastel emerald tabletop */
-  .snap-1{ width:clamp(157px, 14.3vw, 215px); left:33.0%; top:49.7%; --rot:4.1deg; z-index:1; }
-  .snap-2{ width:clamp(157px, 14.3vw, 215px); left:28.0%; top:15.1%; --rot:1.1deg; z-index:5; }
-  .snap-3{ width:clamp(176px, 16.3vw, 245px); left:30.4%; top:-5.5%; --rot:-1.5deg; z-index:5; }
-  .snap-4{ width:clamp(157px, 14.3vw, 215px); left:31.3%; top:32.2%; --rot:-3.0deg; z-index:4; }
-  .snap-5{ width:clamp(176px, 16.3vw, 245px); left:75.0%; top:44.6%; --rot:-0.1deg; z-index:4; }
-  .snap-6{ width:clamp(137px, 12.1vw, 183px); left:60.8%; top:31.4%; --rot:-0.4deg; z-index:3; }
-  .snap-7{ width:clamp(137px, 12.1vw, 183px); left:2.1%; top:34.0%; --rot:-5.7deg; z-index:4; }
-  .snap-8{ width:clamp(157px, 14.3vw, 215px); left:46.5%; top:31.9%; --rot:1.4deg; z-index:1; }
-  .snap-9{ width:clamp(157px, 14.3vw, 215px); left:18.0%; top:84.2%; --rot:-4.6deg; z-index:2; }
-  .snap-10{ width:clamp(137px, 12.1vw, 183px); left:72.9%; top:0.4%; --rot:-5.5deg; z-index:8; }
-  .snap-11{ width:clamp(157px, 14.3vw, 215px); left:72.4%; top:61.9%; --rot:-0.2deg; z-index:4; }
-  .snap-12{ width:clamp(176px, 16.3vw, 245px); left:72.2%; top:8.9%; --rot:-3.0deg; z-index:3; }
-  .snap-13{ width:clamp(137px, 12.1vw, 183px); left:15.5%; top:50.3%; --rot:1.4deg; z-index:2; }
-  .snap-14{ width:clamp(157px, 14.3vw, 215px); left:58.8%; top:-2.4%; --rot:0.7deg; z-index:5; }
-  .snap-15{ width:clamp(176px, 16.3vw, 245px); left:27.6%; top:62.1%; --rot:-6.2deg; z-index:5; }
-  .snap-16{ width:clamp(157px, 14.3vw, 215px); left:85.3%; top:-3.6%; --rot:-2.3deg; z-index:3; }
-  .snap-17{ width:clamp(137px, 12.1vw, 183px); left:59.1%; top:13.8%; --rot:0.1deg; z-index:6; }
+  .hero-frame{ height:clamp(632px, calc(452px + 20vw), 734px); }
+  /* desktop scatter — all 39 oil-painting prints evenly tiled around the centre copy, no stacking */
+  .snap-1{ width:clamp(89px, 9.86vw, 142px); left:89.68%; top:79.33%; --rot:3.2deg; z-index:8; }
+  .snap-2{ width:clamp(99px, 10.97vw, 158px); left:78.12%; top:3.19%; --rot:-0.9deg; z-index:2; }
+  .snap-3{ width:clamp(78px, 8.61vw, 124px); left:68.27%; top:0.35%; --rot:1.2deg; z-index:2; }
+  .snap-4{ width:clamp(64px, 7.09vw, 102px); left:1.35%; top:0.25%; --rot:-2.0deg; z-index:2; }
+  .snap-5{ width:clamp(78px, 8.69vw, 125px); left:0.27%; top:19.86%; --rot:-2.8deg; z-index:8; }
+  .snap-6{ width:clamp(56px, 6.27vw, 90px); left:67.05%; top:26.49%; --rot:2.4deg; z-index:2; }
+  .snap-7{ width:clamp(78px, 8.61vw, 124px); left:91.07%; top:0.59%; --rot:-2.4deg; z-index:2; }
+  .snap-8{ width:clamp(67px, 7.50vw, 108px); left:10.78%; top:0.15%; --rot:1.2deg; z-index:2; }
+  .snap-9{ width:clamp(98px, 10.94vw, 158px); left:10.11%; top:83.41%; --rot:-1.6deg; z-index:2; }
+  .snap-10{ width:clamp(77px, 8.54vw, 123px); left:83.09%; top:31.52%; --rot:0.9deg; z-index:8; }
+  .snap-11{ width:clamp(64px, 7.08vw, 102px); left:9.49%; top:20.54%; --rot:0.9deg; z-index:2; }
+  .snap-12{ width:clamp(74px, 8.20vw, 118px); left:82.95%; top:55.35%; --rot:-2.0deg; z-index:2; }
+  .snap-13{ width:clamp(64px, 7.10vw, 102px); left:1.41%; top:43.77%; --rot:3.2deg; z-index:2; }
+  .snap-14{ width:clamp(69px, 7.62vw, 110px); left:92.14%; top:31.47%; --rot:2.8deg; z-index:2; }
+  .snap-15{ width:clamp(69px, 7.67vw, 110px); left:8.58%; top:62.01%; --rot:3.2deg; z-index:2; }
+  .snap-16{ width:clamp(80px, 8.89vw, 128px); left:77.88%; top:79.30%; --rot:0.5deg; z-index:2; }
+  .snap-17{ width:clamp(63px, 6.99vw, 101px); left:24.88%; top:48.39%; --rot:0.9deg; z-index:2; }
   .snap-18{ display:none; }
-  .snap-19{ width:clamp(176px, 16.3vw, 245px); left:87.2%; top:14.2%; --rot:4.2deg; z-index:3; }
-  .snap-20{ width:clamp(137px, 12.1vw, 183px); left:46.4%; top:78.7%; --rot:3.0deg; z-index:3; }
-  .snap-21{ width:clamp(157px, 14.3vw, 215px); left:70.9%; top:77.9%; --rot:4.0deg; z-index:2; }
-  .snap-22{ width:clamp(176px, 16.3vw, 245px); left:-0.8%; top:-4.8%; --rot:1.9deg; z-index:3; }
-  .snap-23{ width:clamp(157px, 14.3vw, 215px); left:17.1%; top:59.8%; --rot:4.3deg; z-index:6; }
-  .snap-24{ width:clamp(137px, 12.1vw, 183px); left:85.2%; top:63.5%; --rot:2.1deg; z-index:9; }
-  .snap-25{ width:clamp(157px, 14.3vw, 215px); left:-0.4%; top:9.8%; --rot:-1.5deg; z-index:6; }
-  .snap-26{ width:clamp(176px, 16.3vw, 245px); left:-1.1%; top:44.2%; --rot:-3.0deg; z-index:4; }
-  .snap-27{ width:clamp(137px, 12.1vw, 183px); left:18.8%; top:9.8%; --rot:1.2deg; z-index:2; }
-  .snap-28{ width:clamp(157px, 14.3vw, 215px); left:83.2%; top:44.5%; --rot:-1.2deg; z-index:8; }
-  .snap-29{ width:clamp(137px, 12.1vw, 183px); left:76.4%; top:29.1%; --rot:-0.3deg; z-index:5; }
-  .snap-30{ width:clamp(137px, 12.1vw, 183px); left:0.9%; top:64.8%; --rot:-4.7deg; z-index:2; }
-  .snap-31{ width:clamp(157px, 14.3vw, 215px); left:16.1%; top:31.1%; --rot:-1.4deg; z-index:6; }
-  .snap-32{ width:clamp(176px, 16.3vw, 245px); left:87.5%; top:80.1%; --rot:2.1deg; z-index:5; }
-  .snap-33{ width:clamp(157px, 14.3vw, 215px); left:59.9%; top:81.3%; --rot:-3.2deg; z-index:6; }
-  .snap-34{ width:clamp(137px, 12.1vw, 183px); left:14.2%; top:-5.1%; --rot:1.1deg; z-index:4; }
-  .snap-35{ width:clamp(157px, 14.3vw, 215px); left:31.9%; top:77.5%; --rot:-1.9deg; z-index:3; }
-  .snap-36{ width:clamp(176px, 16.3vw, 245px); left:42.2%; top:14.1%; --rot:2.9deg; z-index:6; }
-  .snap-37{ width:clamp(137px, 12.1vw, 183px); left:0.1%; top:84.2%; --rot:-2.3deg; z-index:4; }
-  .snap-38{ width:clamp(157px, 14.3vw, 215px); left:89.4%; top:31.5%; --rot:-4.2deg; z-index:1; }
-  .snap-39{ width:clamp(157px, 14.3vw, 215px); left:24.5%; top:-1.2%; --rot:-2.6deg; z-index:7; }
-  .snap-40{ width:clamp(157px, 14.3vw, 215px); left:10.5%; top:64.0%; --rot:2.8deg; z-index:7; }
+  .snap-19{ width:clamp(68px, 7.54vw, 109px); left:16.84%; top:50.69%; --rot:-0.5deg; z-index:2; }
+  .snap-20{ width:clamp(64px, 7.08vw, 102px); left:0.23%; top:63.06%; --rot:2.8deg; z-index:2; }
+  .snap-21{ width:clamp(78px, 8.61vw, 124px); left:68.19%; top:75.53%; --rot:3.2deg; z-index:2; }
+  .snap-22{ width:clamp(74px, 8.26vw, 119px); left:91.58%; top:55.04%; --rot:-1.6deg; z-index:2; }
+  .snap-23{ width:clamp(78px, 8.61vw, 124px); left:58.20%; top:2.11%; --rot:-3.2deg; z-index:2; }
+  .snap-24{ width:clamp(79px, 8.78vw, 126px); left:73.89%; top:23.87%; --rot:-0.5deg; z-index:8; }
+  .snap-25{ width:clamp(78px, 8.61vw, 124px); left:20.99%; top:0.64%; --rot:1.6deg; z-index:2; }
+  .snap-26{ width:clamp(72px, 7.96vw, 115px); left:58.55%; top:30.52%; --rot:-2.4deg; z-index:2; }
+  .snap-27{ width:clamp(59px, 6.54vw, 94px); left:68.34%; top:50.42%; --rot:-3.2deg; z-index:2; }
+  .snap-28{ width:clamp(80px, 8.84vw, 127px); left:0.84%; top:82.43%; --rot:-1.6deg; z-index:8; }
+  .snap-29{ width:clamp(64px, 7.13vw, 103px); left:34.44%; top:24.37%; --rot:-2.8deg; z-index:2; }
+  .snap-30{ width:clamp(64px, 7.08vw, 102px); left:75.35%; top:48.25%; --rot:-2.0deg; z-index:2; }
+  .snap-31{ width:clamp(68px, 7.60vw, 109px); left:26.29%; top:27.66%; --rot:1.2deg; z-index:2; }
+  .snap-32{ width:clamp(64px, 7.08vw, 102px); left:45.03%; top:0.04%; --rot:-2.8deg; z-index:2; }
+  .snap-33{ width:clamp(78px, 8.61vw, 124px); left:32.63%; top:0.82%; --rot:-1.2deg; z-index:2; }
+  .snap-34{ width:clamp(55px, 6.09vw, 88px); left:9.75%; top:39.89%; --rot:0.9deg; z-index:2; }
+  .snap-35{ width:clamp(67px, 7.39vw, 106px); left:59.45%; top:80.49%; --rot:1.2deg; z-index:2; }
+  .snap-36{ width:clamp(66px, 7.38vw, 106px); left:40.80%; top:80.47%; --rot:-1.6deg; z-index:2; }
+  .snap-37{ width:clamp(67px, 7.40vw, 107px); left:49.69%; top:80.40%; --rot:0.9deg; z-index:2; }
+  .snap-38{ width:clamp(67px, 7.46vw, 107px); left:32.17%; top:80.37%; --rot:-0.9deg; z-index:2; }
+  .snap-39{ width:clamp(78px, 8.66vw, 125px); left:17.06%; top:24.96%; --rot:-0.9deg; z-index:8; }
+  .snap-40{ width:clamp(89px, 9.86vw, 142px); left:21.77%; top:73.67%; --rot:1.6deg; z-index:8; }
+}
+
+/* compact centre for tablet-landscape & narrow desktop viewports so the collage still frames the copy cleanly */
+@media (min-width:900px) and (max-width:1439px){
+  .hero-frame{ height:clamp(690px, calc(452px + 20vw), 740px); }
+  .hero-friends{ width:clamp(140px, 16.4vw, 206px); }
+  .hero-panel{ width:min(100%, clamp(300px, 35.5vw, 448px)); padding:clamp(16px, 2.4vw, 26px) clamp(20px, 3.2vw, 36px); }
+  .hero-sub{ font-size:clamp(.82rem, 1.9vw, .95rem); }
 }
 
 /* ---------- Tour / Stay selector — lightweight frosted-glass editorial rail ---------- */
@@ -374,9 +382,9 @@ button{ font-family:inherit; }
 .tab{
   -webkit-appearance:none; appearance:none;
   position:relative; z-index:1; min-width:0;
-  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
   min-height:clamp(66px, 9.2vw, 84px);
-  padding:clamp(14px,2.2vw,20px) max(clamp(18px, 4.6vw, 48px), calc((100vw - 1200px) / 2 + clamp(16px, 4.6vw, 48px)));
+  padding:clamp(14px,2.2vw,20px) min(max(clamp(18px, 4.6vw, 48px), calc((100vw - 1200px) / 2 + clamp(16px, 4.6vw, 48px))), calc(25vw - 90px));
   background:transparent;
   border:0; border-radius:0;
   color:var(--ink); cursor:pointer; text-align:left;
@@ -389,8 +397,9 @@ button{ font-family:inherit; }
   content:""; position:absolute; left:0; top:24%; bottom:24%; width:1px; pointer-events:none;
   background:linear-gradient(180deg, rgba(20,80,70,0), rgba(20,80,70,.24) 30%, rgba(20,80,70,.24) 70%, rgba(20,80,70,0));
 }
-.tab-label{ min-width:0; }
+.tab-label{ min-width:0; white-space:nowrap; }
 .tab-arrow{
+  flex:0 0 auto;
   font-family:var(--read); font-weight:500; font-size:.92em; letter-spacing:0; line-height:1;
   color:var(--em); transition:transform .22s ease, color .22s ease;
 }

@@ -138,7 +138,7 @@ button{ font-family:inherit; }
   position:relative; display:flex; align-items:flex-end;
   overflow:hidden; border-radius:2px;
   border:1px solid var(--line); background:var(--bg-2);
-  aspect-ratio:4/6;
+  aspect-ratio:4/5;
 }
 .hero-img{
   position:absolute; inset:0; width:100%; height:100%;
@@ -167,9 +167,9 @@ button{ font-family:inherit; }
   box-shadow:0 30px 70px -46px rgba(4,26,22,.6);
 }
 .hero h1{
-  margin:0 0 12px; max-width:13em;
+  margin:0 0 12px; max-width:14em;
   font-family:var(--disp); font-weight:600;
-  font-size:clamp(1.75rem, 7.5vw, 2.6rem);
+  font-size:clamp(1.62rem, 6.8vw, 2.5rem);
   line-height:1.02; letter-spacing:-.026em;
   color:var(--ink); text-wrap:balance;
 }
@@ -192,7 +192,7 @@ button{ font-family:inherit; }
   .hero-frame{ aspect-ratio:16/11; }
 }
 @media (min-width:860px){
-  .hero-frame{ aspect-ratio:auto; height:clamp(440px, 46vw, 600px); justify-content:flex-start; }
+  .hero-frame{ aspect-ratio:auto; height:clamp(420px, 40vw, 560px); justify-content:flex-start; }
   .hero-img{ object-position:50% 58%; }
   .hero-panel{
     width:min(570px, 62%);
@@ -202,49 +202,44 @@ button{ font-family:inherit; }
   .hero h1{ font-size:clamp(2.35rem, 3.45vw, 3.1rem); margin-bottom:14px; }
 }
 
-/* ---------- explore tabs (editorial rule tabs) ---------- */
-.explore{ padding-top:clamp(18px,3vw,38px); scroll-margin-top:calc(var(--head) + env(safe-area-inset-top) + 8px); }
-.tabbar{
-  position:sticky; top:calc(var(--head) + env(safe-area-inset-top)); z-index:55;
-  margin:0 0 clamp(26px,4.4vw,48px); padding:0;
-  background:rgba(255,255,255,.9);
-  -webkit-backdrop-filter:blur(16px) saturate(1.15); backdrop-filter:blur(16px) saturate(1.15);
-  border-bottom:1px solid var(--line);
-}
+/* ---------- Tour / Stay selector (clean two-button landing) ---------- */
+.section.explore{ padding-top:clamp(22px,3.4vw,44px); scroll-margin-top:calc(var(--head) + env(safe-area-inset-top) + 8px); }
+.chooser{ margin:0 0 clamp(28px,4.6vw,48px); }
 .tabs{
-  display:flex; align-items:stretch; gap:clamp(22px,4vw,46px);
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(10px,1.8vw,18px);
   width:100%; padding:0; background:none; border:0; box-shadow:none; border-radius:0;
-  overflow-x:auto; scrollbar-width:none;
 }
-.tabs::-webkit-scrollbar{ display:none; }
 .tab{
-  -webkit-appearance:none; appearance:none; background:transparent; border:0;
-  border-bottom:2px solid transparent; border-radius:0;
-  display:inline-flex; align-items:center; gap:8px; flex:0 0 auto;
-  min-height:54px; min-width:0; padding:4px 2px 0;
-  font:700 .78rem/1.2 var(--read); letter-spacing:.16em; text-transform:uppercase;
-  color:var(--muted); cursor:pointer; text-align:center; white-space:nowrap;
-  transition:color .2s ease, border-color .2s ease;
+  -webkit-appearance:none; appearance:none;
+  position:relative; min-width:0;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:clamp(74px, 11vw, 96px);
+  padding:clamp(14px,2.4vw,22px) clamp(16px,2.8vw,26px);
+  background:rgba(255,255,255,.78);
+  border:1px solid var(--line-2); border-radius:2px;
+  color:var(--ink); cursor:pointer; text-align:left;
+  font-family:var(--disp); font-weight:600;
+  font-size:clamp(1.1rem, 4.4vw, 1.72rem); line-height:1; letter-spacing:.07em; text-transform:uppercase;
+  transition:background-color .22s ease, border-color .22s ease, color .22s ease, opacity .16s ease;
   -webkit-tap-highlight-color:transparent; touch-action:manipulation;
 }
 .tab-label{ min-width:0; }
-.tab-count{ font-size:.66rem; font-weight:700; letter-spacing:.06em; white-space:nowrap; opacity:.7; }
-.tab:active{ color:var(--ink); }
-.tab[aria-selected="true"]{ color:var(--em-ink); border-bottom-color:var(--em); }
-.tab[aria-selected="true"] .tab-count{ opacity:.9; }
-.tab:not([aria-selected="true"]):hover{ color:var(--ink); }
-.tab:focus-visible{ outline:1.5px solid var(--em-ink); outline-offset:-4px; }
-@media (max-width:520px){
-  .tabs{ gap:16px; }
-  .tab{ font-size:.68rem; letter-spacing:.1em; gap:5px; }
-  .tab-count{ font-size:.6rem; letter-spacing:.02em; }
+.tab-arrow{
+  font-family:var(--read); font-weight:500; font-size:.94em; letter-spacing:0; line-height:1;
+  color:var(--em); transition:transform .22s ease, color .22s ease;
 }
-@media (min-width:720px){
-  .tab{ min-height:58px; font-size:.82rem; }
+.tab:active{ opacity:.88; }
+@media (hover:hover){
+  .tab:not([aria-selected="true"]):hover{ border-color:var(--em); color:var(--em-ink); }
+  .tab:hover .tab-arrow{ transform:translateX(4px); }
 }
+.tab[aria-selected="true"]{ background:var(--em-strong); border-color:var(--em-strong); color:#ffffff; }
+.tab[aria-selected="true"] .tab-arrow{ color:#ffffff; }
+.tab:focus-visible{ outline:1.5px solid var(--em-ink); outline-offset:3px; }
 .tabpanel[hidden]{ display:none; }
 .tabpanel{ animation:panelIn .28s ease both; }
 @keyframes panelIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+#inquire[hidden]{ display:none; }
 
 .panel-head{ display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; margin-bottom:16px; }
 .panel-title{
@@ -851,9 +846,9 @@ button{ font-family:inherit; }
     <nav class="nav" aria-label="Sections">
       <a href="#explore" data-tab-link="tours">Tours</a>
       <a href="#explore" data-tab-link="stays">Stays</a>
-      <a href="#inquire">Inquire</a>
+      <a href="#inquire" data-inquire-link>Inquire</a>
     </nav>
-    <a class="head-cta" href="#inquire">Inquire <span aria-hidden="true">→</span></a>
+    <a class="head-cta" href="#inquire" data-inquire-link>Inquire <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -867,8 +862,8 @@ button{ font-family:inherit; }
         <span class="hero-shade" aria-hidden="true"></span>
         <span class="hero-tag">Black-sand coast · Jeju</span>
         <div class="hero-panel">
-          <h1 id="heroTitle">Salt air, black stone,<br><em>and a little more time.</em></h1>
-          <p class="hero-sub">Mino’s local edit of sunrise coasts, tea-field back roads and stays worth waking up in — for travelers who found us on Instagram.</p>
+          <h1 id="heroTitle">Welcome to<br><em>Minoinjeju.com</em></h1>
+          <p class="hero-sub">I’m here to make your time in Jeju the most fun, happy, and meaningful it can be.</p>
           <p class="hero-meta">
             <span>East &amp; West day tours · $80 / person</span>
             <span>Private custom · On inquiry</span>
@@ -880,17 +875,17 @@ button{ font-family:inherit; }
 
   <!-- ============ EXPLORE: TOURS / STAYS VIEWS ============ -->
   <section class="section explore" id="explore" aria-label="Tours and stays">
-    <div class="tabbar" id="tabbar">
+    <div class="chooser" id="chooser">
       <div class="wrap">
         <div class="tabs" role="tablist" aria-label="Tours and stays">
-          <button type="button" class="tab" role="tab" id="tab-tours" aria-controls="panel-tours" aria-selected="true" data-tab="tours"><span class="tab-label">Day &amp; Private Tours</span> <span class="tab-count">(3)</span></button>
-          <button type="button" class="tab" role="tab" id="tab-stays" aria-controls="panel-stays" aria-selected="false" tabindex="-1" data-tab="stays"><span class="tab-label">Partner Stays</span> <span class="tab-count">(2)</span></button>
+          <button type="button" class="tab" role="tab" id="tab-tours" aria-controls="panel-tours" aria-selected="false" data-tab="tours"><span class="tab-label">Tour</span><span class="tab-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="tab" role="tab" id="tab-stays" aria-controls="panel-stays" aria-selected="false" data-tab="stays"><span class="tab-label">Stay</span><span class="tab-arrow" aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
 
     <div class="wrap">
-      <div class="tabpanel" id="panel-tours" role="tabpanel" aria-labelledby="tab-tours" tabindex="0">
+      <div class="tabpanel" id="panel-tours" role="tabpanel" aria-labelledby="tab-tours" tabindex="0" hidden>
         <div class="panel-head">
           <h2 class="panel-title" id="toursTitle">Featured Jeju Tours</h2>
         </div>
@@ -918,7 +913,7 @@ button{ font-family:inherit; }
   </section>
 
   <!-- ============ INQUIRY ============ -->
-  <section class="section" id="inquire" aria-labelledby="inqTitle">
+  <section class="section" id="inquire" aria-labelledby="inqTitle" hidden>
     <div class="wrap">
       <div class="sec-head">
         <h2 id="inqTitle">Book, or just ask us anything</h2>
@@ -1605,6 +1600,7 @@ button{ font-family:inherit; }
   function inquiryJump(val, delay){
     if(sel) sel.value = val;
     if(typeof syncInterest === 'function') syncInterest();
+    revealInquire();
     setTimeout(function(){
       var target = $('inquire');
       if(target && target.scrollIntoView) target.scrollIntoView({ behavior:'smooth', block:'start' });
@@ -1677,11 +1673,27 @@ button{ font-family:inherit; }
   });
 
   /* ============================================================
-     TOURS / STAYS TABS — two dedicated views
+     TOURS / STAYS — clean two-button landing, reveal on tap
      ============================================================ */
   var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[role="tab"][data-tab]'));
   var tabPanels = { tours: $('panel-tours'), stays: $('panel-stays') };
   var tabLinks = Array.prototype.slice.call(document.querySelectorAll('[data-tab-link]'));
+  var inquireLinks = Array.prototype.slice.call(document.querySelectorAll('[data-inquire-link]'));
+  var exploreSection = $('explore');
+  var inquireSection = $('inquire');
+
+  function prefersReducedMotion(){
+    try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; }
+  }
+  function scrollToSection(target){
+    if(!target || !target.scrollIntoView) return;
+    target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* #inquire starts hidden; reveal it before any scroll to the form */
+  function revealInquire(){
+    if(inquireSection) inquireSection.hidden = false;
+  }
 
   function selectTab(name){
     if(!tabPanels[name]) return;
@@ -1696,12 +1708,19 @@ button{ font-family:inherit; }
     tabLinks.forEach(function(a){
       a.classList.toggle('is-on', a.getAttribute('data-tab-link') === name);
     });
-    try{ sessionStorage.setItem('minoinjeju:tab', name); }catch(e){}
+  }
+
+  /* Tour or Stay: reveal + activate the view, then scroll to it */
+  function openView(name, doScroll){
+    if(!tabPanels[name]) return;
+    selectTab(name);
+    revealInquire();
+    if(doScroll !== false) scrollToSection(exploreSection);
   }
 
   tabButtons.forEach(function(btn, idx){
     btn.addEventListener('click', function(){
-      selectTab(btn.getAttribute('data-tab'));
+      openView(btn.getAttribute('data-tab'));
     });
     btn.addEventListener('keydown', function(e){
       var next = null;
@@ -1712,39 +1731,35 @@ button{ font-family:inherit; }
       if(next === null) return;
       e.preventDefault();
       var target = tabButtons[next];
-      selectTab(target.getAttribute('data-tab'));
+      openView(target.getAttribute('data-tab'), false);
       target.focus();
     });
   });
 
-  function scrollToExplore(){
-    var target = $('explore');
-    if(!target || !target.scrollIntoView) return;
-    var reduce = false;
-    try{ reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  }
-
   tabLinks.forEach(function(a){
     a.addEventListener('click', function(e){
-      var name = a.getAttribute('data-tab-link');
       e.preventDefault();
-      selectTab(name);
-      scrollToExplore();
+      openView(a.getAttribute('data-tab-link'));
     });
   });
 
-  (function initTab(){
-    var start = 'tours';
-    try{
-      var h = (location.hash || '').replace('#', '');
-      if(h === 'tours' || h === 'stays'){ start = h; }
-      else {
-        var saved = sessionStorage.getItem('minoinjeju:tab');
-        if(saved === 'tours' || saved === 'stays') start = saved;
-      }
-    }catch(e){}
-    selectTab(start);
+  inquireLinks.forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      revealInquire();
+      scrollToSection(inquireSection);
+    });
+  });
+
+  /* Initial state — clean landing (Hero + Tour / Stay). Deep links reveal their section. */
+  function applyHash(){
+    var h = (location.hash || '').replace('#', '');
+    if(h === 'tours' || h === 'stays'){ openView(h); }
+    else if(h === 'inquire'){ revealInquire(); scrollToSection(inquireSection); }
+  }
+  (function initView(){
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
   })();
 
   /* ============================================================

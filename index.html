@@ -304,7 +304,7 @@ button{ font-family:inherit; }
   font-size:clamp(1.3rem, 1.14rem + .5vw, 1.48rem); line-height:1.14; letter-spacing:-.008em;
   color:var(--ink); text-wrap:balance;
 }
-/* Explicit second line so East & West course titles wrap identically at every width */
+/* Second title line ("East Coast" / "Jeju Tour") so tour titles align at every width */
 .course-sub{ display:block; }
 .card-price{ display:flex; align-items:baseline; gap:5px; margin:0 0 10px; line-height:1; }
 .card-price .amount{
@@ -327,23 +327,19 @@ button{ font-family:inherit; }
 }
 .tour-card .tag{ background:var(--em-soft); border-color:var(--em-line); color:#0b5f57; }
 .stay-card .tag{ background:#e4f6f3; border-color:#bee4de; color:#07524b; }
-.card-blurb{
-  margin:0 0 12px; font-size:.88rem; line-height:1.55; color:var(--muted);
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-}
 .stay-why{
   margin:0 0 10px; font-family:var(--disp); font-style:italic; font-size:.96rem; line-height:1.42; color:var(--text-2);
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
 }
 .card-actions{
-  margin-top:auto; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;
+  margin-top:auto; display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px;
   padding-top:12px; border-top:1px solid var(--line);
 }
 .btn-card{
   -webkit-appearance:none; appearance:none;
   display:inline-flex; align-items:center; justify-content:center; gap:4px;
-  min-height:44px; padding:0 8px; border-radius:999px;
-  font:700 .84rem/1 var(--read); white-space:nowrap;
+  min-height:48px; padding:0 12px; border-radius:999px;
+  font:700 .92rem/1 var(--read); white-space:nowrap;
   border:1px solid transparent; cursor:pointer;
   transition:background-color .18s ease, border-color .18s ease, transform .12s ease;
   -webkit-tap-highlight-color:transparent; touch-action:manipulation;
@@ -351,29 +347,10 @@ button{ font-family:inherit; }
 .btn-card:active{ transform:scale(.95); }
 .btn-details{ background:var(--card); border-color:var(--line-2); color:var(--ink); }
 .btn-details:hover{ background:var(--bg-2); }
-.btn-inquire{ background:var(--em-strong); color:#ffffff; }
+.btn-inquire{ background:var(--em-strong); color:#ffffff; box-shadow:0 12px 22px -14px rgba(15,118,110,.9); }
 .btn-inquire:hover{ background:var(--em-hover); }
-
-/* ---------- lede ---------- */
-.lede{ padding-top:clamp(48px, 8vw, 96px); }
-.lede-grid{ display:grid; gap:18px; }
-.lede h2{
-  margin:0; max-width:16em;
-  font-family:var(--disp); font-weight:700;
-  font-size:clamp(1.7rem, 4.4vw, 2.75rem); line-height:1.12; letter-spacing:-.014em;
-  color:var(--ink); text-wrap:balance;
-}
-.lede h2 em{ font-style:italic; color:var(--em-ink); }
-.lede p{ margin:0 0 12px; font-size:1rem; line-height:1.7; color:var(--muted); max-width:38em; }
-.lede-sign{ font-family:var(--disp); font-style:italic; font-size:1.04rem; color:var(--em-ink) !important; margin-bottom:0 !important; }
-.lede-photo{
-  position:relative; margin:clamp(22px, 3.6vw, 38px) 0 0;
-  border-radius:18px; overflow:hidden; border:1px solid var(--line); background:var(--bg-2);
-}
-.lede-photo img{ display:block; width:100%; aspect-ratio:2.2/1; object-fit:cover; object-position:50% 55%; }
-@media (min-width:900px){
-  .lede-grid{ grid-template-columns:1.05fr .95fr; gap:56px; align-items:end; }
-}
+.btn-card .arrow{ display:inline-block; transition:transform .2s ease; }
+.btn-inquire:hover .arrow, .btn-inquire:active .arrow{ transform:translateX(3px); }
 
 /* ---------- sections ---------- */
 .section{ padding-top:clamp(52px, 8.5vw, 100px); scroll-margin-top:calc(var(--head) + 10px); }
@@ -386,53 +363,6 @@ button{ font-family:inherit; }
 }
 .sec-sub{ margin:0; flex:1 1 260px; max-width:420px; font-size:.95rem; line-height:1.65; color:var(--muted); }
 @media (min-width:900px){ .sec-sub{ text-align:right; } }
-
-/* ---------- why + field notes ---------- */
-.why-grid{ display:grid; gap:34px; }
-.pillars{ list-style:none; margin:0; padding:0; }
-.pillars li{
-  display:grid; grid-template-columns:auto 1fr; gap:14px;
-  padding:18px 0; border-top:1px solid var(--line);
-}
-.pillars li:last-child{ border-bottom:1px solid var(--line); }
-.p-no{ font-family:var(--disp); font-style:italic; font-weight:700; font-size:1.15rem; color:var(--em-ink); line-height:1.4; }
-.pillars h3{ margin:0 0 4px; font-family:var(--disp); font-weight:700; font-size:1.3rem; line-height:1.2; color:var(--ink); }
-.pillars p{ margin:0; font-size:.93rem; line-height:1.65; color:var(--muted); }
-
-.paper-card{
-  position:relative;
-  background:var(--em-soft-2);
-  border:1px solid #cfe6e1;
-  border-radius:6px;
-  padding:26px 22px 20px;
-  box-shadow:0 24px 44px -30px rgba(15,42,38,.4), 0 1px 0 rgba(255,255,255,.85) inset;
-  transform:rotate(-.45deg);
-}
-.paper-card::before{
-  content:""; position:absolute; top:-11px; left:50%; width:88px; height:22px;
-  transform:translateX(-50%) rotate(1.4deg);
-  background:rgba(13,148,136,.45);
-  box-shadow:0 1px 3px rgba(15,42,38,.12);
-}
-.paper-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:4px; }
-.paper-card h3{ margin:0; font-family:var(--disp); font-weight:700; font-size:1.55rem; line-height:1.15; letter-spacing:-.008em; color:var(--ink); }
-.paper-tag{ font-family:var(--disp); font-style:italic; font-size:.92rem; color:#3f5f5a; }
-.paper-rule{ height:2px; background:var(--em); width:44px; margin:10px 0 4px; }
-.tips{ list-style:none; margin:0; padding:0; }
-.tips li{
-  display:grid; grid-template-columns:24px 1fr; gap:10px;
-  padding:11px 0; border-bottom:1px dashed #c9dfda;
-}
-.tips li:last-child{ border-bottom:0; padding-bottom:2px; }
-.t-no{ font-family:var(--disp); font-style:italic; font-weight:700; font-size:1.12rem; color:var(--em-ink); line-height:1.5; }
-.tips p{ margin:0; font-size:.92rem; line-height:1.56; color:#26302e; }
-.tips strong{ font-weight:700; }
-.paper-foot{ margin:14px 0 0; font-family:var(--disp); font-style:italic; font-size:.9rem; color:#3f5f5a; text-align:right; }
-@media (min-width:940px){
-  .why-grid{ grid-template-columns:1.02fr .98fr; gap:56px; align-items:start; }
-  .paper-card{ margin-top:8px; }
-}
-
 /* ---------- inquiry ---------- */
 .inq-grid{ display:grid; gap:28px; }
 .inq-copy p{ margin:0 0 16px; font-size:1rem; line-height:1.7; color:var(--muted); max-width:32em; }
@@ -831,7 +761,6 @@ button{ font-family:inherit; }
     <nav class="nav" aria-label="Sections">
       <a href="#explore" data-tab-link="tours">Tours</a>
       <a href="#explore" data-tab-link="stays">Stays</a>
-      <a href="#notes">Tips</a>
       <a href="#inquire">Inquire</a>
     </nav>
     <a class="head-cta" href="#inquire">Inquire</a>
@@ -889,76 +818,6 @@ button{ font-family:inherit; }
           </span>
         </div>
         <div class="grid stays-grid" id="staysGrid"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ LEDE ============ -->
-  <section class="lede" aria-label="Introduction">
-    <div class="wrap">
-      <div class="lede-grid">
-        <h2>We’re not a booking engine. We’re the people you text <em>when you land in Jeju.</em></h2>
-        <div>
-          <p>This page is the front door of our Instagram account. Above you’ll find our two Jeju day tours — East and West, $80 per person — a private custom tour made to order, and a short list of stays we’ve hand-picked and actually trust. Pick what sounds like your kind of day — or tell us your dates and we’ll build something around you.</p>
-          <p class="lede-sign">— Mino, in Jeju</p>
-        </div>
-      </div>
-      <figure class="lede-photo">
-        <img src="local-story.jpg" alt="Travelers and Jeju grandmas gathered under a traditional roof on a rainy day" loading="lazy" decoding="async">
-        <figcaption class="hero-tag">Local story · Travelers &amp; Jeju grandmas</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ WHY + TIPS ============ -->
-  <section class="section" id="notes" aria-labelledby="notesTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="notesTitle">Why travel with us</h2>
-        <p class="sec-sub">No call centers, no megaphones, no 40-seat buses. Just a small Jeju crew that loves this island and knows its back roads.</p>
-      </div>
-
-      <div class="why-grid">
-        <ul class="pillars">
-          <li>
-            <span class="p-no" aria-hidden="true">01</span>
-            <div>
-              <h3>Local eyes, not a brochure.</h3>
-              <p>We live here. Every café, trail and stay on this page is somewhere we’d send our own friends — and we tell you honestly when something isn’t worth your day.</p>
-            </div>
-          </li>
-          <li>
-            <span class="p-no" aria-hidden="true">02</span>
-            <div>
-              <h3>Your group, your pace.</h3>
-              <p>Private vans only. Sleep in a little if it’s raining, stay another twenty minutes at the sunset, ask for the bakery you saw on our feed. The day bends around you.</p>
-            </div>
-          </li>
-          <li>
-            <span class="p-no" aria-hidden="true">03</span>
-            <div>
-              <h3>From feed to itinerary.</h3>
-              <p>Screenshot what you loved on our Instagram and send it with your inquiry. We’ll tell you whether it fits in your dates — and build the route that gets you there.</p>
-            </div>
-          </li>
-        </ul>
-
-        <aside class="paper-card" aria-labelledby="tipsTitle">
-          <div class="paper-head">
-            <h3 id="tipsTitle">Quick Jeju tips</h3>
-            <span class="paper-tag">field notes</span>
-          </div>
-          <div class="paper-rule" aria-hidden="true"></div>
-          <ol class="tips">
-            <li><span class="t-no" aria-hidden="true">1</span><p><strong>Pick one side of the island per day.</strong> East and west are further apart than they look on the map. A private van or a rental car saves you hours.</p></li>
-            <li><span class="t-no" aria-hidden="true">2</span><p><strong>Sunrise is worth the alarm.</strong> Seongsan Ilchulbong at dawn is the one thing no photo prepares you for.</p></li>
-            <li><span class="t-no" aria-hidden="true">3</span><p><strong>Weather turns fast.</strong> Wind and snow can close Hallasan trails and ferries — we check the forecast the night before every tour.</p></li>
-            <li><span class="t-no" aria-hidden="true">4</span><p><strong>Cards everywhere, cash for markets.</strong> T-money works on city buses; Kakao T is the ride-hail app; most cafés take cards.</p></li>
-            <li><span class="t-no" aria-hidden="true">5</span><p><strong>Book stays early in July–August and holidays.</strong> Spring and late autumn are quieter, cheaper and just as beautiful.</p></li>
-            <li><span class="t-no" aria-hidden="true">6</span><p><strong>Don’t over-plan.</strong> Leave one afternoon for a tangerine field and a long café stop — that’s the Jeju people remember.</p></li>
-          </ol>
-          <p class="paper-foot">— stuck to our fridge door</p>
-        </aside>
       </div>
     </div>
   </section>
@@ -1130,7 +989,7 @@ button{ font-family:inherit; }
      ============================================================ */
   var PLATES = {};
 
-  /* West Course — Hallasan crater on a bright morning above green tea rows */
+  /* West Coast — Hallasan crater on a bright morning above green tea rows */
   PLATES.halla =
     '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
       '<defs>' +
@@ -1316,11 +1175,11 @@ button{ font-family:inherit; }
   var TOURS = [
     {
       no: '01', id: 'east',
-      name: 'Jeju Day Tour — East Course',
-      titleMain: 'Jeju Day Tour',
-      titleSub: '— East Course',
-      optionLabel: 'Day Tour — East ($80/person)',
-      cta: 'Inquire East Day Tour',
+      name: 'East Coast Jeju Tour',
+      titleMain: 'East Coast',
+      titleSub: 'Jeju Tour',
+      optionLabel: 'East Coast Jeju Tour ($80/person)',
+      cta: 'Inquire East Coast Tour',
       cardMeta: 'East Jeju · Full day',
       collage: 'east',
       photos: [
@@ -1330,34 +1189,33 @@ button{ font-family:inherit; }
         { cls: 'sun',     src: 'east-sun.jpg',     pos: '50% 50%', alt: 'A red sun hanging low over the sea beyond a dark basalt shore' }
       ],
       price: '$80', priceSmall: '/ person', priceKind: 'money',
-      tags: ['Seongsan Ilchulbong', 'Seopjikoji', 'Woljeongri Beach'],
-      blurb: 'Sunrise at Seongsan Ilchulbong, the cliffs of Seopjikoji and a long coffee by turquoise water — one unhurried day on Jeju’s east coast.',
-      summary: 'Our classic east-coast day. Start before dawn and watch the sun rise over Seongsan Ilchulbong, then wind slowly down the coast — lava cliffs, white-sand coves and a long café stop — all in one unhurried day with your own private van and local driver-guide.',
-      itineraryTitle: 'A typical day on the East Course',
+      tags: ['Seongsan', 'Seopjikoji', 'Woljeongri'],
+      summary: 'East coast highlights in one full day — Seongsan Ilchulbong sunrise, Seopjikoji cliffs and Woljeongri Beach. Private van and local driver-guide included.',
+      itineraryTitle: 'Day plan',
       duration: 'Full day',
       group: 'Private group',
       itinerary: [
-        { t: '05:40', title: 'Pickup from your hotel', text: 'Jeju City, Seogwipo or the airport area — just tell us where you’re staying.' },
-        { t: '06:40', title: 'Seongsan Ilchulbong sunrise', text: 'A gentle 20-minute climb to the crater rim for the sun breaking over the east coast. We check the exact sunrise time for your date.' },
-        { t: '08:30', title: 'Breakfast in Seongsan', text: 'Abalone porridge, haenyeo gimbap or a proper bowl of noodle soup — your driver knows the good spots.' },
-        { t: '10:00', title: 'Seopjikoji & the lighthouse', text: 'Cliff walk with views back to the crater and out to the sea stacks.' },
-        { t: '11:30', title: 'Woljeongri Beach', text: 'White sand, turquoise water and one of the coast’s best cafés for a slow coffee.' },
-        { t: '13:00', title: 'Lunch', text: 'Grilled black pork, seafood pasta or sashimi — we’ll book a local table for your group (own cost).' },
-        { t: '14:40', title: 'Manjanggul Lava Tube', text: 'Walk through an ancient lava tunnel — optional and weather permitting.' },
-        { t: '16:20', title: 'Drop-off', text: 'Back to your hotel, the airport, or anywhere along the east–city route.' }
+        { t: '05:40', title: 'Hotel pickup', text: 'Jeju City, Seogwipo or the airport area.' },
+        { t: '06:40', title: 'Seongsan Ilchulbong sunrise', text: '20-minute climb to the crater rim.' },
+        { t: '08:30', title: 'Breakfast in Seongsan', text: 'Abalone porridge, haenyeo gimbap or noodles.' },
+        { t: '10:00', title: 'Seopjikoji & lighthouse', text: 'Cliff walk with sea views.' },
+        { t: '11:30', title: 'Woljeongri Beach', text: 'White sand, turquoise water, café stop.' },
+        { t: '13:00', title: 'Lunch', text: 'Black pork, seafood or sashimi (own cost).' },
+        { t: '14:40', title: 'Manjanggul Lava Tube', text: 'Optional, weather permitting.' },
+        { t: '16:20', title: 'Drop-off', text: 'Hotel, airport or along the east–city route.' }
       ],
-      included: ['Private air-conditioned van for your group only', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'Bottled water and hot barley tea'],
-      excluded: ['Meals & café drinks', 'Entrance fees (Seongsan Ilchulbong, Manjanggul Lava Tube)', 'Travel insurance'],
-      priceNote: '$80 per person for the East Course day tour. Entrance fees, meals and drinks are paid on the spot. Send us your dates and group size and we’ll confirm availability.',
-      note: 'This is our usual East Course route — sunrise time, wind and trail closures can shift the order of the day. We confirm the schedule the night before.'
+      included: ['Private air-conditioned van', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'Bottled water & barley tea'],
+      excluded: ['Meals & café drinks', 'Entrance fees (Seongsan Ilchulbong, Manjanggul)', 'Travel insurance'],
+      priceNote: '$80 per person. Entrance fees, meals and drinks are paid on the spot. Send your dates and group size to confirm availability.',
+      note: 'Sunrise time, wind and trail closures can shift the order of the day. We confirm the schedule the night before.'
     },
     {
       no: '02', id: 'west',
-      name: 'Jeju Day Tour — West Course',
-      titleMain: 'Jeju Day Tour',
-      titleSub: '— West Course',
-      optionLabel: 'Day Tour — West ($80/person)',
-      cta: 'Inquire West Day Tour',
+      name: 'West Coast Jeju Tour',
+      titleMain: 'West Coast',
+      titleSub: 'Jeju Tour',
+      optionLabel: 'West Coast Jeju Tour ($80/person)',
+      cta: 'Inquire West Coast Tour',
       cardMeta: 'West Jeju · Full day',
       collage: 'west',
       photos: [
@@ -1367,51 +1225,49 @@ button{ font-family:inherit; }
         { cls: 'sunset',      src: 'west-sunset.jpg',      pos: '50% 50%', alt: 'A red sun setting over the sea, silhouetting a breakwater and two people' }
       ],
       price: '$80', priceSmall: '/ person', priceKind: 'money',
-      tags: ['Hallasan trail', 'O’sulloc tea fields', 'Sanbangsan'],
-      blurb: 'A quiet morning on Hallasan, then emerald tea rows at O’sulloc and the lava dome of Sanbangsan — the wide-open west side of Jeju.',
-      summary: 'Jeju’s heart is Hallasan, and we give it a proper morning. Walk an easy-to-moderate trail with your guide — Yeongsil on clear days, Eorimok if there’s snow — then trade mountain air for the rolling green tea fields of O’sulloc and a long country lunch, finishing with Sanbangsan and the Yongmeori coast.',
-      itineraryTitle: 'A typical day on the West Course',
+      tags: ['Hallasan', 'O’sulloc', 'Sanbangsan'],
+      summary: 'West coast highlights in one full day — Hallasan’s Yeongsil trail, O’sulloc tea fields and Sanbangsan. Private van and local driver-guide included.',
+      itineraryTitle: 'Day plan',
       duration: 'Full day',
       group: 'Private group',
       itinerary: [
-        { t: '08:20', title: 'Hotel pickup', text: 'Jeju City, Seogwipo or anywhere along the western route.' },
-        { t: '09:15', title: 'Yeongsil Trail, Hallasan', text: '1.5–2 hours at an easy pace through pine forest to the cliff walls of Yeongsil. Your guide walks with you and knows where the views open up.' },
-        { t: '11:45', title: 'Mountain village stop', text: 'A quick warm-up — hot yuja tea or coffee at a hillside café.' },
-        { t: '12:15', title: 'Country lunch', text: 'Jeju black-pork noodles or a home-style set menu in a small local restaurant (own cost).' },
-        { t: '13:45', title: 'O’sulloc Tea Museum', text: 'Rolling green tea rows, the tea museum and a tasting flight of Jeju green and fermented teas.' },
-        { t: '15:15', title: 'Innisfree Jeju House', text: 'Green-tea desserts and a garden walk right next door.' },
-        { t: '16:00', title: 'Sanbangsan & Yongmeori Coast', text: 'A dramatic lava dome over the sea — photo stop, weather permitting.' },
-        { t: '16:50', title: 'Drop-off', text: 'Back at your hotel, or straight to the airport.' }
+        { t: '08:20', title: 'Hotel pickup', text: 'Jeju City, Seogwipo or along the west route.' },
+        { t: '09:15', title: 'Yeongsil Trail, Hallasan', text: '1.5–2 hrs, easy pace, pine forest to the cliffs.' },
+        { t: '11:45', title: 'Mountain village stop', text: 'Yuja tea or coffee at a hillside café.' },
+        { t: '12:15', title: 'Country lunch', text: 'Black-pork noodles or a home-style set (own cost).' },
+        { t: '13:45', title: 'O’sulloc Tea Museum', text: 'Green tea rows, museum and tea tasting.' },
+        { t: '15:15', title: 'Innisfree Jeju House', text: 'Green-tea desserts and a garden walk.' },
+        { t: '16:00', title: 'Sanbangsan & Yongmeori Coast', text: 'Lava dome over the sea — photo stop, weather permitting.' },
+        { t: '16:50', title: 'Drop-off', text: 'Hotel or the airport.' }
       ],
-      included: ['Private air-conditioned van for your group only', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'Bottled water and hot barley tea'],
+      included: ['Private air-conditioned van', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'Bottled water & barley tea'],
       excluded: ['Lunch & café drinks', 'O’sulloc tea tasting', 'Trail equipment', 'Travel insurance'],
-      priceNote: '$80 per person for the West Course day tour. Entrance fees, meals, drinks and any tea tasting are paid on the spot. Send us your dates and group size and we’ll confirm availability.',
-      note: 'Hallasan trails can close in heavy snow or strong wind. If they do, we reroute the morning to a quiet coastal oreum walk — no charge for the change.'
+      priceNote: '$80 per person. Entrance fees, meals, drinks and tea tasting are paid on the spot. Send your dates and group size to confirm availability.',
+      note: 'Hallasan trails can close in heavy snow or wind. If they do, we reroute the morning to a quiet coastal oreum walk — no extra charge.'
     },
     {
       no: '03', id: 'private',
       name: 'Private Custom Inquiry',
       optionLabel: 'Private Custom Inquiry',
       cta: 'Send Private Inquiry',
-      cardMeta: 'Anywhere in Jeju · Flexible',
+      cardMeta: 'Custom · Flexible',
       plate: 'custom',
       alt: 'Illustration of a small emerald van driving a coastal road past green hills and the sea',
       price: 'On inquiry', priceKind: 'say',
-      tags: ['Your own route', 'Private van', 'Priced on request'],
-      blurb: 'Somewhere specific in mind — a proposal spot, a photo day, a village your family comes from? Tell us and we’ll build a private day around you.',
-      summary: 'The island is yours. Tell us the places you’ve saved, your pace and who’s travelling with you, and we’ll shape a private route for the day. There is no set price for this one — send an inquiry and we’ll reply with a plan and a price for your group.',
-      itineraryTitle: 'How a custom tour works',
+      tags: ['Your route', 'Private van', 'Flexible'],
+      summary: 'Your own private day in Jeju — you choose the places and pace, we plan the route and quote for your group.',
+      itineraryTitle: 'How it works',
       duration: 'Flexible',
       group: 'Your group only',
       itinerary: [
-        { t: '01', title: 'Tell us your idea', text: 'Send your dates, group size and anything you’ve saved from our Instagram.' },
-        { t: '02', title: 'We design the route', text: 'We come back with a day plan and a fixed price for your group.' },
-        { t: '03', title: 'You confirm', text: 'Once it feels right, we hold the date and pick you up from your hotel.' }
+        { t: '01', title: 'Tell us your idea', text: 'Dates, group size and anything you’ve saved from Instagram.' },
+        { t: '02', title: 'We design the route', text: 'A day plan and a fixed price for your group.' },
+        { t: '03', title: 'You confirm', text: 'We hold the date and pick you up at your hotel.' }
       ],
-      included: ['Private air-conditioned van for your group only', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'A route built around your interests'],
+      included: ['Private air-conditioned van', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'Route built around your interests'],
       excluded: ['Meals, drinks and entrance fees', 'Accommodation', 'Travel insurance'],
-      priceNote: 'The Private Custom Inquiry has no set rate — it is priced for your group, your dates and the route you choose. Send an inquiry and we’ll reply with a plan and a quote.',
-      note: 'Tell us your must-sees and we’ll tell you honestly what fits into one day — and what is better saved for next time.'
+      priceNote: 'No set rate — priced for your group, dates and route. Send an inquiry and we’ll reply with a plan and a quote.',
+      note: 'Tell us your must-sees and we’ll tell you honestly what fits in one day — and what to save for next time.'
     }
   ];
 
@@ -1523,10 +1379,9 @@ button{ font-family:inherit; }
         '<h3 class="card-title">' + titleHtml(t) + '</h3>' +
         priceHtml(t) +
         '<div class="tags">' + t.tags.slice(0, 3).map(function(x){ return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' +
-        '<p class="card-blurb">' + esc(t.blurb) + '</p>' +
         '<div class="card-actions">' +
-          '<button type="button" class="btn-card btn-details" data-act="details" aria-label="View details: ' + esc(t.name) + '">View Details</button>' +
-          '<button type="button" class="btn-card btn-inquire" data-act="inquire" aria-label="Inquire about ' + esc(t.name) + '">Inquire <span aria-hidden="true">→</span></button>' +
+          '<button type="button" class="btn-card btn-details" data-act="details" aria-label="View details: ' + esc(t.name) + '">Details</button>' +
+          '<button type="button" class="btn-card btn-inquire" data-act="inquire" aria-label="Inquire about ' + esc(t.name) + '">' + (t.id === 'private' ? 'Send Inquiry' : 'Inquire') + ' <span class="arrow" aria-hidden="true">→</span></button>' +
         '</div>' +
       '</div>' +
     '</article>';
@@ -1542,8 +1397,8 @@ button{ font-family:inherit; }
         '<div class="tags">' + s.tags.slice(0, 3).map(function(x){ return '<span class="tag">' + esc(x) + '</span>'; }).join('') + '</div>' +
         '<p class="stay-why">' + esc(s.why) + '</p>' +
         '<div class="card-actions">' +
-          '<button type="button" class="btn-card btn-details" data-act="details" aria-label="View details: ' + esc(s.name) + '">View Details</button>' +
-          '<button type="button" class="btn-card btn-inquire" data-act="inquire" aria-label="Book or inquire about ' + esc(s.name) + '">Book / Inquire <span aria-hidden="true">→</span></button>' +
+          '<button type="button" class="btn-card btn-details" data-act="details" aria-label="View details: ' + esc(s.name) + '">Details</button>' +
+          '<button type="button" class="btn-card btn-inquire" data-act="inquire" aria-label="Book or inquire about ' + esc(s.name) + '">Book / Inquire <span class="arrow" aria-hidden="true">→</span></button>' +
         '</div>' +
       '</div>' +
     '</article>';

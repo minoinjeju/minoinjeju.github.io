@@ -612,6 +612,14 @@ button{ font-family:inherit; }
 }
 /* Second title line ("East Side" / "Jeju Tour") so tour titles align at every width */
 .course-sub{ display:block; font-style:italic; font-weight:400; letter-spacing:-.01em; color:var(--em-ink); }
+/* Subtle clarifying line right under a card title (e.g. the private inquiry card) */
+.title-note{
+  display:block; margin-top:7px;
+  font-family:var(--read); font-style:normal; font-weight:500;
+  font-size:.78rem; line-height:1.48; letter-spacing:0;
+  color:var(--muted); text-wrap:pretty;
+}
+.d-title .title-note{ margin-top:11px; font-size:.9rem; line-height:1.5; max-width:34em; }
 .card-price{ display:flex; align-items:baseline; gap:6px; margin:0 0 12px; line-height:1; }
 .card-price .amount{
   font-family:var(--disp); font-style:italic; font-weight:600;
@@ -1669,6 +1677,8 @@ button{ font-family:inherit; }
     {
       no: '03', id: 'private',
       name: 'Private Custom Inquiry',
+      titleMain: 'Do you have any inquiries?',
+      titleNote: '(Private tour, any other questions about Jeju, anything, etc.)',
       optionLabel: 'Private Custom Inquiry',
       cta: 'Send Private Inquiry',
       cardMeta: 'Custom · Flexible',
@@ -1755,6 +1765,9 @@ button{ font-family:inherit; }
   function titleHtml(item){
     if(item.titleMain && item.titleSub){
       return esc(item.titleMain) + ' <span class="course-sub">' + esc(item.titleSub) + '</span>';
+    }
+    if(item.titleMain && item.titleNote){
+      return esc(item.titleMain) + ' <span class="title-note">' + esc(item.titleNote) + '</span>';
     }
     return esc(item.name);
   }

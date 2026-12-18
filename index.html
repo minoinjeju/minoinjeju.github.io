@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#F6F3EC">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 <style>
 /* ------------------------------------------------------------------
    MINO IN JEJU — EDITORIAL HOSPITALITY EDITION
-   White + Jeju emerald, sharp architectural geometry, hairline rules,
+   Warm cream + Jeju emerald + tangerine accent, sharp architectural geometry, hairline rules,
    generous whitespace and frosted-glass panels over real Jeju imagery.
    Inspired by Valora's editorial hotel language:
      · 2px micro-radius on cards, buttons, inputs, sheets and frames
@@ -27,10 +27,10 @@
 ------------------------------------------------------------------- */
 
 :root{
-  --bg:#ffffff;
-  --bg-2:#f6fbfa;
-  --bg-3:#eaf2f0;
-  --card:#ffffff;
+  --bg:#F6F3EC;
+  --bg-2:#F1EEE4;
+  --bg-3:#E6ECE3;
+  --card:#FAF9F5;
   --line:rgba(15,23,22,.10);
   --line-2:rgba(15,23,22,.18);
   --ink:#111817;
@@ -45,6 +45,8 @@
   --em-soft-2:#f5fbfa;
   --em-line:rgba(13,148,136,.22);
   --red:#b83a2e;
+  --tangerine:#F97316;
+  --tangerine-bright:#FF7A1A;
   --disp:'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --read:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', Roboto, sans-serif;
   --r:2px;
@@ -61,7 +63,12 @@ body{
   font-size:16px;
   line-height:1.62;
   color:var(--ink);
-  background:var(--bg);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(760px 520px at 0% 0%, rgba(255,186,120,.22), rgba(255,186,120,0) 70%),
+    radial-gradient(820px 560px at 100% 90px, rgba(150,208,190,.24), rgba(150,208,190,0) 72%),
+    radial-gradient(700px 520px at 100% 46%, rgba(255,205,160,.12), rgba(255,205,160,0) 72%);
+  background-repeat:no-repeat;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
@@ -97,109 +104,160 @@ button{ font-family:inherit; }
 .site-head{
   position:sticky; top:0; z-index:60;
   padding-top:env(safe-area-inset-top);
-  background:rgba(255,255,255,.86);
+  background:rgba(250,249,245,.88);
   -webkit-backdrop-filter:blur(18px) saturate(1.2); backdrop-filter:blur(18px) saturate(1.2);
   border-bottom:1px solid var(--line);
 }
-.head-in{ display:flex; align-items:center; justify-content:space-between; gap:18px; min-height:var(--head); }
-/* unified one-word wordmark: minoinjeju (one font, one color) */
+.head-in{ display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:var(--head); }
+/* wordmark: mino in Jeju — "Jeju" in tangerine orange */
 .brand{
-  display:inline-flex; align-items:center; min-height:44px;
-  font-family:var(--disp); font-weight:600; font-size:1.32rem; letter-spacing:.012em;
+  display:inline-flex; align-items:baseline; min-height:44px;
+  font-family:var(--disp); font-weight:700; font-size:1.28rem; letter-spacing:-.014em;
   color:var(--ink); text-decoration:none; white-space:nowrap; line-height:1;
-  text-transform:lowercase;
+  padding:12px 0;
 }
-.nav{ display:none; gap:36px; align-items:center; }
+.brand .brand-jeju{ color:var(--tangerine); margin-left:.3em; }
+.nav{ display:flex; gap:clamp(16px,4.4vw,36px); align-items:center; }
 .nav a{
-  position:relative; color:var(--muted); text-decoration:none;
-  font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
-  padding:12px 0; border-bottom:1px solid transparent; margin-bottom:-1px;
+  position:relative; display:inline-flex; align-items:center; min-height:44px;
+  color:var(--muted); text-decoration:none;
+  font-size:clamp(.64rem, 2.6vw, .72rem); font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+  border-bottom:1px solid transparent; margin-bottom:-1px;
   transition:color .2s, border-color .2s;
 }
 .nav a:hover{ color:var(--ink); border-bottom-color:var(--line-2); }
 .nav a.is-on{ color:var(--em-ink); border-bottom-color:var(--em); }
-.head-cta{
-  display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  min-height:44px; padding:0 18px; border-radius:2px;
-  background:var(--em-strong); color:#ffffff; text-decoration:none;
-  font-weight:700; font-size:.7rem; letter-spacing:.16em; text-transform:uppercase;
-  -webkit-tap-highlight-color:transparent;
-  transition:background-color .2s ease;
-}
-.head-cta:active{ background:var(--em-hover); }
-@media (min-width:820px){
-  .nav{ display:flex; }
-  .head-cta{ display:none; }
-}
 
-/* ---------- editorial hero (frosted glass over the coast) ---------- */
-.hero{ padding:clamp(12px,2.4vw,28px) 0 clamp(4px,1.2vw,12px); }
+/* ---------- editorial hero: K-drama photo-table collage ---------- */
+.hero{ padding:clamp(10px,2vw,24px) 0 clamp(4px,1.2vw,12px); }
 .hero-frame{
-  position:relative; display:flex; align-items:flex-end;
-  overflow:hidden; border-radius:2px;
-  border:1px solid var(--line); background:var(--bg-2);
-  aspect-ratio:4/5;
+  position:relative; overflow:hidden; border-radius:2px;
+  border:1px solid var(--line);
+  height:clamp(566px, 152vw, 680px);
+  background-color:#e9dcc4;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.16 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(90% 80% at 12% 6%, rgba(255,243,222,.85), rgba(255,243,222,0) 60%),
+    radial-gradient(80% 80% at 92% 96%, rgba(214,190,152,.55), rgba(214,190,152,0) 62%),
+    repeating-linear-gradient(91deg, rgba(120,86,48,.045) 0 2px, rgba(120,86,48,0) 2px 22px),
+    linear-gradient(155deg, #f0e3cb 0%, #e9dabf 46%, #e3d2b4 100%);
+  background-repeat:no-repeat;
+  isolation:isolate;
 }
-.hero-img{
-  position:absolute; inset:0; width:100%; height:100%;
-  object-fit:cover; object-position:62% 52%;
+.hero-frame::after{
+  content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
+  box-shadow:inset 0 0 90px rgba(86,56,24,.20);
 }
-.hero-shade{
-  position:absolute; inset:0; pointer-events:none;
-  background:linear-gradient(180deg, rgba(6,28,25,0) 34%, rgba(6,28,25,.30) 100%);
+/* printed photos scattered across the warm tabletop */
+.desk-scene{ position:absolute; inset:0; z-index:1; }
+.snap{
+  position:absolute; margin:0; z-index:1;
+  background:#fdfbf6;
+  padding:5px 5px 17px;
+  border-radius:1px;
+  box-shadow:
+    0 1px 1px rgba(74,50,22,.14),
+    0 10px 20px -8px rgba(74,50,22,.34),
+    0 22px 44px -24px rgba(60,38,14,.42);
+  transform:rotate(var(--rot, 0deg));
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
 }
-.hero-tag{
-  position:absolute; z-index:3; top:clamp(10px,2.4vw,20px); left:clamp(10px,2.4vw,20px);
-  font-size:.6rem; font-weight:700; line-height:1.2; letter-spacing:.18em; text-transform:uppercase;
-  padding:8px 11px; border-radius:2px;
-  color:var(--ink); background:rgba(255,255,255,.8); border:1px solid rgba(255,255,255,.72);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+.snap img{ display:block; width:100%; height:100%; object-fit:cover; }
+.snap-1 img{ object-position:50% 40%; }
+.snap-2 img{ object-position:50% 45%; }
+.snap-3 img{ object-position:50% 55%; }
+.snap-4 img{ object-position:50% 45%; }
+.snap-5 img{ object-position:50% 48%; }
+.snap-6 img{ object-position:50% 62%; }
+.snap-7 img{ object-position:50% 55%; }
+.snap-8 img{ object-position:50% 50%; }
+.snap-9 img{ object-position:50% 55%; }
+.snap-10 img{ object-position:50% 50%; }
+.snap-11 img{ object-position:50% 55%; }
+.snap-12 img{ object-position:50% 55%; }
+.snap-13 img{ object-position:50% 55%; }
+.snap-14 img{ object-position:50% 70%; }
+.snap-15 img{ object-position:50% 55%; }
+.snap-16 img{ object-position:50% 55%; }
+
+/* mobile scatter (10 photos) */
+.snap-4, .snap-7, .snap-8, .snap-9, .snap-11, .snap-16{ display:none; }
+.snap-1{ width:clamp(94px, 25vw, 140px); aspect-ratio:1/1; left:34%; top:1%; --rot:-3deg; z-index:1; }
+.snap-2{ width:clamp(140px, 38vw, 215px); aspect-ratio:4/3; left:-5%; top:-2%; --rot:-5deg; z-index:2; }
+.snap-3{ width:clamp(100px, 28vw, 165px); aspect-ratio:3/4; left:-5%; top:25%; --rot:-6deg; z-index:4; }
+.snap-5{ width:clamp(96px, 27vw, 155px); aspect-ratio:3/4; left:1%; top:54%; --rot:4deg; z-index:3; }
+.snap-6{ width:clamp(100px, 28vw, 165px); aspect-ratio:2/3; left:68%; top:67%; --rot:-4deg; z-index:2; }
+.snap-10{ width:clamp(104px, 29vw, 165px); aspect-ratio:3/4; left:66%; top:-3%; --rot:6deg; z-index:3; }
+.snap-12{ width:clamp(100px, 28vw, 165px); aspect-ratio:3/4; left:75%; top:44%; --rot:4deg; z-index:3; }
+.snap-13{ width:clamp(95px, 27vw, 155px); aspect-ratio:3/4; left:82%; top:19%; --rot:5deg; z-index:2; }
+.snap-14{ width:clamp(98px, 28vw, 160px); aspect-ratio:3/4; left:36%; top:80%; --rot:3deg; z-index:1; }
+.snap-15{ width:clamp(100px, 28vw, 160px); aspect-ratio:3/4; left:10%; top:73%; --rot:-3deg; z-index:2; }
+
+/* soft veil + frosted overlay so the title reads cleanly over the photos */
+.hero-veil{
+  position:absolute; inset:0; z-index:4; pointer-events:none;
+  background:radial-gradient(64% 58% at 50% 46%, rgba(246,243,236,.66) 0%, rgba(246,243,236,.32) 46%, rgba(246,243,236,0) 74%);
 }
-.hero-panel{
-  position:relative; z-index:2;
-  width:calc(100% - 2 * clamp(10px,3vw,22px));
-  margin:clamp(10px,3vw,22px);
-  padding:clamp(18px,5vw,30px) clamp(18px,4.8vw,34px) clamp(16px,4.2vw,26px);
+.hero-copy{
+  position:absolute; inset:0; z-index:6;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:clamp(10px,2.2vw,16px);
+  padding:clamp(18px,4.6vw,44px) clamp(12px,3.4vw,40px);
+  text-align:center;
+}
+.hero-mark{
+  display:inline-flex; align-items:baseline; gap:.3em;
+  padding:clamp(8px,1.5vw,13px) clamp(16px,3.2vw,30px);
   border-radius:2px;
-  background:rgba(255,255,255,.70);
-  -webkit-backdrop-filter:blur(14px) saturate(1.35); backdrop-filter:blur(14px) saturate(1.35);
-  border:1px solid rgba(255,255,255,.66);
-  box-shadow:0 30px 70px -46px rgba(4,26,22,.6);
+  background:rgba(12,42,36,.92);
+  color:#fff8ea; text-decoration:none; white-space:nowrap;
+  font-family:var(--disp); font-weight:700;
+  font-size:clamp(1.5rem, 7.4vw, 3.4rem); line-height:1; letter-spacing:-.02em;
+  box-shadow:0 18px 40px -18px rgba(20,32,24,.6), inset 0 0 0 1px rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+.hero-mark .jeju{ color:var(--tangerine-bright); }
+.hero-panel{
+  width:min(100%, 520px);
+  margin:0;
+  padding:clamp(16px,3.6vw,28px) clamp(18px,4vw,34px) clamp(16px,3.2vw,26px);
+  border-radius:2px;
+  background:rgba(250,249,245,.92);
+  -webkit-backdrop-filter:blur(16px) saturate(1.2); backdrop-filter:blur(16px) saturate(1.2);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 26px 60px -36px rgba(60,40,16,.5);
 }
 .hero h1{
-  margin:0 0 12px; max-width:14em;
+  margin:0 0 10px; max-width:14em; margin-inline:auto;
   font-family:var(--disp); font-weight:600;
-  font-size:clamp(1.62rem, 6.8vw, 2.5rem);
-  line-height:1.02; letter-spacing:-.026em;
+  font-size:clamp(1.55rem, 6.4vw, 2.5rem);
+  line-height:1.04; letter-spacing:-.026em;
   color:var(--ink); text-wrap:balance;
 }
 .hero h1 em{ font-style:italic; font-weight:400; color:var(--em-ink); }
-.hero-sub{ margin:0; max-width:36em; font-size:clamp(.94rem, 2.3vw, 1.04rem); line-height:1.6; color:var(--text-2); }
-.hero-meta{
-  display:flex; flex-wrap:wrap; align-items:center; gap:5px 0;
-  margin:16px 0 0; padding-top:12px;
-  border-top:1px solid rgba(15,23,22,.14);
-  font-size:.6rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; line-height:1.5;
-  color:var(--em-ink);
-}
-.hero-meta span{ padding-right:12px; margin-right:12px; border-right:1px solid var(--line-2); }
-.hero-meta span:last-child{ border-right:0; padding-right:0; margin-right:0; }
-@media (max-width:519px){
-  .hero-meta{ flex-direction:column; align-items:flex-start; gap:5px; }
-  .hero-meta span{ border-right:0; padding-right:0; margin-right:0; }
-}
-@media (min-width:600px){
-  .hero-frame{ aspect-ratio:16/11; }
-}
-@media (min-width:860px){
-  .hero-frame{ aspect-ratio:auto; height:clamp(420px, 40vw, 560px); justify-content:flex-start; }
-  .hero-img{ object-position:50% 58%; }
-  .hero-panel{
-    width:min(570px, 62%);
-    margin:clamp(24px,3.2vw,44px);
-    padding:clamp(28px,3vw,42px) clamp(26px,3vw,40px) clamp(24px,2.6vw,34px);
-  }
-  .hero h1{ font-size:clamp(2.35rem, 3.45vw, 3.1rem); margin-bottom:14px; }
+.hero-sub{ margin:0 auto; max-width:30em; font-size:clamp(.9rem, 2.2vw, 1.02rem); line-height:1.6; color:var(--text-2); }
+
+@media (min-width:900px){
+  .hero-frame{ height:clamp(600px, 46vw, 660px); }
+  .hero-panel{ background:rgba(250,249,245,.9); }
+  /* desktop scatter (all 16 photos) */
+  .snap-4, .snap-7, .snap-8, .snap-9, .snap-11, .snap-16{ display:block; }
+  .snap-1{ width:140px; left:40%; top:-5%; --rot:-6deg; z-index:1; }
+  .snap-2{ width:215px; left:19.5%; top:3%; --rot:3deg; z-index:2; }
+  .snap-3{ width:155px; left:2%; top:30%; --rot:-6deg; z-index:4; }
+  .snap-4{ width:155px; left:-1%; top:67%; --rot:-3deg; z-index:5; }
+  .snap-5{ width:140px; left:13%; top:52%; --rot:4deg; z-index:3; }
+  .snap-6{ width:145px; left:24.5%; top:70%; --rot:-4deg; z-index:2; }
+  .snap-7{ width:140px; left:88.5%; top:67%; --rot:3deg; z-index:3; }
+  .snap-8{ width:140px; left:56%; top:-8%; --rot:5deg; z-index:1; }
+  .snap-9{ width:215px; left:2%; top:-5%; --rot:-4deg; z-index:1; }
+  .snap-10{ width:150px; left:84%; top:4%; --rot:6deg; z-index:3; }
+  .snap-11{ width:140px; left:77%; top:56%; --rot:-5deg; z-index:3; }
+  .snap-12{ width:150px; left:86%; top:36%; --rot:5deg; z-index:4; }
+  .snap-13{ width:145px; left:53%; top:74%; --rot:-6deg; z-index:1; }
+  .snap-14{ width:150px; left:67.5%; top:67%; --rot:4deg; z-index:2; }
+  .snap-15{ width:145px; left:44%; top:78%; --rot:2deg; z-index:1; }
+  .snap-16{ width:130px; left:70%; top:-6%; --rot:-4deg; z-index:2; }
 }
 
 /* ---------- Tour / Stay selector (clean two-button landing) ---------- */
@@ -215,7 +273,7 @@ button{ font-family:inherit; }
   display:flex; align-items:center; justify-content:space-between; gap:12px;
   min-height:clamp(74px, 11vw, 96px);
   padding:clamp(14px,2.4vw,22px) clamp(16px,2.8vw,26px);
-  background:rgba(255,255,255,.78);
+  background:rgba(250,249,245,.82);
   border:1px solid var(--line-2); border-radius:2px;
   color:var(--ink); cursor:pointer; text-align:left;
   font-family:var(--disp); font-weight:600;
@@ -299,7 +357,7 @@ button{ font-family:inherit; }
   position:absolute; left:14px; top:14px; z-index:2;
   font-family:var(--disp); font-style:italic; font-weight:600; font-size:.8rem; line-height:1;
   letter-spacing:.04em; padding:6px 9px; border-radius:2px;
-  color:var(--ink); background:rgba(255,255,255,.82);
+  color:var(--ink); background:rgba(250,249,245,.86);
   border:1px solid rgba(255,255,255,.72);
   -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
 }
@@ -441,7 +499,7 @@ button{ font-family:inherit; }
 .form-card{
   position:relative;
   scroll-margin-top:calc(var(--head) + 16px);
-  background:rgba(255,255,255,.68);
+  background:rgba(250,249,245,.76);
   -webkit-backdrop-filter:blur(16px) saturate(1.25); backdrop-filter:blur(16px) saturate(1.25);
   border:1px solid var(--line);
   border-radius:2px;
@@ -540,7 +598,7 @@ button{ font-family:inherit; }
 }
 .select-wrap select{ padding-right:30px; cursor:pointer; }
 .select-wrap select optgroup{ color:var(--dim); font-weight:700; font-size:.8rem; }
-.select-wrap select option{ color:var(--ink); background:#ffffff; font-weight:400; }
+.select-wrap select option{ color:var(--ink); background:#faf9f5; font-weight:400; }
 
 .stepper{
   display:flex; align-items:center; justify-content:space-between; gap:8px;
@@ -574,8 +632,8 @@ button{ font-family:inherit; }
   font-family:var(--disp); font-style:italic; font-weight:600; font-size:.98rem; letter-spacing:.02em;
   color:var(--em-ink);
   border:1.5px solid var(--em-ink);
-  box-shadow:inset 0 0 0 2.5px #ffffff, inset 0 0 0 3.5px var(--em-ink);
-  background:rgba(255,255,255,.62);
+  box-shadow:inset 0 0 0 2.5px #faf9f5, inset 0 0 0 3.5px var(--em-ink);
+  background:rgba(250,249,245,.66);
   transform:rotate(-11deg);
   animation:stampIn .52s cubic-bezier(.2,1.35,.4,1) both;
   pointer-events:none;
@@ -679,13 +737,13 @@ button{ font-family:inherit; }
   position:absolute; top:14px; right:14px; z-index:6;
   width:44px; height:44px; border-radius:2px;
   display:flex; align-items:center; justify-content:center;
-  background:rgba(255,255,255,.84); border:1px solid rgba(15,23,22,.14);
+  background:rgba(250,249,245,.88); border:1px solid rgba(15,23,22,.14);
   color:var(--ink); font-size:.92rem; line-height:1; cursor:pointer;
   -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
   -webkit-tap-highlight-color:transparent;
   transition:background-color .2s, border-color .2s, color .2s;
 }
-.sheet-close:hover{ background:#fff; border-color:var(--em); color:var(--em-ink); }
+.sheet-close:hover{ background:#fcfbf7; border-color:var(--em); color:var(--em-ink); }
 .sheet-close:active{ opacity:.8; }
 .sheet-scroll{
   flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
@@ -693,7 +751,7 @@ button{ font-family:inherit; }
 .sheet-foot{
   flex:0 0 auto; display:flex; justify-content:center; gap:10px;
   padding:12px clamp(16px,4.5vw,34px) calc(12px + env(safe-area-inset-bottom));
-  background:rgba(255,255,255,.92);
+  background:rgba(250,249,245,.93);
   border-top:1px solid var(--line);
   -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
 }
@@ -842,28 +900,45 @@ button{ font-family:inherit; }
 
 <header class="site-head" id="top">
   <div class="wrap head-in">
-    <a class="brand" href="#top" aria-label="minoinjeju — home">minoinjeju</a>
+    <a class="brand" href="#top" aria-label="mino in Jeju — home">mino in <span class="brand-jeju">Jeju</span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#explore" data-tab-link="tours">Tours</a>
       <a href="#explore" data-tab-link="stays">Stays</a>
-      <a href="#inquire" data-inquire-link>Inquire</a>
     </nav>
-    <a class="head-cta" href="#inquire" data-inquire-link>Inquire <span aria-hidden="true">→</span></a>
   </div>
 </header>
 
 <main>
 
-  <!-- ============ EDITORIAL HERO (frosted glass over the coast) ============ -->
+  <!-- ============ EDITORIAL HERO — K-drama photo-table collage ============ -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap">
       <div class="hero-frame">
-        <img class="hero-img" src="hero-coast.jpg" alt="Black-sand beach and emerald surf curving below a green coastal headland on Jeju Island" fetchpriority="high" decoding="async">
-        <span class="hero-shade" aria-hidden="true"></span>
-        <span class="hero-tag">Black-sand coast · Jeju</span>
-        <div class="hero-panel">
-          <h1 id="heroTitle">Welcome to<br><em>Minoinjeju.com</em></h1>
-          <p class="hero-sub">I’m here to make your time in Jeju the most fun, happy, and meaningful it can be.</p>
+        <div class="desk-scene" aria-hidden="true">
+          <figure class="snap snap-1"><img src="hero-art-01.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-2"><img src="hero-art-02.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-3"><img src="hero-art-03.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-4"><img src="hero-art-04.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-5"><img src="hero-art-05.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-6"><img src="hero-art-06.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-7"><img src="hero-art-07.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-8"><img src="hero-art-08.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-9"><img src="hero-art-09.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-10"><img src="hero-art-10.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-11"><img src="hero-art-11.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-12"><img src="hero-art-12.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-13"><img src="hero-art-13.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-14"><img src="hero-art-14.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-15"><img src="hero-art-15.jpg" alt="" decoding="async"></figure>
+          <figure class="snap snap-16"><img src="hero-art-16.jpg" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+        <span class="hero-veil" aria-hidden="true"></span>
+        <div class="hero-copy">
+          <a class="hero-mark" href="#top" aria-label="mino in Jeju"><span>mino in</span> <span class="jeju">Jeju</span></a>
+          <div class="hero-panel">
+            <h1 id="heroTitle">Welcome to<br><em>Minoinjeju.com</em></h1>
+            <p class="hero-sub">I’m here to make your time in Jeju the most fun, happy, and meaningful it can be.</p>
+          </div>
         </div>
       </div>
     </div>

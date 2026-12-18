@@ -2077,6 +2077,9 @@ button{ font-family:inherit; }
     };
 
     var payload = {
+      access_key: WEB3FORMS_KEY,
+      from_name: 'Mino in Jeju',
+      subject: '[Mino in Jeju] Private Custom Inquiry (' + obj.ref + ')',
       name: obj.name,
       channel: obj.channel,
       contact: obj.contact,
@@ -2084,9 +2087,7 @@ button{ font-family:inherit; }
       guests: obj.guests,
       interest: 'Private Custom Inquiry',
       reference_code: obj.ref,
-      notes: obj.message,
-      _subject: '[Mino in Jeju] Private Custom Inquiry (' + obj.ref + ')',
-      _template: 'table'
+      notes: obj.message
     };
 
     clearCustomAlert();
@@ -2124,9 +2125,10 @@ button{ font-family:inherit; }
   });
 
   /* ============================================================
-     INQUIRY DELIVERY (FormSubmit → minokidoki7@gmail.com)
+     INQUIRY DELIVERY (Web3Forms → minokidoki7@gmail.com)
      ============================================================ */
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/minokidoki7@gmail.com';
+  var FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+  var WEB3FORMS_KEY = '17de75a0-7e4d-4971-bc38-ff7992cc1c83';
   var OWNER_EMAIL = 'minokidoki7@gmail.com';
   var submitBtn = $('submitBtn');
   var formAlert = $('formAlert');
@@ -2346,6 +2348,9 @@ button{ font-family:inherit; }
 
     var interestText = interestLabel || 'General inquiry';
     var payload = {
+      access_key: WEB3FORMS_KEY,
+      from_name: 'Mino in Jeju',
+      subject: '[Mino in Jeju] New Inquiry: ' + interestText + ' (' + obj.ref + ')',
       name: obj.name,
       channel: obj.channel,
       contact: obj.contact,
@@ -2353,9 +2358,7 @@ button{ font-family:inherit; }
       guests: obj.guests,
       interest: interestText,
       reference_code: obj.ref,
-      notes: obj.message,
-      _subject: '[Mino in Jeju] New Inquiry: ' + interestText + ' (' + obj.ref + ')',
-      _template: 'table'
+      notes: obj.message
     };
 
     clearAlert();

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<meta name="description" content="Mino in Jeju — Day &amp; Private Tours (East &amp; West, $80 per person; custom private tours) and hand-picked Partner Stays in Jeju. www.minoinjeju.com">
+<meta name="description" content="Mino in Jeju — Day &amp; Private Tours (East &amp; West; custom private tours) and hand-picked Partner Stays in Jeju. www.minoinjeju.com">
 <title>Mino in Jeju — Tours &amp; Stays</title>
 <style>
 /* ------------------------------------------------------------------
@@ -27,7 +27,7 @@
      · 2px micro-radius on cards, buttons, inputs, sheets and frames
      · 1px hairline dividers instead of boxy card shadows
      · uppercase micro-labels with wide tracking (ROOM / TOUR style)
-     · inline metadata separated by middots (Seongsan · Seopjikoji · ...)
+     · inline metadata separated by middots (spot · spot · ...)
      · razor-sharp emerald action bars: DETAILS | INQUIRE →
      · frosted glass hero overlay and inquiry panel
    Bricolage Grotesque sets the display titles, Plus Jakarta Sans carries
@@ -209,7 +209,7 @@ button{ font-family:inherit; }
 .snap-15{ width:clamp(83px, 25.1vw, 163px); aspect-ratio:3/4; left:-2.0%; top:69.9%; --rot:1.4deg; z-index:2; }
 .snap-16{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:1/1; left:59.3%; top:71.9%; --rot:2.9deg; z-index:4; }
 .snap-17{ width:clamp(66px, 18.7vw, 127px); aspect-ratio:9/16; left:21.8%; top:-4.0%; --rot:-0.5deg; z-index:4; }
-.snap-18{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:19.0%; top:49.8%; --rot:-4.6deg; z-index:5; }
+.snap-18{ width:clamp(79px, 23.59vw, 155px); aspect-ratio:4/3; left:2.1%; top:19.3%; --rot:3.0deg; z-index:10; }
 .snap-19{ width:clamp(83px, 25.1vw, 163px); aspect-ratio:3/4; left:42.9%; top:68.7%; --rot:-4.4deg; z-index:2; }
 .snap-20{ width:clamp(66px, 18.7vw, 127px); aspect-ratio:3/4; left:-1.5%; top:24.9%; --rot:5.0deg; z-index:5; }
 .snap-21{ width:clamp(75px, 21.8vw, 143px); aspect-ratio:3/4; left:-1.5%; top:61.3%; --rot:3.3deg; z-index:2; }
@@ -251,44 +251,53 @@ button{ font-family:inherit; }
   text-align:center;
 }
 .hero-friends{
-  width:clamp(150px, 38vw, 224px);
+  width:clamp(200px, 50.7vw, 299px);
   margin:0;
   padding:0;
   background:none;
   border:0;
   box-shadow:none;
   -webkit-backdrop-filter:none; backdrop-filter:none;
-  perspective:700px;
-  transform-style:preserve-3d;
 }
+/* GPU-only 2D float (translate3d + rotate on one element) — smooth on iOS Safari as well as desktop */
 .hero-friends img{
   display:block; width:100%; height:auto; border:0; border-radius:0; background:none;
-  transform-origin:50% 56%;
-  transform:translate3d(0, 2px, 0) rotateX(3deg) rotateY(-3deg);
+  transform-origin:50% 58%;
+  -webkit-transform:translate3d(0, 2px, 0) rotate(0deg);
+  transform:translate3d(0, 2px, 0) rotate(0deg);
   filter:
     drop-shadow(0 1px 1px rgba(10,48,42,.22))
     drop-shadow(0 5px 6px rgba(10,48,42,.16))
     drop-shadow(0 16px 18px rgba(10,48,42,.15));
-  animation:friendsFloat 3.6s ease-in-out infinite alternate;
+  -webkit-animation:friendsFloat 4.2s ease-in-out infinite alternate;
+  animation:friendsFloat 4.2s ease-in-out infinite alternate;
   will-change:transform;
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
   transition:transform .35s cubic-bezier(.2,.8,.2,1), filter .4s ease;
 }
-@keyframes friendsFloat{
-  0%{ transform:translate3d(0, 7px, 0) rotateX(6deg) rotateY(-6deg) rotateZ(-2.2deg); }
-  50%{ transform:translate3d(0, -1px, 24px) rotateX(.5deg) rotateY(1.5deg) rotateZ(.4deg); }
-  100%{ transform:translate3d(0, -8px, 0) rotateX(-5deg) rotateY(7deg) rotateZ(2.2deg); }
+@-webkit-keyframes friendsFloat{
+  0%{ -webkit-transform:translate3d(0, 7px, 0) rotate(-2.4deg); transform:translate3d(0, 7px, 0) rotate(-2.4deg); }
+  50%{ -webkit-transform:translate3d(0, -1px, 0) rotate(.4deg); transform:translate3d(0, -1px, 0) rotate(.4deg); }
+  100%{ -webkit-transform:translate3d(0, -9px, 0) rotate(2.4deg); transform:translate3d(0, -9px, 0) rotate(2.4deg); }
 }
-.hero-friends:hover img,
-.hero-friends:active img{
-  animation:none;
-  transform:translate3d(0, -5px, 26px) rotateX(6deg) rotateY(-7deg) rotateZ(-1.2deg) scale(1.025);
-  filter:
-    drop-shadow(0 2px 2px rgba(10,48,42,.22))
-    drop-shadow(0 8px 10px rgba(10,48,42,.16))
-    drop-shadow(0 24px 26px rgba(10,48,42,.16));
+@keyframes friendsFloat{
+  0%{ transform:translate3d(0, 7px, 0) rotate(-2.4deg); }
+  50%{ transform:translate3d(0, -1px, 0) rotate(.4deg); }
+  100%{ transform:translate3d(0, -9px, 0) rotate(2.4deg); }
+}
+/* hover lift only on real hover pointers — on touch screens a tap leaves :hover stuck and would freeze the float */
+@media (hover:hover) and (pointer:fine){
+  .hero-friends:hover img{
+    -webkit-animation:none; animation:none;
+    transform:translate3d(0, -5px, 0) rotate(-1.2deg) scale(1.03);
+    filter:
+      drop-shadow(0 2px 2px rgba(10,48,42,.22))
+      drop-shadow(0 8px 10px rgba(10,48,42,.16))
+      drop-shadow(0 24px 26px rgba(10,48,42,.16));
+  }
 }
 @media (prefers-reduced-motion: reduce){
-  .hero-friends img{ animation:none; transform:rotateX(2deg) rotateY(-2deg); }
+  .hero-friends img{ -webkit-animation:none; animation:none; transform:translate3d(0, 0, 0) rotate(0deg); }
 }
 
 .hero-panel{
@@ -319,58 +328,58 @@ button{ font-family:inherit; }
 .hero-sub{ margin:0 auto; max-width:30em; font-size:clamp(.9rem, 2.2vw, 1.02rem); line-height:1.6; color:var(--text-2); }
 
 @media (min-width:900px){
-  .hero-frame{ height:clamp(632px, calc(452px + 20vw), 734px); }
-  /* desktop scatter — 41 visible oil-painting prints packed lush around the centre copy, slight natural edge overlap (18, 23, 27 hidden; 28 pinned by the Welcome copy at z-index 42) */
-  .snap-1{ width:clamp(101px, 11.25vw, 162px); left:41.04%; top:-4.50%; --rot:3.9deg; z-index:22; }
-  .snap-2{ width:clamp(122px, 13.54vw, 195px); left:7.21%; top:-0.26%; --rot:-3.9deg; z-index:2; }
-  .snap-3{ width:clamp(92px, 10.28vw, 148px); left:70.60%; top:7.77%; --rot:-1.4deg; z-index:18; }
-  .snap-4{ width:clamp(81px, 9.03vw, 130px); left:92.15%; top:75.66%; --rot:-2.3deg; z-index:3; }
-  .snap-5{ width:clamp(98px, 10.83vw, 156px); left:54.83%; top:76.89%; --rot:-0.9deg; z-index:33; }
-  .snap-6{ width:clamp(71px, 7.85vw, 113px); left:51.08%; top:-5.01%; --rot:2.3deg; z-index:27; }
-  .snap-7{ width:clamp(92px, 10.28vw, 148px); left:-1.01%; top:23.13%; --rot:-1.3deg; z-index:4; }
-  .snap-8{ width:clamp(84px, 9.38vw, 135px); left:90.68%; top:-2.31%; --rot:0.0deg; z-index:5; }
-  .snap-9{ width:clamp(122px, 13.54vw, 195px); left:24.98%; top:36.26%; --rot:-0.7deg; z-index:25; }
-  .snap-10{ width:clamp(96px, 10.69vw, 154px); left:35.23%; top:76.78%; --rot:-0.1deg; z-index:40; }
-  .snap-11{ width:clamp(81px, 9.03vw, 130px); left:16.24%; top:23.30%; --rot:3.1deg; z-index:23; }
-  .snap-12{ width:clamp(92px, 10.28vw, 148px); left:8.19%; top:44.60%; --rot:-1.1deg; z-index:24; }
-  .snap-13{ width:clamp(81px, 9.03vw, 130px); left:85.49%; top:11.08%; --rot:4.6deg; z-index:21; }
-  .snap-14{ width:clamp(86px, 9.51vw, 137px); left:16.49%; top:52.13%; --rot:4.0deg; z-index:37; }
-  .snap-15{ width:clamp(86px, 9.58vw, 138px); left:65.90%; top:52.86%; --rot:3.2deg; z-index:20; }
-  .snap-16{ width:clamp(100px, 11.11vw, 160px); left:-0.03%; top:77.06%; --rot:0.3deg; z-index:6; }
-  .snap-17{ width:clamp(79px, 8.75vw, 126px); left:64.65%; top:76.72%; --rot:-0.5deg; z-index:32; }
-  .snap-18{ display:none; }
-  .snap-19{ width:clamp(85px, 9.44vw, 136px); left:73.33%; top:77.36%; --rot:-1.2deg; z-index:7; }
-  .snap-20{ width:clamp(81px, 9.03vw, 130px); left:65.49%; top:-2.00%; --rot:4.7deg; z-index:19; }
-  .snap-21{ width:clamp(92px, 10.28vw, 148px); left:73.79%; top:54.85%; --rot:1.7deg; z-index:28; }
-  .snap-22{ width:clamp(92px, 10.28vw, 148px); left:80.33%; top:-6.11%; --rot:-2.8deg; z-index:8; }
+  .hero-frame{ height:clamp(632px, 50.97vw, 1500px); }
+  /* desktop scatter — 42 visible oil-painting prints packed lush around the centre copy; widths are pure vw so the collage stays just as dense on 1920px+ monitors (23, 27 hidden; 28 pinned by the Welcome copy at top z) */
+  .snap-1{ width:11.25vw; left:41.04%; top:-4.50%; --rot:3.9deg; z-index:23; }
+  .snap-2{ width:13.54vw; left:7.21%; top:-1.62%; --rot:-3.4deg; z-index:2; }
+  .snap-3{ width:10.28vw; left:70.60%; top:7.77%; --rot:-1.9deg; z-index:19; }
+  .snap-4{ width:9.03vw; left:92.15%; top:75.66%; --rot:-1.8deg; z-index:3; }
+  .snap-5{ width:10.83vw; left:54.83%; top:76.89%; --rot:-0.9deg; z-index:34; }
+  .snap-6{ width:7.85vw; left:51.08%; top:-5.01%; --rot:1.8deg; z-index:28; }
+  .snap-7{ width:10.28vw; left:-1.01%; top:21.77%; --rot:-0.8deg; z-index:4; }
+  .snap-8{ width:9.38vw; left:90.68%; top:-2.31%; --rot:-0.5deg; z-index:5; }
+  .snap-9{ width:13.54vw; left:24.98%; top:36.26%; --rot:-0.7deg; z-index:26; }
+  .snap-10{ width:10.69vw; left:35.23%; top:76.78%; --rot:0.4deg; z-index:41; }
+  .snap-11{ width:9.03vw; left:16.24%; top:21.94%; --rot:3.6deg; z-index:24; }
+  .snap-12{ width:10.28vw; left:9.31%; top:40.24%; --rot:-0.6deg; z-index:25; }
+  .snap-13{ width:9.03vw; left:85.49%; top:11.08%; --rot:5.1deg; z-index:22; }
+  .snap-14{ width:9.51vw; left:16.49%; top:52.13%; --rot:4.5deg; z-index:38; }
+  .snap-15{ width:9.58vw; left:65.90%; top:52.86%; --rot:3.2deg; z-index:21; }
+  .snap-16{ width:11.11vw; left:-1.14%; top:78.42%; --rot:-0.2deg; z-index:6; }
+  .snap-17{ width:8.75vw; left:64.65%; top:76.72%; --rot:-1.0deg; z-index:33; }
+  .snap-18{ width:12.50vw; left:3.47%; top:65.74%; --rot:0.5deg; z-index:10; }
+  .snap-19{ width:9.44vw; left:73.33%; top:77.36%; --rot:-1.2deg; z-index:7; }
+  .snap-20{ width:9.03vw; left:65.49%; top:-2.00%; --rot:5.2deg; z-index:20; }
+  .snap-21{ width:10.28vw; left:73.79%; top:54.85%; --rot:1.2deg; z-index:29; }
+  .snap-22{ width:10.28vw; left:80.33%; top:-6.11%; --rot:-3.3deg; z-index:8; }
   .snap-23{ display:none; }
-  .snap-24{ width:clamp(99px, 10.97vw, 158px); left:82.85%; top:73.93%; --rot:0.0deg; z-index:26; }
-  .snap-25{ width:clamp(92px, 10.28vw, 148px); left:-1.03%; top:50.18%; --rot:-0.2deg; z-index:9; }
-  .snap-26{ width:clamp(89px, 9.93vw, 143px); left:58.92%; top:28.16%; --rot:-0.8deg; z-index:14; }
+  .snap-24{ width:10.97vw; left:82.85%; top:73.93%; --rot:0.0deg; z-index:27; }
+  .snap-25{ width:10.28vw; left:-1.03%; top:48.00%; --rot:-0.2deg; z-index:9; }
+  .snap-26{ width:9.93vw; left:58.92%; top:29.52%; --rot:-0.8deg; z-index:15; }
   .snap-27{ display:none; }
-  .snap-28{ width:clamp(98px, 10.83vw, 156px); left:44.58%; top:77.66%; --rot:-1.2deg; z-index:42; }
-  .snap-29{ width:clamp(81px, 9.03vw, 130px); left:24.34%; top:13.15%; --rot:-3.6deg; z-index:31; }
-  .snap-30{ width:clamp(79px, 8.75vw, 126px); left:58.96%; top:-0.54%; --rot:-2.8deg; z-index:15; }
-  .snap-31{ width:clamp(86px, 9.51vw, 137px); left:32.01%; top:18.15%; --rot:1.2deg; z-index:30; }
-  .snap-32{ width:clamp(81px, 9.03vw, 130px); left:31.98%; top:-2.37%; --rot:-4.2deg; z-index:10; }
-  .snap-33{ width:clamp(92px, 10.28vw, 148px); left:77.90%; top:27.17%; --rot:-2.1deg; z-index:17; }
-  .snap-34{ width:clamp(70px, 7.78vw, 112px); left:19.07%; top:75.56%; --rot:-0.6deg; z-index:36; }
-  .snap-35{ width:clamp(83px, 9.24vw, 133px); left:10.01%; top:75.80%; --rot:0.2deg; z-index:41; }
-  .snap-36{ width:clamp(83px, 9.24vw, 133px); left:20.15%; top:-2.41%; --rot:0.6deg; z-index:11; }
-  .snap-37{ width:clamp(83px, 9.24vw, 133px); left:8.04%; top:20.27%; --rot:-0.2deg; z-index:13; }
-  .snap-38{ width:clamp(84px, 9.31vw, 134px); left:27.05%; top:78.09%; --rot:-1.6deg; z-index:39; }
-  .snap-39{ width:clamp(98px, 10.83vw, 156px); left:90.67%; top:23.79%; --rot:-2.4deg; z-index:29; }
-  .snap-40{ width:clamp(101px, 11.25vw, 162px); left:89.88%; top:46.36%; --rot:1.1deg; z-index:34; }
-  .snap-41{ width:clamp(82px, 9.17vw, 132px); left:-0.40%; top:-1.25%; --rot:-0.5deg; z-index:12; }
-  .snap-42{ width:clamp(82px, 9.17vw, 132px); left:68.75%; top:30.52%; --rot:-2.4deg; z-index:16; }
-  .snap-43{ width:clamp(82px, 9.17vw, 132px); left:24.99%; top:57.09%; --rot:1.7deg; z-index:38; }
-  .snap-44{ width:clamp(82px, 9.17vw, 132px); left:82.70%; top:52.54%; --rot:-3.5deg; z-index:35; }
+  .snap-28{ width:10.83vw; left:44.58%; top:77.66%; --rot:-1.2deg; z-index:43; }
+  .snap-29{ width:9.03vw; left:24.34%; top:13.15%; --rot:-4.1deg; z-index:32; }
+  .snap-30{ width:8.75vw; left:58.96%; top:0.82%; --rot:-2.2deg; z-index:16; }
+  .snap-31{ width:9.51vw; left:32.01%; top:18.15%; --rot:1.2deg; z-index:31; }
+  .snap-32{ width:9.03vw; left:31.98%; top:-2.37%; --rot:-4.7deg; z-index:11; }
+  .snap-33{ width:10.28vw; left:77.90%; top:27.17%; --rot:-2.6deg; z-index:18; }
+  .snap-34{ width:7.78vw; left:19.07%; top:75.56%; --rot:-1.1deg; z-index:37; }
+  .snap-35{ width:9.24vw; left:10.01%; top:77.98%; --rot:0.7deg; z-index:42; }
+  .snap-36{ width:9.24vw; left:20.15%; top:-2.41%; --rot:1.1deg; z-index:12; }
+  .snap-37{ width:9.24vw; left:8.73%; top:16.72%; --rot:-0.7deg; z-index:14; }
+  .snap-38{ width:9.31vw; left:27.05%; top:78.09%; --rot:-2.1deg; z-index:40; }
+  .snap-39{ width:10.83vw; left:90.67%; top:23.79%; --rot:-2.9deg; z-index:30; }
+  .snap-40{ width:11.25vw; left:89.88%; top:46.36%; --rot:0.6deg; z-index:35; }
+  .snap-41{ width:9.17vw; left:-0.82%; top:0.11%; --rot:-1.0deg; z-index:13; }
+  .snap-42{ width:9.17vw; left:68.75%; top:30.52%; --rot:-2.4deg; z-index:17; }
+  .snap-43{ width:9.17vw; left:24.99%; top:57.09%; --rot:1.2deg; z-index:39; }
+  .snap-44{ width:9.17vw; left:82.70%; top:52.54%; --rot:-4.0deg; z-index:36; }
 }
 
 /* compact centre for tablet-landscape & narrow desktop viewports so the collage still frames the copy cleanly */
 @media (min-width:900px) and (max-width:1439px){
   .hero-frame{ height:clamp(690px, calc(452px + 20vw), 740px); }
-  .hero-friends{ width:clamp(140px, 16.4vw, 206px); }
+  .hero-friends{ width:clamp(187px, 21.9vw, 275px); }
   .hero-panel{ width:min(100%, clamp(300px, 35.5vw, 448px)); padding:clamp(16px, 2.4vw, 26px) clamp(20px, 3.2vw, 36px); }
   .hero-sub{ font-size:clamp(.82rem, 1.9vw, .95rem); }
 }
@@ -431,14 +440,29 @@ button{ font-family:inherit; }
 }
 .tab[aria-selected="true"] .tab-arrow{ color:#ffffff; }
 .tab:focus-visible{ outline:1.5px solid var(--em-ink); outline-offset:-3px; }
+/* both panels share one grid cell: switching cross-fades in place, so the outer stack height never bounces */
+.panel-stack{ display:grid; grid-template-columns:minmax(0,1fr); }
+.panel-stack > .tabpanel{ grid-area:1 / 1; align-self:start; width:100%; min-width:0; position:relative; z-index:1; }
 .tabpanel{
   display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden;
-  transition:grid-template-rows .48s cubic-bezier(.22, 1, .36, 1), opacity .42s ease, visibility 0s linear .48s;
+  transition:grid-template-rows .62s cubic-bezier(.22, 1, .36, 1), opacity .5s ease, visibility 0s linear .62s;
   will-change:grid-template-rows, opacity;
 }
 .tabpanel.is-open{
   grid-template-rows:1fr; opacity:1; visibility:visible;
-  transition:grid-template-rows .48s cubic-bezier(.22, 1, .36, 1), opacity .42s ease, visibility 0s linear 0s;
+  transition:grid-template-rows .62s cubic-bezier(.22, 1, .36, 1), opacity .5s ease, visibility 0s linear 0s;
+}
+/* switching between Tour and Stay: the outgoing panel keeps its full height while it fades out,
+   then collapses only after it is invisible — zero vertical bounce */
+.tabpanel.is-leaving{
+  grid-template-rows:1fr; opacity:0; visibility:visible; pointer-events:none; z-index:1;
+  transition:opacity .3s ease, grid-template-rows .62s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .62s;
+}
+.tabpanel.is-entering{ z-index:2; }
+/* after the cross-fade the invisible outgoing panel folds away with a gentle ease-in-out (never below the new panel) */
+.tabpanel.is-closing{
+  grid-template-rows:0fr; opacity:0; visibility:hidden;
+  transition:grid-template-rows .58s cubic-bezier(.4, 0, .2, 1), opacity .3s ease, visibility 0s linear .58s;
 }
 .tabpanel > .tabpanel-inner{ overflow:hidden; min-height:0; }
 .tabpanel .panel-head, .tabpanel .panel-banner, .tabpanel .grid > .card{
@@ -452,10 +476,10 @@ button{ font-family:inherit; }
 .tabpanel.is-open .grid > .card:nth-child(3){ transition-delay:.12s; }
 .tabpanel.is-open .grid > .card:nth-child(4){ transition-delay:.18s; }
 @media (prefers-reduced-motion: reduce){
-  .tabpanel, .tabpanel.is-open, .tabpanel .panel-head, .tabpanel .panel-banner, .tabpanel .grid > .card{
+  .tabpanel, .tabpanel.is-open, .tabpanel.is-leaving, .tabpanel .panel-head, .tabpanel .panel-banner, .tabpanel .grid > .card{
     transition:none; transform:none; opacity:1;
   }
-  .tabpanel{ visibility:hidden; } .tabpanel.is-open{ visibility:visible; }
+  .tabpanel, .tabpanel.is-leaving{ visibility:hidden; } .tabpanel.is-open{ visibility:visible; }
 }
 #inquire[hidden]{ display:none; }
 
@@ -570,7 +594,7 @@ button{ font-family:inherit; }
   font-size:clamp(1.32rem, 1.16rem + .5vw, 1.54rem); line-height:1.1; letter-spacing:-.015em;
   color:var(--ink); text-wrap:balance;
 }
-/* Second title line ("East Coast" / "Jeju Tour") so tour titles align at every width */
+/* Second title line ("East Side" / "Jeju Tour") so tour titles align at every width */
 .course-sub{ display:block; font-style:italic; font-weight:400; letter-spacing:-.01em; color:var(--em-ink); }
 .card-price{ display:flex; align-items:baseline; gap:6px; margin:0 0 12px; line-height:1; }
 .card-price .amount{
@@ -586,7 +610,7 @@ button{ font-family:inherit; }
   font-family:var(--disp); font-style:italic; font-weight:500;
   font-size:1.1rem; letter-spacing:.005em; color:var(--em-ink);
 }
-/* inline editorial metadata: Seongsan · Seopjikoji · Woljeongri */
+/* inline editorial metadata: spot · spot · spot */
 .meta-list{
   display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 0;
   margin:0 0 4px; font-size:.8rem; font-weight:500; line-height:1.55; color:var(--muted); letter-spacing:.005em;
@@ -1119,7 +1143,7 @@ button{ font-family:inherit; }
           <figure class="snap snap-15"><img src="hero-art-15.jpg" alt="" decoding="async"></figure>
           <figure class="snap snap-16"><img src="hero-art-16.jpg" alt="" loading="lazy" decoding="async"></figure>
           <figure class="snap snap-17"><img src="hero-art-17.jpg" alt="" loading="lazy" decoding="async"></figure>
-          <figure class="snap snap-18"><img src="hero-art-18.jpg" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="snap snap-18"><img src="hero-art-18.jpg?v=24" alt="" loading="lazy" decoding="async"></figure>
           <figure class="snap snap-19"><img src="hero-art-19.jpg" alt="" loading="lazy" decoding="async"></figure>
           <figure class="snap snap-20"><img src="hero-art-20.jpg" alt="" loading="lazy" decoding="async"></figure>
           <figure class="snap snap-21"><img src="hero-art-21.jpg" alt="" loading="lazy" decoding="async"></figure>
@@ -1150,7 +1174,7 @@ button{ font-family:inherit; }
         <span class="hero-veil" aria-hidden="true"></span>
         <div class="hero-copy">
           <figure class="hero-friends">
-            <img src="jeju-friends.png?v=19" alt="Matisse cut-out collage of Jeju friends — haenyeo holding a net of hallabong, dolhareubang, dolphin, palm tree and a big hallabong" width="480" height="480" decoding="async">
+            <img src="jeju-friends.png?v=24" alt="Matisse cut-out collage of Jeju friends — haenyeo holding a net of hallabong, dolhareubang, dolphin, palm tree and a big hallabong" width="480" height="480" decoding="async">
           </figure>
           <div class="hero-panel">
             <h1 id="heroTitle"><span class="hero-kicker">Welcome to</span><em>Minoinjeju.com</em></h1>
@@ -1173,6 +1197,7 @@ button{ font-family:inherit; }
     </div>
 
     <div class="wrap">
+      <div class="panel-stack" id="panelStack">
       <div class="tabpanel" id="panel-tours" role="tabpanel" aria-labelledby="tab-tours" tabindex="0" aria-hidden="true" inert>
         <div class="tabpanel-inner">
         <div class="panel-head">
@@ -1180,7 +1205,7 @@ button{ font-family:inherit; }
         </div>
         <div class="panel-banner tours-banner">
           <span class="dot" aria-hidden="true"></span>
-          <span class="banner-copy"><span class="banner-main">Small-group East &amp; West Day Tours ($80/person) + Private Custom Inquiries</span></span>
+          <span class="banner-copy"><span class="banner-main">Small-group East &amp; West Day Tours + Private Custom Inquiries</span></span>
         </div>
         <div class="grid tours-grid" id="toursGrid"></div>
         </div>
@@ -1201,6 +1226,7 @@ button{ font-family:inherit; }
         <div class="grid stays-grid" id="staysGrid"></div>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -1213,7 +1239,7 @@ button{ font-family:inherit; }
 
       <div class="inq-grid">
         <div class="inq-copy">
-          <p>Tell us who’s coming, when, and what caught your eye on our feed. We reply within 24 hours (KST) with availability and a simple plan — no deposit needed to start the conversation.</p>
+          <p>Tell us who’s coming, when, and what caught your eye on our feed. No deposit needed to start the conversation.</p>
           <ol class="inq-steps">
             <li><span class="st" aria-hidden="true">i.</span><span>We reply by Instagram DM.</span></li>
             <li><span class="st" aria-hidden="true">ii.</span><span>We send a day-by-day plan with a fixed price for your group.</span></li>
@@ -1276,7 +1302,7 @@ button{ font-family:inherit; }
             <div class="form-alert" id="formAlert" role="alert" hidden></div>
 
             <button class="btn btn-primary btn-block" id="submitBtn" type="submit">Send Inquiry <span class="arrow" aria-hidden="true">→</span></button>
-            <p class="form-fine">No payment is taken on this page. We usually reply within 24 hours via Instagram DM.</p>
+            <p class="form-fine">No payment is taken on this page. We reply via Instagram DM.</p>
           </form>
 
           <div class="receipt" id="receipt" role="status" aria-live="polite" hidden></div>
@@ -1322,7 +1348,7 @@ button{ font-family:inherit; }
       <div class="custom-body" id="customFormWrap">
         <p class="custom-kicker">Private Custom Inquiry</p>
         <h2 class="d-title" id="customTitle">Tell us your Jeju idea</h2>
-        <p class="d-lead">A private day built around you — your places, your pace, your people. Share the details below and we’ll reply on Instagram DM with a route and a price for your group within 24 hours (KST).</p>
+        <p class="d-lead">A private day built around you — your places, your pace, your people. Share the details below and we’ll reply on Instagram DM with a route and a price for your group.</p>
         <form class="inq-form custom-form" id="customForm" novalidate>
           <div class="field" id="cfield-name">
             <label for="c-name">Name</label>
@@ -1354,7 +1380,7 @@ button{ font-family:inherit; }
           </div>
           <div class="form-alert" id="customAlert" role="alert" hidden></div>
           <button class="btn btn-primary btn-block" id="customSubmit" type="submit">Send Private Inquiry <span class="arrow" aria-hidden="true">→</span></button>
-          <p class="form-fine">No payment is taken on this page. We usually reply within 24 hours via Instagram DM.</p>
+          <p class="form-fine">No payment is taken on this page. We reply via Instagram DM.</p>
         </form>
       </div>
       <div class="receipt custom-receipt" id="customReceipt" role="status" aria-live="polite" hidden></div>
@@ -1371,7 +1397,7 @@ button{ font-family:inherit; }
      ============================================================ */
   var PLATES = {};
 
-  /* West Coast — Hallasan crater on a bright morning above green tea rows */
+  /* West side — Hallasan crater on a bright morning above green tea rows */
   PLATES.halla =
     '<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
       '<defs>' +
@@ -1557,11 +1583,11 @@ button{ font-family:inherit; }
   var TOURS = [
     {
       no: '01', id: 'east',
-      name: 'East Coast Jeju Tour',
-      titleMain: 'East Coast',
+      name: 'East Side Jeju Tour',
+      titleMain: 'East Side',
       titleSub: 'Jeju Tour',
-      optionLabel: 'East Coast Jeju Tour ($80/person)',
-      cta: 'Inquire East Coast Tour',
+      optionLabel: 'East Side Jeju Tour',
+      cta: 'Inquire East Side Tour',
       cardMeta: 'East Jeju · Full day',
       collage: 'east',
       photos: [
@@ -1570,34 +1596,23 @@ button{ font-family:inherit; }
         { cls: 'cactus',  src: 'east-cactus.jpg',  pos: '50% 60%', alt: 'Prickly pear cactus on black lava rocks with waves breaking behind' },
         { cls: 'sun',     src: 'east-sun.jpg',     pos: '50% 50%', alt: 'A red sun hanging low over the sea beyond a dark basalt shore' }
       ],
-      price: '$80', priceSmall: '/ person', priceKind: 'money',
-      tags: ['Seongsan', 'Seopjikoji', 'Woljeongri'],
-      summary: 'East coast highlights in one full day — Seongsan Ilchulbong sunrise, Seopjikoji cliffs and Woljeongri Beach. Private van and local driver-guide included.',
+      tags: [],
+      summary: 'A full day along Jeju’s east side with a private van and local driver-guide. Send your dates and group size and we’ll confirm the details with you.',
       itineraryTitle: 'Day plan',
       duration: 'Full day',
       group: 'Private group',
-      itinerary: [
-        { t: '05:40', title: 'Hotel pickup', text: 'Jeju City, Seogwipo or the airport area.' },
-        { t: '06:40', title: 'Seongsan Ilchulbong sunrise', text: '20-minute climb to the crater rim.' },
-        { t: '08:30', title: 'Breakfast in Seongsan', text: 'Abalone porridge, haenyeo gimbap or noodles.' },
-        { t: '10:00', title: 'Seopjikoji & lighthouse', text: 'Cliff walk with sea views.' },
-        { t: '11:30', title: 'Woljeongri Beach', text: 'White sand, turquoise water, café stop.' },
-        { t: '13:00', title: 'Lunch', text: 'Black pork, seafood or sashimi (own cost).' },
-        { t: '14:40', title: 'Manjanggul Lava Tube', text: 'Optional, weather permitting.' },
-        { t: '16:20', title: 'Drop-off', text: 'Hotel, airport or along the east–city route.' }
-      ],
+      itinerary: [],
       included: ['Private air-conditioned van', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'Bottled water & barley tea'],
-      excluded: ['Meals & café drinks', 'Entrance fees (Seongsan Ilchulbong, Manjanggul)', 'Travel insurance'],
-      priceNote: '$80 per person. Entrance fees, meals and drinks are paid on the spot. Send your dates and group size to confirm availability.',
-      note: 'Sunrise time, wind and trail closures can shift the order of the day. We confirm the schedule the night before.'
+      excluded: ['Meals & café drinks', 'Entrance fees', 'Travel insurance'],
+      note: 'We confirm the schedule with you before the tour.'
     },
     {
       no: '02', id: 'west',
-      name: 'West Coast Jeju Tour',
-      titleMain: 'West Coast',
+      name: 'West Side Jeju Tour',
+      titleMain: 'West Side',
       titleSub: 'Jeju Tour',
-      optionLabel: 'West Coast Jeju Tour ($80/person)',
-      cta: 'Inquire West Coast Tour',
+      optionLabel: 'West Side Jeju Tour',
+      cta: 'Inquire West Side Tour',
       cardMeta: 'West Jeju · Full day',
       collage: 'west',
       photos: [
@@ -1606,26 +1621,15 @@ button{ font-family:inherit; }
         { cls: 'silvergrass', src: 'west-silvergrass.jpg', pos: '50% 55%', alt: 'Silvergrass plumes in front of green fields and a distant peak' },
         { cls: 'sunset',      src: 'west-sunset.jpg',      pos: '50% 50%', alt: 'A red sun setting over the sea, silhouetting a breakwater and two people' }
       ],
-      price: '$80', priceSmall: '/ person', priceKind: 'money',
-      tags: ['Hallasan', 'O’sulloc', 'Sanbangsan'],
-      summary: 'West coast highlights in one full day — Hallasan’s Yeongsil trail, O’sulloc tea fields and Sanbangsan. Private van and local driver-guide included.',
+      tags: [],
+      summary: 'A full day along Jeju’s west side with a private van and local driver-guide. Send your dates and group size and we’ll confirm the details with you.',
       itineraryTitle: 'Day plan',
       duration: 'Full day',
       group: 'Private group',
-      itinerary: [
-        { t: '08:20', title: 'Hotel pickup', text: 'Jeju City, Seogwipo or along the west route.' },
-        { t: '09:15', title: 'Yeongsil Trail, Hallasan', text: '1.5–2 hrs, easy pace, pine forest to the cliffs.' },
-        { t: '11:45', title: 'Mountain village stop', text: 'Yuja tea or coffee at a hillside café.' },
-        { t: '12:15', title: 'Country lunch', text: 'Black-pork noodles or a home-style set (own cost).' },
-        { t: '13:45', title: 'O’sulloc Tea Museum', text: 'Green tea rows, museum and tea tasting.' },
-        { t: '15:15', title: 'Innisfree Jeju House', text: 'Green-tea desserts and a garden walk.' },
-        { t: '16:00', title: 'Sanbangsan & Yongmeori Coast', text: 'Lava dome over the sea — photo stop, weather permitting.' },
-        { t: '16:50', title: 'Drop-off', text: 'Hotel or the airport.' }
-      ],
+      itinerary: [],
       included: ['Private air-conditioned van', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'Bottled water & barley tea'],
-      excluded: ['Lunch & café drinks', 'O’sulloc tea tasting', 'Trail equipment', 'Travel insurance'],
-      priceNote: '$80 per person. Entrance fees, meals, drinks and tea tasting are paid on the spot. Send your dates and group size to confirm availability.',
-      note: 'Hallasan trails can close in heavy snow or wind. If they do, we reroute the morning to a quiet coastal oreum walk — no extra charge.'
+      excluded: ['Lunch & café drinks', 'Tea tasting', 'Trail equipment', 'Travel insurance'],
+      note: 'We confirm the schedule with you before the tour.'
     },
     {
       no: '03', id: 'private',
@@ -1763,10 +1767,7 @@ button{ font-family:inherit; }
       '<div class="plate' + (t.collage ? ' plate-collage' : '') + '">' + plateHtml(t) + '<span class="plate-no">' + t.no + '</span></div>' +
       '<div class="card-body">' +
         '<div class="card-info">' +
-          '<p class="card-meta"><span class="meta-dot" aria-hidden="true"></span>' + esc(t.cardMeta) + '</p>' +
           '<h3 class="card-title">' + titleHtml(t) + '</h3>' +
-          priceHtml(t) +
-          metaListHtml(t.tags) +
         '</div>' +
         '<div class="card-actions">' +
           '<button type="button" class="btn-card btn-details" data-act="details" aria-label="View details: ' + esc(t.name) + '">Details</button>' +
@@ -1806,25 +1807,26 @@ button{ font-family:inherit; }
   var sheetOpen = false;
 
   function tourDetailHtml(t){
+    var facts = '';
+    if(t.duration) facts += '<div><span>Duration</span><strong>' + esc(t.duration) + '</strong></div>';
+    if(t.group) facts += '<div><span>Group</span><strong>' + esc(t.group) + '</strong></div>';
+    if(t.price) facts += '<div><span>Rate</span><strong>' + esc(t.price) + (t.priceKind === 'money' && t.priceSmall ? ' <small>' + esc(t.priceSmall) + '</small>' : '') + '</strong></div>';
+    var timeline = (t.itinerary && t.itinerary.length) ? ('<h3 class="d-h">' + esc(t.itineraryTitle) + '</h3>' +
+        '<ol class="timeline">' + t.itinerary.map(function(i){
+          return '<li><span class="tl-t">' + esc(i.t) + '</span><div><strong>' + esc(i.title) + '</strong><p>' + esc(i.text) + '</p></div></li>';
+        }).join('') + '</ol>') : '';
+    var cols = (t.included && t.included.length) ? ('<div class="d-cols">' +
+          '<div><h3 class="d-h">Included</h3><ul class="inc">' + t.included.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+          ((t.excluded && t.excluded.length) ? '<div><h3 class="d-h">Not included</h3><ul class="exc">' + t.excluded.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+        '</div>') : '';
     return '<div class="d-plate' + (t.collage ? ' plate-collage' : '') + '">' + plateHtml(t) + '<span class="plate-no">' + t.no + '</span></div>' +
       '<div class="d-body">' +
         '<h2 id="sheetTitle" class="d-title">' + titleHtml(t) + '</h2>' +
         '<p class="d-lead">' + esc(t.summary) + '</p>' +
-        '<div class="d-facts">' +
-          '<div><span>Duration</span><strong>' + esc(t.duration) + '</strong></div>' +
-          '<div><span>Group</span><strong>' + esc(t.group) + '</strong></div>' +
-          '<div><span>Rate</span><strong>' + esc(t.price) + (t.priceKind === 'money' && t.priceSmall ? ' <small>' + esc(t.priceSmall) + '</small>' : '') + '</strong></div>' +
-        '</div>' +
-        '<h3 class="d-h">' + esc(t.itineraryTitle) + '</h3>' +
-        '<ol class="timeline">' + t.itinerary.map(function(i){
-          return '<li><span class="tl-t">' + esc(i.t) + '</span><div><strong>' + esc(i.title) + '</strong><p>' + esc(i.text) + '</p></div></li>';
-        }).join('') + '</ol>' +
-        '<div class="d-cols">' +
-          '<div><h3 class="d-h">Included</h3><ul class="inc">' + t.included.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-          '<div><h3 class="d-h">Not included</h3><ul class="exc">' + t.excluded.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-        '</div>' +
-        '<p class="d-price-note"><strong>Pricing:</strong> ' + esc(t.priceNote) + '</p>' +
-        '<p class="d-note">' + esc(t.note) + '</p>' +
+        (facts ? '<div class="d-facts">' + facts + '</div>' : '') +
+        timeline + cols +
+        (t.priceNote ? '<p class="d-price-note"><strong>Pricing:</strong> ' + esc(t.priceNote) + '</p>' : '') +
+        (t.note ? '<p class="d-note">' + esc(t.note) + '</p>' : '') +
       '</div>';
   }
 
@@ -1987,35 +1989,88 @@ button{ font-family:inherit; }
     if(inquireSection) inquireSection.hidden = false;
   }
 
-  function selectTab(name){
+  var panelLeaveTimers = {};
+  function clearLeave(k){
+    if(panelLeaveTimers[k]){ clearTimeout(panelLeaveTimers[k]); panelLeaveTimers[k] = null; }
+  }
+  function selectTab(name, opts){
     if(!tabPanels[name]) return;
+    var instant = !!(opts && opts.instant) || prefersReducedMotion();
     tabButtons.forEach(function(btn){
       var on = btn.getAttribute('data-tab') === name;
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
       btn.tabIndex = on ? 0 : -1;
     });
     Object.keys(tabPanels).forEach(function(k){
-      var p = tabPanels[k], on = k === name;
-      if(!p) return;
-      p.classList.toggle('is-open', on);
-      p.setAttribute('aria-hidden', on ? 'false' : 'true');
-      if(on){ p.removeAttribute('inert'); } else { p.setAttribute('inert', ''); }
+      var p = tabPanels[k]; if(!p) return;
+      clearLeave(k);
+      if(k === name){
+        var wasLeaving = p.classList.contains('is-leaving');
+        var wasClosed = !p.classList.contains('is-open') && !wasLeaving;
+        p.classList.remove('is-leaving', 'is-closing');
+        p.classList.toggle('is-entering', wasClosed);
+        if(wasClosed){
+          p.classList.remove('is-open');
+          void p.offsetWidth; /* restart the 0fr -> 1fr glide from a clean frame */
+        }
+        p.classList.add('is-open');
+        p.setAttribute('aria-hidden', 'false');
+        p.removeAttribute('inert');
+      } else if(p.classList.contains('is-open')){
+        /* keep the old panel at full height while it fades out, then collapse it after it is invisible */
+        p.classList.remove('is-open', 'is-entering', 'is-closing');
+        p.classList.add('is-leaving');
+        p.setAttribute('aria-hidden', 'true');
+        p.setAttribute('inert', '');
+        if(instant){
+          p.classList.remove('is-leaving');
+        } else {
+          panelLeaveTimers[k] = setTimeout(function(){
+            var q = tabPanels[k];
+            if(q && q.classList.contains('is-leaving')){
+              q.classList.remove('is-leaving');
+              q.classList.add('is-closing');
+              panelLeaveTimers[k] = setTimeout(function(){
+                if(q.classList.contains('is-closing')) q.classList.remove('is-closing');
+                panelLeaveTimers[k] = null;
+              }, 600);
+            }
+          }, 360);
+        }
+      } else {
+        p.classList.remove('is-open', 'is-entering', 'is-leaving', 'is-closing');
+        p.setAttribute('aria-hidden', 'true');
+        p.setAttribute('inert', '');
+      }
     });
     tabLinks.forEach(function(a){
       a.classList.toggle('is-on', a.getAttribute('data-tab-link') === name);
     });
   }
 
-  /* Tour or Stay: reveal + activate the view, then scroll to it */
+  /* Gentle, layout-safe reveal: wait two frames so the expanding panel no longer fights
+     the scroll, then step only a small controlled amount if the tabs sit below the fold. */
+  function revealPanelsGently(){
+    var reduce = prefersReducedMotion();
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        var bar = $('chooser') || exploreSection;
+        if(!bar) return;
+        var r = bar.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        if(r.top <= vh * 0.55) return; /* already comfortably in view */
+        var step = Math.min(360, r.top - 16);
+        if(step > 8) window.scrollBy({ top: step, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+  }
+
+  /* Tour or Stay: reveal + activate the view, then reveal it gently */
   function openView(name, doScroll){
     if(!tabPanels[name]) return;
-    var wasOpen = tabPanels[name].classList.contains('is-open');
     selectTab(name);
     revealInquire();
-    if(doScroll !== false){
-      if(wasOpen) scrollToSection(exploreSection);
-      else setTimeout(function(){ scrollToSection(exploreSection); }, 60);
-    }
+    if(doScroll !== false) revealPanelsGently();
   }
 
   tabButtons.forEach(function(btn, idx){
@@ -2274,7 +2329,7 @@ button{ font-family:inherit; }
     customReceipt.innerHTML =
       '<div class="stamp" aria-hidden="true">Received</div>' +
       '<h3 class="r-title">Thank you, ' + esc(obj.firstName) + '.</h3>' +
-      '<p class="r-sub">Your private custom inquiry is in. We usually reply within 24 hours (KST) via Instagram DM with a route and a price for your group.</p>' +
+      '<p class="r-sub">Your private custom inquiry is in. We’ll reply via Instagram DM with a route and a price for your group.</p>' +
       '<dl class="r-rows">' +
         '<div><dt>Reference</dt><dd><span class="mono">' + esc(obj.ref) + '</span></dd></div>' +
         '<div><dt>Interest</dt><dd>Private Custom Inquiry</dd></div>' +
@@ -2286,8 +2341,8 @@ button{ font-family:inherit; }
       '<div class="r-actions"><button type="button" class="btn btn-ghost" id="customNew">Send another inquiry</button></div>' +
       '<p class="form-fine" style="text-align:left; margin-top:16px;">' +
         (stored
-          ? 'We’ve sent your private custom inquiry to Mino in Jeju and saved a backup copy in this browser under <code>inquiry:' + esc(obj.ref) + '</code>. We usually reply within 24 hours (KST) via Instagram DM.'
-          : 'We’ve sent your private custom inquiry to Mino in Jeju. We usually reply within 24 hours (KST) via Instagram DM.') +
+          ? 'We’ve sent your private custom inquiry to Mino in Jeju and saved a backup copy in this browser under <code>inquiry:' + esc(obj.ref) + '</code>. We reply via Instagram DM.'
+          : 'We’ve sent your private custom inquiry to Mino in Jeju. We reply via Instagram DM.') +
       '</p>';
     customFormWrap.hidden = true;
     customReceipt.hidden = false;
@@ -2529,8 +2584,8 @@ button{ font-family:inherit; }
       '<div class="stamp" aria-hidden="true">Received</div>' +
       '<h3 class="r-title">Thank you, ' + esc(obj.firstName) + '.</h3>' +
       '<p class="r-sub">' + (isStay
-        ? 'Your stay request is in. We usually reply within 24 hours (KST) on ' + esc(ch) + ' to confirm availability with the partner stay.'
-        : 'Your inquiry is in. We usually reply within 24 hours (KST) on ' + esc(ch) + '.') + '</p>' +
+        ? 'Your stay request is in. We’ll reply on ' + esc(ch) + ' to confirm availability with the partner stay.'
+        : 'Your inquiry is in. We’ll reply on ' + esc(ch) + '.') + '</p>' +
       stayCodeBox +
       '<dl class="r-rows">' +
         (isStay ? '' : '<div><dt>Reference</dt><dd><span class="mono">' + esc(obj.ref) + '</span></dd></div>') +
@@ -2543,8 +2598,8 @@ button{ font-family:inherit; }
       '<div class="r-actions"><button type="button" class="btn btn-ghost" id="rNew">Send another inquiry</button></div>' +
       '<p class="form-fine" style="text-align:left; margin-top:16px;">' +
         (stored
-          ? 'We’ve sent your ' + (isStay ? 'stay request' : 'inquiry') + ' to Mino in Jeju and saved a backup copy in this browser under <code>inquiry:' + esc(obj.ref) + '</code>. We usually reply within 24 hours (KST) via Instagram DM.'
-          : 'We’ve sent your ' + (isStay ? 'stay request' : 'inquiry') + ' to Mino in Jeju. We usually reply within 24 hours (KST) via Instagram DM.') +
+          ? 'We’ve sent your ' + (isStay ? 'stay request' : 'inquiry') + ' to Mino in Jeju and saved a backup copy in this browser under <code>inquiry:' + esc(obj.ref) + '</code>. We reply via Instagram DM.'
+          : 'We’ve sent your ' + (isStay ? 'stay request' : 'inquiry') + ' to Mino in Jeju. We reply via Instagram DM.') +
       '</p>';
     form.hidden = true;
     receipt.hidden = false;

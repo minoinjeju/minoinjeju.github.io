@@ -764,6 +764,12 @@ button{ font-family:inherit; }
 .field.invalid .inp, .field.invalid textarea{ border-bottom-color:var(--red); box-shadow:0 1px 0 0 var(--red); }
 .field.invalid label, .field.invalid legend{ color:var(--red); }
 .err{ margin:2px 0 0; font-size:.8rem; line-height:1.4; color:var(--red); font-weight:600; }
+/* Preferred date: native calendar picker in the Valora form language */
+.inp-date{ cursor:pointer; }
+.inp-date::-webkit-calendar-picker-indicator{ cursor:pointer; opacity:.55; padding:2px; margin-right:-2px; transition:opacity .18s ease; }
+.inp-date:hover::-webkit-calendar-picker-indicator, .inp-date:focus::-webkit-calendar-picker-indicator{ opacity:1; }
+.inp-date::-webkit-date-and-time-value{ text-align:left; }
+.field-hint{ margin:3px 0 0; font-size:.72rem; line-height:1.5; color:var(--dim); }
 
 .form-alert{
   margin:0 0 18px; padding:13px 15px; border-radius:0;
@@ -1048,16 +1054,29 @@ button{ font-family:inherit; }
 .timeline strong{ display:block; font-size:.95rem; font-weight:600; color:var(--ink); margin-bottom:2px; line-height:1.4; }
 .timeline p{ margin:0; font-size:.87rem; line-height:1.56; color:var(--muted); }
 
-.d-cols{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
-.d-cols .d-h{ margin-top:24px; }
-.d-cols .d-h::after{ display:none; }
-.inc, .exc, .feat, .nearby{ list-style:none; margin:0; padding:0; }
-.inc li, .exc li{
-  position:relative; padding:5px 0 5px 21px; font-size:.88rem; line-height:1.5; color:var(--text-2);
+.feat, .nearby{ list-style:none; margin:0; padding:0; }
+
+/* highlights — hairline index grid for the day tours */
+.hl{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:26px;
+  border-bottom:1px solid var(--line);
 }
-.inc li::before{ content:"✓"; position:absolute; left:0; top:5px; color:var(--em-ink); font-weight:700; font-size:.88rem; }
-.exc li::before{ content:"–"; position:absolute; left:2px; top:5px; color:var(--dim); font-weight:700; }
-.exc li{ color:var(--muted); }
+.hl li{
+  display:flex; align-items:baseline; gap:12px;
+  padding:12px 0; border-top:1px solid var(--line);
+  font-family:var(--disp); font-weight:600; font-size:1.04rem; line-height:1.3; letter-spacing:-.012em; color:var(--ink);
+}
+.hl-no{
+  flex:0 0 auto; min-width:1.5em;
+  font-family:var(--disp); font-style:italic; font-weight:500; font-size:.8rem; line-height:1.5;
+  letter-spacing:.02em; color:var(--em-ink); font-variant-numeric:tabular-nums;
+}
+@media (max-width:420px){
+  .hl{ column-gap:18px; }
+  .hl li{ gap:9px; font-size:.97rem; }
+  .hl-no{ font-size:.74rem; }
+}
 
 .d-note{
   margin:18px 0 0; padding:2px 0 2px 14px; border-left:2px solid var(--em-line);
@@ -1077,7 +1096,6 @@ button{ font-family:inherit; }
 .nearby li::before{ content:""; position:absolute; left:2px; top:14px; width:8px; height:1px; border-radius:0; background:var(--em); }
 @media (max-width:560px){
   .feat{ grid-template-columns:1fr; }
-  .d-cols{ gap:18px; }
 }
 
 /* ---------- footer ---------- */
@@ -1291,7 +1309,8 @@ button{ font-family:inherit; }
             <div class="row-2">
               <div class="field">
                 <label for="f-date">Preferred date</label>
-                <input class="inp" type="text" id="f-date" name="date" placeholder="e.g. May 15, 2026 (or flexible)" aria-label="Preferred date" autocomplete="off">
+                <input class="inp inp-date" type="date" id="f-date" name="date" aria-label="Preferred date" autocomplete="off">
+                <p class="field-hint">Leave blank if your dates are flexible.</p>
               </div>
               <div class="field">
                 <span class="label" id="guestsLabel">Guests</span>
@@ -1380,7 +1399,8 @@ button{ font-family:inherit; }
           <div class="row-2">
             <div class="field">
               <label for="c-date">Preferred date</label>
-              <input class="inp" type="text" id="c-date" name="date" placeholder="e.g. May 15, 2026 (or flexible)" aria-label="Preferred date" autocomplete="off">
+              <input class="inp inp-date" type="date" id="c-date" name="date" aria-label="Preferred date" autocomplete="off">
+              <p class="field-hint">Leave blank if your dates are flexible.</p>
             </div>
             <div class="field">
               <span class="label" id="cGuestsLabel">How many people</span>
@@ -1619,8 +1639,7 @@ button{ font-family:inherit; }
       duration: 'Full day',
       group: 'Private group',
       itinerary: [],
-      included: ['Private air-conditioned van', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'Bottled water & barley tea'],
-      excluded: ['Meals & café drinks', 'Entrance fees', 'Travel insurance'],
+      highlights: ['Crater', 'Folk Village', 'Forest', 'Emerald Beach', 'Oreum Hiking', 'Lava Tube'],
       note: 'We confirm the schedule with you before the tour.'
     },
     {
@@ -1644,8 +1663,7 @@ button{ font-family:inherit; }
       duration: 'Full day',
       group: 'Private group',
       itinerary: [],
-      included: ['Private air-conditioned van', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'Bottled water & barley tea'],
-      excluded: ['Lunch & café drinks', 'Tea tasting', 'Trail equipment', 'Travel insurance'],
+      highlights: ['Waterfall', 'Cliff', 'Matcha Field', 'Beautiful White Sand Beach', 'Cute Cafés', 'Temple'],
       note: 'We confirm the schedule with you before the tour.'
     },
     {
@@ -1667,8 +1685,6 @@ button{ font-family:inherit; }
         { t: '02', title: 'We design the route', text: 'A day plan and a fixed price for your group.' },
         { t: '03', title: 'You confirm', text: 'We hold the date and pick you up at your hotel.' }
       ],
-      included: ['Private air-conditioned van', 'English-speaking local driver-guide', 'Hotel pickup & drop-off', 'Route built around your interests'],
-      excluded: ['Meals, drinks and entrance fees', 'Accommodation', 'Travel insurance'],
       priceNote: 'No set rate — priced for your group, dates and route. Send an inquiry and we’ll reply with a plan and a quote.',
       note: 'Tell us your must-sees and we’ll tell you honestly what fits in one day — and what to save for next time.'
     }
@@ -1832,16 +1848,16 @@ button{ font-family:inherit; }
         '<ol class="timeline">' + t.itinerary.map(function(i){
           return '<li><span class="tl-t">' + esc(i.t) + '</span><div><strong>' + esc(i.title) + '</strong><p>' + esc(i.text) + '</p></div></li>';
         }).join('') + '</ol>') : '';
-    var cols = (t.included && t.included.length) ? ('<div class="d-cols">' +
-          '<div><h3 class="d-h">Included</h3><ul class="inc">' + t.included.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-          ((t.excluded && t.excluded.length) ? '<div><h3 class="d-h">Not included</h3><ul class="exc">' + t.excluded.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
-        '</div>') : '';
+    var hl = (t.highlights && t.highlights.length) ? ('<h3 class="d-h">Highlights</h3>' +
+        '<ol class="hl">' + t.highlights.map(function(x, i){
+          return '<li><span class="hl-no" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span>' + esc(x) + '</span></li>';
+        }).join('') + '</ol>') : '';
     return '<div class="d-plate' + (t.collage ? ' plate-collage' : '') + '">' + plateHtml(t) + '<span class="plate-no">' + t.no + '</span></div>' +
       '<div class="d-body">' +
         '<h2 id="sheetTitle" class="d-title">' + titleHtml(t) + '</h2>' +
         '<p class="d-lead">' + esc(t.summary) + '</p>' +
         (facts ? '<div class="d-facts">' + facts + '</div>' : '') +
-        timeline + cols +
+        timeline + hl +
         (t.priceNote ? '<p class="d-price-note"><strong>Pricing:</strong> ' + esc(t.priceNote) + '</p>' : '') +
         (t.note ? '<p class="d-note">' + esc(t.note) + '</p>' : '') +
       '</div>';
@@ -2242,6 +2258,13 @@ button{ font-family:inherit; }
   var cName = $('c-name');
   var cContact = $('c-contact');
   var cDate = $('c-date');
+  /* calendar pickers: don’t offer dates already past (local time) */
+  (function(){
+    var now = new Date();
+    var todayISO = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    if(dateInput) dateInput.min = todayISO;
+    if(cDate) cDate.min = todayISO;
+  })();
   var cBrief = $('c-brief');
   var cMinus = $('cMinus');
   var cPlus = $('cPlus');

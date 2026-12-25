@@ -481,18 +481,19 @@ button{ font-family:inherit; }
   transition:grid-template-rows .58s cubic-bezier(.4, 0, .2, 1), opacity .3s ease, visibility 0s linear .58s;
 }
 .tabpanel > .tabpanel-inner{ overflow:hidden; min-height:0; }
-.tabpanel .panel-head, .tabpanel .panel-banner, .tabpanel .grid > .card{
+.tabpanel .panel-head, .tabpanel .panel-banner, .tabpanel .grid > .card, .tabpanel .waitlist{
   transform:translateY(14px); opacity:0;
   transition:transform .5s cubic-bezier(.22, 1, .36, 1), opacity .42s ease;
 }
-.tabpanel.is-open .panel-head, .tabpanel.is-open .panel-banner, .tabpanel.is-open .grid > .card{
+.tabpanel.is-open .panel-head, .tabpanel.is-open .panel-banner, .tabpanel.is-open .grid > .card, .tabpanel.is-open .waitlist{
   transform:translateY(0); opacity:1;
 }
 .tabpanel.is-open .grid > .card:nth-child(2){ transition-delay:.06s; }
 .tabpanel.is-open .grid > .card:nth-child(3){ transition-delay:.12s; }
 .tabpanel.is-open .grid > .card:nth-child(4){ transition-delay:.18s; }
+.tabpanel.is-open .waitlist{ transition-delay:.18s; }
 @media (prefers-reduced-motion: reduce){
-  .tabpanel, .tabpanel.is-open, .tabpanel.is-leaving, .tabpanel .panel-head, .tabpanel .panel-banner, .tabpanel .grid > .card{
+  .tabpanel, .tabpanel.is-open, .tabpanel.is-leaving, .tabpanel .panel-head, .tabpanel .panel-banner, .tabpanel .grid > .card, .tabpanel .waitlist{
     transition:none; transform:none; opacity:1;
   }
   .tabpanel, .tabpanel.is-leaving{ visibility:hidden; } .tabpanel.is-open{ visibility:visible; }
@@ -668,6 +669,50 @@ button{ font-family:inherit; }
 .btn-card .arrow{ display:inline-block; font-size:1.08em; letter-spacing:0; transition:transform .22s ease; }
 .btn-inquire:hover .arrow, .btn-inquire:active .arrow{ transform:translateX(4px); }
 .btn-inquire[disabled]{ opacity:.7; }
+
+/* ---------- Spring 2027 priority waitlist — one hairline frosted strip under the tour row ---------- */
+.waitlist{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px 28px;
+  margin-top:clamp(18px, 2.4vw, 26px); padding:clamp(15px, 2vw, 20px) clamp(16px, 2.2vw, 24px);
+  border:1px solid var(--em-line); border-radius:2px;
+  background:linear-gradient(105deg, rgba(255,255,255,.78), rgba(238,248,246,.52) 58%, rgba(224,239,233,.34));
+  -webkit-backdrop-filter:blur(16px) saturate(1.2); backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+.waitlist-copy{ display:flex; flex-direction:column; gap:2px; min-width:0; flex:1 1 300px; }
+.waitlist-kicker{
+  display:flex; align-items:center; gap:8px; margin:0 0 4px;
+  font-size:.63rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; line-height:1.4;
+  color:var(--em-ink);
+}
+.waitlist-kicker::before{ content:""; width:14px; height:1px; background:var(--em); flex:0 0 14px; }
+.waitlist-title{
+  margin:0; font-family:var(--disp); font-weight:600;
+  font-size:clamp(1.06rem, .96rem + .45vw, 1.3rem); line-height:1.16; letter-spacing:-.012em;
+  color:var(--ink);
+}
+.waitlist-title em{ font-style:italic; font-weight:500; letter-spacing:-.01em; color:var(--em-ink); }
+.waitlist-sub{ margin:4px 0 0; font-size:.86rem; font-weight:500; line-height:1.55; color:var(--muted); }
+.waitlist-sub .nb{ white-space:nowrap; }
+.waitlist-cta{
+  -webkit-appearance:none; appearance:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:46px; padding:0 20px; border-radius:2px;
+  border:1px solid rgba(15,118,110,.55); background:rgba(255,255,255,.42);
+  color:var(--em-strong);
+  font:700 .7rem/1 var(--read); letter-spacing:.16em; text-transform:uppercase; white-space:nowrap;
+  cursor:pointer;
+  transition:background-color .2s ease, border-color .2s ease, color .2s ease, opacity .16s ease;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.waitlist-cta .arrow{ display:inline-block; font-size:1.08em; letter-spacing:0; transition:transform .22s ease; }
+.waitlist-cta:hover{ background:var(--em-strong); border-color:var(--em-strong); color:#ffffff; }
+.waitlist-cta:hover .arrow{ transform:translateX(4px); }
+.waitlist-cta:active{ opacity:.86; }
+@media (max-width:599px){
+  .waitlist{ align-items:stretch; }
+  .waitlist-cta{ width:100%; }
+}
 
 /* ---------- sections ---------- */
 .section{ padding-top:clamp(58px, 8.5vw, 116px); scroll-margin-top:calc(var(--head) + 10px); }
@@ -977,7 +1022,7 @@ button{ font-family:inherit; }
   .sheet-foot .btn{ flex:0 0 auto; min-width:280px; }
 }
 
-/* ---------- private custom inquiry modal ---------- */
+/* ---------- tour inquiry modal (Spring 2027 waitlist shares this sheet) ---------- */
 .custom-body{ padding:clamp(24px,4.6vw,36px) clamp(20px,4.8vw,40px) 32px; }
 .custom-kicker{
   display:inline-flex; align-items:center; gap:10px;
@@ -988,6 +1033,47 @@ button{ font-family:inherit; }
 .custom-sheet .d-lead{ margin-bottom:22px; font-size:.95rem; }
 .custom-receipt{ padding:clamp(24px,4.6vw,36px) clamp(20px,4.8vw,40px) 32px; }
 .custom-receipt .stamp{ top:70px; right:clamp(20px,4.8vw,40px); }
+.field[hidden]{ display:none; }
+.form-privacy{ margin:2px 0 16px; font-size:.76rem; line-height:1.55; color:var(--muted); }
+.form-privacy::before{ content:""; display:inline-block; width:10px; height:1px; margin-right:7px; vertical-align:middle; background:var(--em); }
+/* Q5 — hairline segmented tour choice (East Side / West Side / Both) */
+.seg{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+@media (max-width:560px){ .seg{ grid-template-columns:minmax(0,1fr); } }
+.seg-opt{ position:relative; display:flex; min-width:0; }
+.seg-opt input, .chip input{ position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none; }
+.seg-box{
+  flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:48px; padding:8px 12px; text-align:center;
+  border:1px solid var(--line-2); border-radius:2px; background:rgba(255,255,255,.42);
+  font-size:.86rem; font-weight:600; line-height:1.3; color:var(--ink); letter-spacing:.01em;
+  cursor:pointer; transition:border-color .18s ease, background-color .18s ease, color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.seg-opt:hover .seg-box{ border-color:rgba(13,148,136,.55); }
+.seg-opt input:focus-visible + .seg-box, .chip input:focus-visible + .chip-box{ outline:1.5px solid var(--em-ink); outline-offset:2px; }
+.seg-opt input:checked + .seg-box{
+  border-color:var(--em-strong); background:var(--em-strong); color:#ffffff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+}
+#cfield-tour.invalid .seg-box{ border-color:rgba(184,58,46,.55); }
+/* Q8 — multi-select activity chips */
+.chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{ position:relative; display:inline-flex; min-width:0; }
+.chip-box{
+  display:inline-flex; align-items:center; gap:9px;
+  min-height:44px; padding:8px 14px;
+  border:1px solid var(--line-2); border-radius:2px; background:rgba(255,255,255,.42);
+  font-size:.84rem; font-weight:600; line-height:1.35; color:var(--ink);
+  cursor:pointer; transition:border-color .18s ease, background-color .18s ease, color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.chip-box::before{
+  content:""; width:11px; height:11px; flex:0 0 11px; border:1px solid rgba(15,23,22,.34); border-radius:1px;
+  background:transparent; transition:background-color .18s ease, border-color .18s ease;
+}
+.chip:hover .chip-box{ border-color:rgba(13,148,136,.55); }
+.chip input:checked + .chip-box{ border-color:var(--em-strong); background:rgba(13,148,136,.08); color:var(--em-ink); }
+.chip input:checked + .chip-box::before{ background:var(--em-strong); border-color:var(--em-strong); box-shadow:inset 0 0 0 2px var(--card); }
 
 .d-plate{ position:relative; aspect-ratio:16/10; overflow:hidden; background:var(--bg-2); }
 .d-plate.plate-collage{ aspect-ratio:4/3; }
@@ -1251,6 +1337,14 @@ button{ font-family:inherit; }
           <span class="banner-copy"><span class="banner-main">Small-group East &amp; West Day Tours + Private Custom Inquiries</span></span>
         </div>
         <div class="grid tours-grid" id="toursGrid"></div>
+        <div class="waitlist" id="springWaitlist">
+          <div class="waitlist-copy">
+            <p class="waitlist-kicker">2027 Spring Tours · Early Access</p>
+            <p class="waitlist-title">Spring 2027 <em>Priority Waitlist</em></p>
+            <p class="waitlist-sub">No prepayment required — join the list for <span class="nb">Mar–May 2027</span> dates.</p>
+          </div>
+          <button type="button" class="waitlist-cta" id="waitlistCta" aria-haspopup="dialog">Join the waitlist <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
         </div>
       </div>
 
@@ -1383,48 +1477,92 @@ button{ font-family:inherit; }
   </section>
 </div>
 
-<!-- ============ PRIVATE CUSTOM INQUIRY MODAL ============ -->
+<!-- ============ TOUR INQUIRY MODAL (Spring 2027 waitlist shares this sheet) ============ -->
 <div class="sheet-root" id="customRoot" aria-hidden="true">
   <div class="sheet-backdrop" data-custom-close></div>
   <section class="sheet custom-sheet" role="dialog" aria-modal="true" aria-labelledby="customTitle">
-    <button type="button" class="sheet-close" id="customClose" aria-label="Close private inquiry">✕</button>
+    <button type="button" class="sheet-close" id="customClose" aria-label="Close tour inquiry">✕</button>
     <div class="sheet-scroll" id="customScroll">
       <div class="custom-body" id="customFormWrap">
-        <p class="custom-kicker">Private Custom Inquiry</p>
-        <h2 class="d-title" id="customTitle">Tell us your Jeju idea</h2>
-        <p class="d-lead">A private day built around you — your places, your pace, your people. Share the details below and we’ll reply on Instagram DM with a route and a price for your group.</p>
+        <p class="custom-kicker" id="customKicker">Tour Inquiry</p>
+        <h2 class="d-title" id="customTitle">Tell us about your Jeju tour</h2>
+        <p class="d-lead" id="customLead">A few quick details and we’ll reply on Instagram DM with availability and a plan for your group — no payment is taken on this page.</p>
         <form class="inq-form custom-form" id="customForm" novalidate>
           <div class="field" id="cfield-name">
-            <label for="c-name">Name</label>
+            <label for="c-name">Hi! What’s your name?</label>
             <input class="inp" type="text" id="c-name" name="name" autocomplete="name" placeholder="e.g. Emma Wilson" required>
             <p class="err" id="cerr-name" hidden></p>
           </div>
+
+          <div class="field" id="cfield-guests">
+            <span class="label" id="cGuestsLabel">How many people are in your group? (Including yourself)</span>
+            <div class="stepper" role="group" aria-labelledby="cGuestsLabel">
+              <button type="button" class="step-btn" id="cMinus" aria-label="One fewer person">−</button>
+              <output id="cGuestsVal" aria-live="polite">2</output>
+              <button type="button" class="step-btn" id="cPlus" aria-label="One more person">+</button>
+            </div>
+          </div>
+
+          <div class="field" id="cfield-travel">
+            <label for="c-travel">What are your travel dates in Jeju?</label>
+            <input class="inp" type="text" id="c-travel" name="travel" autocomplete="off" placeholder="e.g. July 18 – July 25" required>
+            <p class="err" id="cerr-travel" hidden></p>
+          </div>
+
+          <div class="field" id="cfield-avail">
+            <label for="c-avail">Which dates are you available for the tour?</label>
+            <input class="inp" type="text" id="c-avail" name="avail" autocomplete="off" placeholder="e.g. July 19, July 21 — or “Any day”" required>
+            <p class="field-hint">Tour starts at 9:00 AM.</p>
+            <p class="err" id="cerr-avail" hidden></p>
+          </div>
+
+          <fieldset class="field fieldset-reset" id="cfield-tour">
+            <legend>Which tour would you like to join?</legend>
+            <p class="field-hint">Tour spots can change depending on weather and preferences.</p>
+            <div class="seg">
+              <label class="seg-opt"><input type="radio" name="c-tour" value="east"><span class="seg-box">East Side</span></label>
+              <label class="seg-opt"><input type="radio" name="c-tour" value="west"><span class="seg-box">West Side</span></label>
+              <label class="seg-opt"><input type="radio" name="c-tour" value="both"><span class="seg-box">Both East &amp; West</span></label>
+            </div>
+            <p class="err" id="cerr-tour" hidden></p>
+          </fieldset>
+
+          <div class="field" id="cfield-stay">
+            <label for="c-stay">Where will you be staying in Jeju?</label>
+            <input class="inp" type="text" id="c-stay" name="stay" autocomplete="off" placeholder="Hotel/hostel name or area (e.g., Jeju Airport, Jungmun, Seogwipo)" required>
+            <p class="err" id="cerr-stay" hidden></p>
+          </div>
+
           <div class="field" id="cfield-contact">
-            <label for="c-contact">Instagram handle</label>
+            <label for="c-contact">What is your Instagram ID?</label>
             <input class="inp" type="text" id="c-contact" name="contact" autocomplete="off" inputmode="text" placeholder="@your_instagram" required>
+            <p class="field-hint">Please double-check for accuracy — we reply by Instagram DM.</p>
             <p class="err" id="cerr-contact" hidden></p>
           </div>
-          <div class="row-2">
-            <div class="field">
-              <label for="c-date">Preferred date</label>
-              <input class="inp inp-date" type="date" id="c-date" name="date" aria-label="Preferred date" autocomplete="off">
-              <p class="field-hint">Leave blank if your dates are flexible.</p>
+
+          <fieldset class="field fieldset-reset" id="cfield-style">
+            <legend>What is your preferred activity level or style? <span class="opt">optional · select all that apply</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="c-style" value="Active outdoor (Hiking, Trekking)"><span class="chip-box">Active outdoor (Hiking, Trekking)</span></label>
+              <label class="chip"><input type="checkbox" name="c-style" value="Water activities (Swimming, Snorkeling)"><span class="chip-box">Water activities (Swimming, Snorkeling)</span></label>
+              <label class="chip"><input type="checkbox" name="c-style" value="Less active, relaxed tours"><span class="chip-box">Less active, relaxed tours</span></label>
+              <label class="chip"><input type="checkbox" name="c-style" value="Local cafes &amp; scenic spots"><span class="chip-box">Local cafes &amp; scenic spots</span></label>
+              <label class="chip"><input type="checkbox" name="c-style" id="c-style-other-check" value="Other"><span class="chip-box">Other</span></label>
             </div>
-            <div class="field">
-              <span class="label" id="cGuestsLabel">How many people</span>
-              <div class="stepper" role="group" aria-labelledby="cGuestsLabel">
-                <button type="button" class="step-btn" id="cMinus" aria-label="One fewer person">−</button>
-                <output id="cGuestsVal" aria-live="polite">2</output>
-                <button type="button" class="step-btn" id="cPlus" aria-label="One more person">+</button>
-              </div>
-            </div>
+          </fieldset>
+          <div class="field" id="cfield-style-other" hidden>
+            <label for="c-style-other">Tell us a little more <span class="opt">optional</span></label>
+            <input class="inp" type="text" id="c-style-other" name="style_other" autocomplete="off" placeholder="e.g. Slow walks, markets, hot springs…">
           </div>
-          <div class="field">
-            <label for="c-brief">Tell us what you have in mind</label>
-            <textarea id="c-brief" name="message" rows="6" placeholder="Spots you’ve saved, the vibe you want, pick-up area, kids or dietary needs — anything you saw on our Instagram…"></textarea>
+
+          <div class="field" id="cfield-brief">
+            <label for="c-brief">Anything else you’d like to say to minoinjeju? <span class="opt">optional</span></label>
+            <textarea id="c-brief" name="message" rows="4" placeholder="Pick-up area, kids, diet, a post you saw on our Instagram…"></textarea>
           </div>
+
           <div class="form-alert" id="customAlert" role="alert" hidden></div>
-          <button class="btn btn-primary btn-block" id="customSubmit" type="submit">Send Private Inquiry <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="form-privacy">Your information is kept strictly confidential and never shared with third parties.</p>
+          <button class="btn btn-primary btn-block" id="customSubmit" type="submit">Send Inquiry <span class="arrow" aria-hidden="true">→</span></button>
           <p class="form-fine">No payment is taken on this page. We reply via Instagram DM.</p>
         </form>
       </div>
@@ -1963,8 +2101,8 @@ button{ font-family:inherit; }
         var card = actBtn.closest ? actBtn.closest('.card') : null;
         if(!card) return;
         if(actBtn.getAttribute('data-act') === 'inquire'){
-          if(card.dataset.kind === 'tour' && card.dataset.id === 'private'){
-            openCustom(actBtn);
+          if(card.dataset.kind === 'tour' && card.dataset.id !== 'private'){
+            openCustom(actBtn, { tour: card.dataset.id });
           } else {
             inquiryJump(card.dataset.kind + ':' + card.dataset.id, 0);
           }
@@ -2250,8 +2388,8 @@ button{ font-family:inherit; }
     sheetCta.disabled = true;
     lastTrigger = null;
     closeSheet();
-    if(val === 'tour:private'){
-      openCustom(opener);
+    if(val === 'tour:east' || val === 'tour:west'){
+      openCustom(opener, { tour: val.split(':')[1] });
     } else {
       inquiryJump(val, 140);
     }
@@ -2260,7 +2398,8 @@ button{ font-family:inherit; }
   formCard.addEventListener('animationend', function(){ formCard.classList.remove('flash'); });
 
   /* ============================================================
-     PRIVATE CUSTOM INQUIRY MODAL
+     TOUR INQUIRY MODAL — Mino’s 9-question Jeju tour form
+     (the Spring 2027 waitlist opens this same sheet in waitlist mode)
      ============================================================ */
   var customRoot = $('customRoot');
   var customClose = $('customClose');
@@ -2270,13 +2409,21 @@ button{ font-family:inherit; }
   var customReceipt = $('customReceipt');
   var cName = $('c-name');
   var cContact = $('c-contact');
-  var cDate = $('c-date');
-  /* calendar pickers: don’t offer dates already past (local time) */
+  var cTravel = $('c-travel');
+  var cAvail = $('c-avail');
+  var cStay = $('c-stay');
+  var cStyleOther = $('c-style-other');
+  var cStyleOtherField = $('cfield-style-other');
+  var cStyleOtherCheck = $('c-style-other-check');
+  var cStyleChecks = Array.prototype.slice.call(document.querySelectorAll('input[name="c-style"]'));
+  var cTourRadios = Array.prototype.slice.call(document.querySelectorAll('input[name="c-tour"]'));
+  var cTourField = $('cfield-tour');
+  var cErrTour = $('cerr-tour');
+  /* calendar picker (main inquiry form): don’t offer dates already past (local time) */
   (function(){
     var now = new Date();
     var todayISO = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
     if(dateInput) dateInput.min = todayISO;
-    if(cDate) cDate.min = todayISO;
   })();
   var cBrief = $('c-brief');
   var cMinus = $('cMinus');
@@ -2284,12 +2431,65 @@ button{ font-family:inherit; }
   var cGuestsVal = $('cGuestsVal');
   var customSubmit = $('customSubmit');
   var customAlert = $('customAlert');
-  var customBtnHtml = customSubmit ? customSubmit.innerHTML : 'Send Private Inquiry';
+  var customBtnHtml = customSubmit ? customSubmit.innerHTML : 'Send Inquiry';
+  var customBtnDefault = customBtnHtml;
   var customGuests = 2;
   var customOpen = false;
   var customSending = false;
   var customPendingRef = '';
   var customLastTrigger = null;
+
+  /* Q5 — tour choice: what the visitor sees and what the inquiry sheet records */
+  var TOUR_CHOICES = {
+    east: { label: 'East Side', interest: 'Day Tour — East Side', wait: 'Spring 2027 Waitlist — East Side' },
+    west: { label: 'West Side', interest: 'Day Tour — West Side', wait: 'Spring 2027 Waitlist — West Side' },
+    both: { label: 'Both East & West', interest: 'Day Tour — East & West', wait: 'Spring 2027 Waitlist — East & West' }
+  };
+  function chosenTour(){
+    for(var i = 0; i < cTourRadios.length; i++){ if(cTourRadios[i].checked) return cTourRadios[i].value; }
+    return '';
+  }
+  function setTourChoice(id){
+    if(!TOUR_CHOICES[id]) return;
+    for(var i = 0; i < cTourRadios.length; i++){ cTourRadios[i].checked = (cTourRadios[i].value === id); }
+    clearErr(cTourField, cErrTour, null);
+  }
+  function syncStyleOther(){
+    var on = !!(cStyleOtherCheck && cStyleOtherCheck.checked);
+    if(cStyleOtherField) cStyleOtherField.hidden = !on;
+    if(!on && cStyleOther) cStyleOther.value = '';
+  }
+
+  /* Spring 2027 waitlist: the same sheet, wearing waitlist copy and a note tag */
+  var WAIT_TAG = '[Spring 2027 Waitlist]';
+  var customWaitMode = false;
+  var customKickerEl = $('customKicker');
+  var customTitleEl = $('customTitle');
+  var customLeadEl = $('customLead');
+  var customKickerDefault = customKickerEl ? customKickerEl.textContent : 'Tour Inquiry';
+  var customTitleDefault = customTitleEl ? customTitleEl.textContent : 'Tell us about your Jeju tour';
+  var customLeadDefault = customLeadEl ? customLeadEl.textContent : '';
+  var customBriefPlaceholder = cBrief ? cBrief.getAttribute('placeholder') : '';
+  var customTravelPlaceholder = cTravel ? cTravel.getAttribute('placeholder') : '';
+  var customAvailPlaceholder = cAvail ? cAvail.getAttribute('placeholder') : '';
+
+  function applyCustomMode(waitlist){
+    customWaitMode = !!waitlist;
+    if(customKickerEl) customKickerEl.textContent = customWaitMode ? 'Spring 2027 Priority Waitlist' : customKickerDefault;
+    if(customTitleEl) customTitleEl.textContent = customWaitMode ? 'Save your spot for spring' : customTitleDefault;
+    if(customLeadEl) customLeadEl.textContent = customWaitMode
+      ? 'No prepayment required. Tell us roughly when you’re thinking of visiting between March and May 2027 — we’ll reach out first when spring dates open.'
+      : customLeadDefault;
+    if(cBrief) cBrief.setAttribute('placeholder', customWaitMode
+      ? 'Rough dates in Mar–May 2027, how many of you, anything you’d like to see…'
+      : customBriefPlaceholder);
+    if(cTravel) cTravel.setAttribute('placeholder', customWaitMode ? 'e.g. April 12 – April 19, 2027' : customTravelPlaceholder);
+    if(cAvail) cAvail.setAttribute('placeholder', customWaitMode ? 'e.g. April 13, April 15 — or “Any day”' : customAvailPlaceholder);
+    if(customSubmit && !customSending){
+      customBtnHtml = customWaitMode ? 'Join the Waitlist <span class="arrow" aria-hidden="true">→</span>' : customBtnDefault;
+      customSubmit.innerHTML = customBtnHtml;
+    }
+  }
 
   function renderCustomGuests(){
     cGuestsVal.textContent = String(customGuests);
@@ -2300,20 +2500,40 @@ button{ font-family:inherit; }
   cPlus.addEventListener('click', function(){ if(customGuests < GUEST_MAX){ customGuests++; renderCustomGuests(); } });
   renderCustomGuests();
 
-  function openCustom(trigger){
+  function resetCustomErrors(){
+    clearErr($('cfield-name'), $('cerr-name'), cName);
+    clearErr($('cfield-contact'), $('cerr-contact'), cContact);
+    clearErr($('cfield-travel'), $('cerr-travel'), cTravel);
+    clearErr($('cfield-avail'), $('cerr-avail'), cAvail);
+    clearErr($('cfield-stay'), $('cerr-stay'), cStay);
+    clearErr(cTourField, cErrTour, null);
+  }
+
+  function openCustom(trigger, opts){
+    var waitlist = !!(opts && opts.waitlist);
     customLastTrigger = trigger || null;
     if(!customReceipt.hidden){
       customForm.reset();
       customGuests = 2;
       renderCustomGuests();
-      clearErr($('cfield-name'), $('cerr-name'), cName);
-      clearErr($('cfield-contact'), $('cerr-contact'), cContact);
+      resetCustomErrors();
+      syncStyleOther();
       customPendingRef = '';
       clearCustomAlert();
       setCustomSending(false);
     }
     customReceipt.hidden = true;
     customFormWrap.hidden = false;
+    applyCustomMode(waitlist);
+    if(opts && opts.tour) setTourChoice(opts.tour);
+    if(cBrief){
+      var briefNow = cBrief.value.trim();
+      if(waitlist){
+        if(briefNow.indexOf(WAIT_TAG) !== 0) cBrief.value = WAIT_TAG + ' ' + briefNow;
+      } else if(briefNow.indexOf(WAIT_TAG) === 0){
+        cBrief.value = briefNow.slice(WAIT_TAG.length).trim();
+      }
+    }
     customRoot.classList.add('open');
     customRoot.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('no-scroll');
@@ -2341,6 +2561,22 @@ button{ font-family:inherit; }
   });
   cName.addEventListener('input', function(){ clearErr($('cfield-name'), $('cerr-name'), cName); });
   cContact.addEventListener('input', function(){ clearErr($('cfield-contact'), $('cerr-contact'), cContact); });
+  cTravel.addEventListener('input', function(){ clearErr($('cfield-travel'), $('cerr-travel'), cTravel); });
+  cAvail.addEventListener('input', function(){ clearErr($('cfield-avail'), $('cerr-avail'), cAvail); });
+  cStay.addEventListener('input', function(){ clearErr($('cfield-stay'), $('cerr-stay'), cStay); });
+  cTourRadios.forEach(function(r){
+    r.addEventListener('change', function(){ if(r.checked) clearErr(cTourField, cErrTour, null); });
+  });
+  if(cStyleOtherCheck) cStyleOtherCheck.addEventListener('change', syncStyleOther);
+  syncStyleOther();
+
+  var waitlistCta = $('waitlistCta');
+  if(waitlistCta){
+    waitlistCta.addEventListener('click', function(){
+      openCustom(waitlistCta, { waitlist: true });
+      try{ if(typeof gtag === 'function') gtag('event', 'spring_waitlist_open', { event_category: 'Spring 2027 Waitlist' }); }catch(e){}
+    });
+  }
 
   function setCustomSending(on){
     customSending = on;
@@ -2357,16 +2593,19 @@ button{ font-family:inherit; }
     customAlert.innerHTML = '';
   }
   function customMailtoHref(obj){
-    var subject = '[Mino in Jeju] Private Custom Inquiry (' + obj.ref + ')';
+    var subject = '[Mino in Jeju] New Inquiry: ' + obj.interest + ' (' + obj.ref + ')';
     var lines = [
       'Name: ' + obj.name,
       'Preferred contact: Instagram · ' + obj.contact,
-      'Preferred date: ' + fmtDate(obj.date),
+      'Travel dates in Jeju: ' + obj.travel,
+      'Tour dates available: ' + obj.avail,
+      'Tour: ' + obj.tourLabel,
       'Guests: ' + obj.guests,
-      'Interest: Private Custom Inquiry',
+      'Staying in Jeju: ' + obj.stay,
+      'Interest: ' + obj.interest,
       'Reference code: ' + obj.ref
     ];
-    if(obj.message) lines.push('Notes: ' + obj.message);
+    if(obj.notes) lines.push('Notes: ' + obj.notes);
     return 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
   }
   function showCustomError(obj){
@@ -2379,23 +2618,32 @@ button{ font-family:inherit; }
   }
 
   function showCustomReceipt(obj, stored){
+    var styleRow = (obj.styles && obj.styles.length)
+      ? '<div><dt>Activity style</dt><dd>' + esc(obj.styles.join(', ')) + '</dd></div>'
+      : '';
     customReceipt.innerHTML =
       '<div class="stamp" aria-hidden="true">Received</div>' +
       '<h3 class="r-title">Thank you, ' + esc(obj.firstName) + '.</h3>' +
-      '<p class="r-sub">Your private custom inquiry is in. We’ll reply via Instagram DM with a route and a price for your group.</p>' +
+      '<p class="r-sub">' + (customWaitMode
+        ? 'You’re on the Spring 2027 priority waitlist. No prepayment needed — we’ll reach out first when Mar–May 2027 dates open.'
+        : 'Your tour inquiry is in. We’ll reply via Instagram DM with availability and a plan for your group.') + '</p>' +
       '<dl class="r-rows">' +
         '<div><dt>Reference</dt><dd><span class="mono">' + esc(obj.ref) + '</span></dd></div>' +
-        '<div><dt>Interest</dt><dd>Private Custom Inquiry</dd></div>' +
-        '<div><dt>Date</dt><dd>' + esc(fmtDate(obj.date)) + '</dd></div>' +
+        '<div><dt>Interest</dt><dd>' + esc(obj.interest) + '</dd></div>' +
+        '<div><dt>Tour</dt><dd>' + esc(obj.tourLabel) + '</dd></div>' +
+        '<div><dt>Travel dates</dt><dd>' + esc(obj.travel) + '</dd></div>' +
+        '<div><dt>Tour dates</dt><dd>' + esc(obj.avail) + '</dd></div>' +
         '<div><dt>Guests</dt><dd>' + esc(obj.guests) + '</dd></div>' +
+        '<div><dt>Staying in</dt><dd>' + esc(obj.stay) + '</dd></div>' +
+        styleRow +
         '<div><dt>Contact</dt><dd>Instagram · ' + esc(obj.contact) + '</dd></div>' +
-        (obj.message ? '<div><dt>Notes</dt><dd>' + esc(obj.message) + '</dd></div>' : '') +
+        (obj.extra ? '<div><dt>Notes</dt><dd>' + esc(obj.extra) + '</dd></div>' : '') +
       '</dl>' +
       '<div class="r-actions"><button type="button" class="btn btn-ghost" id="customNew">Send another inquiry</button></div>' +
       '<p class="form-fine" style="text-align:left; margin-top:16px;">' +
         (stored
-          ? 'We’ve sent your private custom inquiry to Mino in Jeju and saved a backup copy in this browser under <code>inquiry:' + esc(obj.ref) + '</code>. We reply via Instagram DM.'
-          : 'We’ve sent your private custom inquiry to Mino in Jeju. We reply via Instagram DM.') +
+          ? 'We’ve sent your tour inquiry to Mino in Jeju and saved a backup copy in this browser under <code>inquiry:' + esc(obj.ref) + '</code>. We reply via Instagram DM.'
+          : 'We’ve sent your tour inquiry to Mino in Jeju. We reply via Instagram DM.') +
       '</p>';
     customFormWrap.hidden = true;
     customReceipt.hidden = false;
@@ -2407,8 +2655,8 @@ button{ font-family:inherit; }
       customForm.reset();
       customGuests = 2;
       renderCustomGuests();
-      clearErr($('cfield-name'), $('cerr-name'), cName);
-      clearErr($('cfield-contact'), $('cerr-contact'), cContact);
+      resetCustomErrors();
+      syncStyleOther();
       customPendingRef = '';
       clearCustomAlert();
       setCustomSending(false);
@@ -2428,6 +2676,26 @@ button{ font-family:inherit; }
       setErr($('cfield-name'), $('cerr-name'), cName, 'Please tell us your name so we know who we’re replying to.');
       ok = false; firstBad = firstBad || cName;
     }
+    var cTravelVal = cTravel.value.trim();
+    if(!cTravelVal){
+      setErr($('cfield-travel'), $('cerr-travel'), cTravel, 'Please add your travel dates in Jeju, e.g. July 18 – July 25.');
+      ok = false; firstBad = firstBad || cTravel;
+    }
+    var cAvailVal = cAvail.value.trim();
+    if(!cAvailVal){
+      setErr($('cfield-avail'), $('cerr-avail'), cAvail, 'Please tell us which dates you could join the tour.');
+      ok = false; firstBad = firstBad || cAvail;
+    }
+    var tourVal = chosenTour();
+    if(!tourVal){
+      setErr(cTourField, cErrTour, null, 'Please choose a tour.');
+      ok = false; firstBad = firstBad || cTourRadios[0];
+    }
+    var cStayVal = cStay.value.trim();
+    if(!cStayVal){
+      setErr($('cfield-stay'), $('cerr-stay'), cStay, 'Please add your hotel name or the area you’re staying in.');
+      ok = false; firstBad = firstBad || cStay;
+    }
     var cContactVal = cContact.value.trim();
     if(!cContactVal){
       setErr($('cfield-contact'), $('cerr-contact'), cContact, 'Please add your Instagram handle so we can reply.');
@@ -2441,8 +2709,26 @@ button{ font-family:inherit; }
       return;
     }
 
-    var ref = customPendingRef || makeRef('custom');
+    var ref = customPendingRef || makeRef();
     customPendingRef = ref;
+    var choice = TOUR_CHOICES[tourVal];
+    var styles = [];
+    cStyleChecks.forEach(function(cb){ if(cb.checked && cb !== cStyleOtherCheck) styles.push(cb.value); });
+    var otherStyle = (cStyleOtherCheck && cStyleOtherCheck.checked && cStyleOther) ? cStyleOther.value.trim() : '';
+    if(otherStyle) styles.push('Other: ' + otherStyle);
+    var extra = cBrief.value.trim();
+    if(customWaitMode && extra.indexOf(WAIT_TAG) === 0){
+      extra = extra.slice(WAIT_TAG.length).trim();
+    }
+    var interestText = customWaitMode ? choice.wait : choice.interest;
+    var notesLines = [];
+    if(customWaitMode) notesLines.push(WAIT_TAG);
+    notesLines.push('Tour: ' + choice.label);
+    notesLines.push('Tour dates available: ' + cAvailVal);
+    notesLines.push('Staying in Jeju: ' + cStayVal);
+    if(styles.length) notesLines.push('Activity style: ' + styles.join('; '));
+    if(extra) notesLines.push('Anything else: ' + extra);
+    var notesText = notesLines.join('\n');
     var obj = {
       ref: ref,
       createdAt: new Date().toISOString(),
@@ -2450,26 +2736,34 @@ button{ font-family:inherit; }
       firstName: cNameVal.split(/\s+/)[0],
       channel: CHANNEL,
       contact: cContactVal,
-      date: cDate.value.trim() || 'Flexible',
+      travel: cTravelVal,
+      avail: cAvailVal,
       guests: customGuests,
-      interest: 'tour:private',
+      tourId: tourVal,
+      tourLabel: choice.label,
+      interest: interestText,
       interestKind: 'tour',
-      interestLabel: 'Private Custom Inquiry',
-      message: cBrief.value.trim()
+      interestLabel: interestText,
+      stay: cStayVal,
+      styles: styles,
+      otherStyle: otherStyle,
+      extra: extra,
+      notes: notesText,
+      message: notesText
     };
 
     var payload = {
       access_key: WEB3FORMS_KEY,
       from_name: 'Mino in Jeju',
-      subject: '[Mino in Jeju] Private Custom Inquiry (' + obj.ref + ')',
+      subject: '[Mino in Jeju] New Inquiry: ' + interestText + ' (' + obj.ref + ')',
       name: obj.name,
       channel: obj.channel,
       contact: obj.contact,
-      preferred_date: obj.date || 'Flexible',
+      preferred_date: obj.travel,
       guests: obj.guests,
-      interest: 'Private Custom Inquiry',
+      interest: interestText,
       reference_code: obj.ref,
-      notes: obj.message
+      notes: notesText
     };
 
     clearCustomAlert();
